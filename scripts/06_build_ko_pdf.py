@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 17:55 KST
+# 업데이트: 2026-12-28 22:00 KST
 """06_build_ko_pdf.py — Claude Conjecture #135 (Erebia disa Helitron 15-aa repeat code) 국문 PDF 빌더.
 
 ReportLab으로 publish/conj135-helitron-15aa-audit/MANUSCRIPT_KO.pdf를 만든다.
@@ -21,8 +21,8 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 17:55 KST"
-VERSION = "v1.0.0"
+UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 22:00 KST"
+VERSION = "v1.1.0"
 DATADATE = "2026-12-28"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,6 +31,7 @@ ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
 CHART_DIR = os.path.join(PKG, "figures")
 DATA_PATH = os.path.join(PKG, "results", "verified_numbers.json")
+AUD_PATH = os.path.join(PKG, "results", "independent_audit_v1_1_0.json")
 OUT_PDF = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
 
 for name, fn in [
@@ -73,6 +74,7 @@ RM = 46
 CONTENT_W = W - LM - RM
 
 D = json.load(open(DATA_PATH))
+AUD = json.load(open(AUD_PATH))
 RM_ = D["ranges_means"]
 CMP = D["comparisons"]
 CL = D["clash_analysis"]
@@ -267,7 +269,7 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, H - 70, "RESEARCH PAPER · PREPRINT", charSpace=2.0)
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 7.2)
-    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} · 로컬 빌드(미투고 · DOI pending)")
+    c.drawRightString(W - LM, H - 70, f"데이터 기준일 {DATADATE} (KST) · {VERSION} 로컬 개정판(미배포) · v1.0.0 DOI 10.5281/zenodo.25711857")
     c.setStrokeColor(RULE)
     c.setLineWidth(0.7)
     c.line(LM + 4, H - 84, W - LM, H - 84)
@@ -292,7 +294,7 @@ def draw_cover(c, doc):
     c.setFillColor(TERRA_DARK)
     c.setFont("NotoSansKR-Medium", 6.3)
     c.drawString(LM + 4, H - 297,
-                 "— “Phase 1 코드 33/33 재현 · DNA 유도 폴딩은 15/15 명확 · 그러나 native vs G/C 교환 비분리 · has_clash 모순 10/10 · ranking_score 역전”")
+                 "— “Phase 1 33/33→24/24 · DNA 연관 예측 구조 변화(탐색적) · native vs G/C 비분리 · 전역 has_clash 0.0 하 국소 중첩 10/10 · ranking 순위–계면 불일치”")
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.4)
     c.drawString(LM + 4, H - 314,
@@ -311,13 +313,13 @@ def draw_cover(c, doc):
     c.roundRect(px, py, pw, ph, 3, fill=1, stroke=1)
     stats = [
         ("A 단백질 Cα pLDDT", "72.4–74.5 | 74.1–75.3",
-         "apo 64.7–65.4 → Δ +8.44 / +9.72\nDNA 유도 폴딩 (AA_PAE 19.6–21.4→6.9–7.3 Å)", TEAL),
+         "apo 64.7–65.4 → Δ +8.44 / +9.72\nDNA 연관 예측 구조 변화 (AA_PAE 19.6–21.4→6.9–7.3 Å)", TEAL),
         ("chain-pair ipTM / PAE A→B", "0.06–0.08 | 0.07–0.08",
-         "PAE A→B 중앙값 26.6–28.4 | 26.4–28.0 Å\n31개 지표 완전분리 0 — 염기 특이 판독 비분리", SLATE),
+         "PAE A→B 중앙값 26.6–28.4 | 26.4–28.0 Å\n탐색적 기술통계 31지표 분리 0 — 염기 특이 판독 비분리", SLATE),
         ("has_clash = 0.0 vs <2.0 Å", "10/10 DNA 모델 <2.0 Å",
-         "143쌍 · 53쌍 <1.5 Å · 최소 0.38 Å\nnative 2–54쌍 · G/C 교환 2–10쌍", TERRA),
+         "143쌍 · 53쌍 <1.5 Å · 최소 0.38 Å\n전역 충돌 플래그 임계치 이하 국소 중첩", TERRA),
         ("ranking_score 역전", "apo m0 0.45 이 최고",
-         "native 최고 0.40 · G/C 교환 최고 0.37\nDNA 없는 apo 모델이 전체 1위", RED_DARK),
+         "native 최고 0.40 · G/C 교환 최고 0.37\n공식 산식상 순위–계면 지표 불일치(결함 아님)", RED_DARK),
     ]
     colw = pw / 4.0
     for i, (nm, val, sub, col) in enumerate(stats):
@@ -343,11 +345,11 @@ def draw_cover(c, doc):
     c.setFillColor(HexColor("#33465C"))
     c.setFont("NotoSerifKR-Regular", 7.0)
     c.drawString(LM + 18, H - 548,
-                 "“정확한 주장은 ‘E. disa에서 H→G/N→C 규칙이 33/33으로 재현되고, AF3는 75-aa 배열이 dsDNA 위에서 G/C 염기와 무관하게")
+                 "“정확한 주장은 ‘E. disa에서 H→G/N→C 규칙이 33/33(중복 제거 24/24)으로 재현되고, AF3는 75-aa 배열의")
     c.drawString(LM + 18, H - 561,
-                 "같은 폴딩을 한다는 것까지’다. native와 G/C 교환은 31개 지표 어디에서도 분리되지 않았고(ipTM·PAE·pLDDT 겹침),")
+                 "DNA 연관 예측 구조 변화를 G/C 염기와 무관하게 보인다는 것까지’다. native와 G/C 교환은 31개 지표에서 분리되지 않았고(탐색적 기술통계),")
     c.drawString(LM + 18, H - 574,
-                 "canonical register는 10개 DNA 모델 중 0개에서만 재현된다. has_clash=0.0은 겹침이 없음이 아니다.”  — Ⅳ장")
+                 "canonical register는 10개 DNA 모델 중 0개에서만 재현된다. 전역 has_clash=0.0은 겹침 없음이 아니다.”  — Ⅳ장")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR", 6.4)
     c.drawString(LM + 18, H - 588, "본 논문 Ⅳ장 논의 요지")
@@ -360,10 +362,10 @@ def draw_cover(c, doc):
     c.setStrokeColor(RULE_LIGHT)
     c.roundRect(vx, vy, vw, vh, 2, fill=1, stroke=1)
     verdicts = [
-        ("Phase 1 코드 33/33", "재현 · 상관 (인과 아님)", "5 family · 7좌표 · 33/33 (100%)\n컨센서스 VKKYQQKH 축자 0건(발산형)", GREEN),
-        ("DNA 유도 폴딩", "재현 (가설, 단일 seed)", "Cα pLDDT 64.7–65.4→72.4–75.3\nAA_PAE 19.6–21.4→6.9–7.3 Å", TEAL),
-        ("염기 특이 판독 / register", "미지지 (비분리)", "31지표 완전분리 0 · canonical 0/10\npos4 canonical 접촉 2/50", TERRA),
-        ("has_clash=0 / ranking", "모순 · 역전 적발", "10/10 <2.0 Å (143쌍, 0.38 Å)\napo m0 0.45 > 복합체 0.40", RED_DARK),
+        ("Phase 1 코드 33/33", "재현 · 상관 (인과 아님)", "5 family·7좌표 33/33 → 중복 제거 24/24\n공동유전 배제 실패 p=0.25 · Thr7 0건", GREEN),
+        ("DNA 연관 예측 구조 변화", "탐색적 기술통계(단일 seed)", "Cα pLDDT 64.7–65.4→72.4–75.3\nAA_PAE 19.6–21.4→6.9–7.3 Å", TEAL),
+        ("염기 특이 판독 / register", "미지지 (비분리)", "31지표 분리 0 · canonical 0/10\npos4 canonical 접촉 2/50", TERRA),
+        ("has_clash=0 / ranking", "임계치 이하 국소 중첩 · 순위–계면 불일치", "10/10 <2.0 Å (143쌍, 0.38 Å)\napo m0 0.45 > 복합체 0.40", RED_DARK),
     ]
     vw4 = vw / 4.0
     for i, (h, deg, verdict, col) in enumerate(verdicts):
@@ -403,12 +405,12 @@ def draw_cover(c, doc):
     c.setFont("NotoSansKR-Bold", 6.6)
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
-    c.setFont("NotoSansKR-Medium", 7.2)
-    c.drawString(LM + 4, 89, "로컬 프리프린트 패키지(Preprint, 미투고 · DOI pending) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · 작성: Gilboda (@gilboda1), Ph.D.")
+    c.setFont("NotoSansKR-Medium", 6.6)
+    c.drawString(LM + 4, 89, "v1.1.0 로컬 개정판(미배포 · v1.0.0 DOI 10.5281/zenodo.25711857) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  local build / DOI pending")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  v1.1.0 local revision · v1.0.0 DOI 10.5281/zenodo.25711857")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -434,7 +436,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  로컬 패키지(미투고 · DOI pending)  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  v1.1.0 로컬 개정판(미배포) · v1.0.0 공개 DOI 10.5281/zenodo.25711857  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -474,6 +476,9 @@ def build_story():
     st.append(Paragraph("초록", S["h1plain"]))
     st.append(Rule(64, 2.2, NAVY, 2, 9, "left"))
     st.append(P(
+        "<b>단일 seed 의사반복(초록 최상단).</b> 각 AF3 조건은 seed 1개(조건당 5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리)다. "
+        "따라서 아래의 5-vs-5·15-vs-15·0/31 표기는 모두 <b>탐색적 기술통계(exploratory descriptive separation)</b>이며 확증적 추론이 아니다.", "abstract"))
+    st.append(P(
         "<b>배경.</b> Claude Conjecture #135(버전 2, 2026-12-17T16:20:17Z; <code>conjectures.claude.com/genome-gazing/135</code>; "
         "<code>content_sha256 9bfca3e5…c69c95</code>; status conjecture/Open)는 «일부 곤충 Helitron transposase가 15-aa 반복 단위의 "
         "네 번째 잔기(His/Asn)와 4-bp 반복의 세 번째 염기(G/C) 사이의 모듈러 코드로 자기 transposon의 5′ 말단을 읽을 수 있다»고 제안한다"
@@ -481,34 +486,39 @@ def build_story():
         "2단계(AlphaFold Server v3로 <i>Erebia disa</i> 대표 family FamA_1의 75-aa 반복 배열을 자기 5′ 반복 dsDNA 2종 및 apo와 비교)로 나뉜다.", "abstract"))
     st.append(P(
         f"<b>Phase 1.</b> <i>E. disa</i> GCA_964271725.1(584.06 Mb, 주석 0)에서 6-frame ORF 330,957개, Pfam PF14214 "
-        f"<i>Helitron_like_N</i> hmmsearch 81 hit, 15-aa 배열 보유 ORF 14개를 회수했다. 5 family·7좌표에서 같은 좌표계의 5′ 4-bp 반복 배열을 "
-        f"실측하고 규칙(마지막 unit ↔ 첫 repeat)을 적용해 <b>{P1['matched_positions']}/{P1['total_units']}({100 * P1['match_rate']:.0f}%) 일치</b>를 "
-        f"재유도했다 — 대표 FamA_1: units `PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`(pos4 N,H,N,H,H) ↔ 반복 `CTGACTGACTCACTGACTCA`(3번째 염기 G,G,C,G,C). "
-        f"원문 컨센서스 코어 `VKKYQQKH`는 축자 0건(완화 6-frame 정규식 <i>E. disa</i> 35 / <i>Bupalus piniaria</i> 31 hit, ≥9/15 0건; "
-        f"<i>B. piniaria</i> 반복 일치는 부분 7/10으로 미확인 표시). 검색한 공개 인덱스에서 선행 독립 감사는 <b>0팀</b>(범위 한정, 우선권 주장 아님). "
+        f"<i>Helitron_like_N</i> hmmsearch 81 hit, P-앵커 15-aa 배열 보유 ORF 14개(원시 16 − 비-P-앵커 3-unit 2개; §2.6)를 회수했다. "
+        f"5 family·7좌표에서 같은 좌표계의 5′ 4-bp 반복 배열을 실측하고 규칙(마지막 unit ↔ 첫 repeat)을 적용해 "
+        f"<b>{P1['matched_positions']}/{P1['total_units']}({100 * P1['match_rate']:.0f}%) 일치</b>를 재유도했다 — 대표 FamA_1: units "
+        f"`PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`(pos4 N,H,N,H,H) ↔ 반복 `CTGACTGACTCACTGACTCA`(3번째 염기 G,G,C,G,C). "
+        f"동일 사본 9자리(27.3%) 중복 제거 후 <b>24/24(5 family)</b>. 원문 컨센서스 코어 `VKKYQQKH`는 축자 0건(완화 6-frame 정규식 "
+        f"<i>E. disa</i> 35 / <i>Bupalus piniaria</i> 31 hit, ≥9/15 0건). 검색한 공개 인덱스에서 선행 독립 감사는 <b>0팀</b>(범위 한정, 우선권 주장 아님). "
         f"템플릿 순환성 없음: <i>E. disa</i> UniProt 0·AFDB 0; PDB Helitron transposase는 7LCC 하나(110–1495만 모델, N-말단 1–109 미해상); "
-        f"STPR/FMBP-1(5D23·5D2Q·5D2S)은 23-aa 반복의 모양(shape) 판독 선례로 서열 비상동.", "abstract"))
+        f"STPR/FMBP-1(5D23·5D2Q·5D2S)은 23-aa 반복의 모양(shape) 판독 선례로 서열 비상동. <b>독립 통계감사(2026-12-28):</b> "
+        f"n_eff 21.35/7.51/4.56/1.56–2.34; Thr7 예외 적용 0건·미검증; G/C 고정 사후 보정 p 0.000025–0.002000; 완전 일치 우연 확률은 "
+        f"1/40,000(중복 제거+G/C 고정)에서 길이·G 개수별 전체 배열 교환 <b>p=0.25</b>까지 — <b>공동유전 배제 실패</b>. "
+        f"<i>B. piniaria</i> 교차종 재현성 미입증(대표 `CCGGGGGGCC`는 회문 → 7/10 양방향, 원형 이동 최고 9/10, p=0.2619/0.3000; "
+        f"5 ORF 합산 제안 17/33 &lt; 역순 19/33 &lt; 무조건 G 26/33, p=0.4107; 별도 장독해 14/17과 구분).", "abstract"))
     st.append(P(
-        f"<b>Phase 2 (3조건 × 5모델 = 15모델, 전부 템플릿-프리; 조건당 seed 1개).</b> (1) <b>DNA 유도 폴딩:</b> 단백질 Cα pLDDT가 apo "
+        f"<b>Phase 2 (3조건 × 5모델 = 15모델, 전부 템플릿-프리; 조건당 seed 1개, 단일 seed 의사반복).</b> (1) <b>DNA 연관 예측 구조 변화:</b> 단백질 Cα pLDDT가 apo "
         f"{R('apo', 'plddt_protein_CA')}에서 native {R('native', 'plddt_protein_CA')}(Δ {DV['plddt_protein_CA']['native']:+.2f}), "
         f"G/C 교환 {R('gcex', 'plddt_protein_CA')}(Δ {DV['plddt_protein_CA']['gcex']:+.2f})로 올랐고, 단백질 내 PAE 중앙값은 "
         f"{R('apo', 'pae_median_AA', '{:.1f}')} Å에서 {R('native', 'pae_median_AA', '{:.1f}')} / {R('gcex', 'pae_median_AA', '{:.1f}')} Å로 내려갔다"
         f"(Δ {DV['pae_median_AA']['native']:+.2f} / {DV['pae_median_AA']['gcex']:+.2f} Å). pTM {R('apo', 'ptm')} → {R('native', 'ptm')} / {R('gcex', 'ptm')}. "
-        f"네 지표 모두 apo 대비 5-vs-5 완전 분리. (2) <b>염기 특이 판독 없음:</b> native와 G/C 교환은 분리되지 않는다 — chain-pair ipTM A–B/A–C "
+        f"네 지표 모두 표본 수준 5-vs-5 분리(탐색적 기술통계; 교환가능성 가정 시에만 정확 순열확률 1/252). (2) <b>염기 특이 판독 없음:</b> native와 G/C 교환은 분리되지 않는다 — chain-pair ipTM A–B/A–C "
         f"{R('native', 'pair_iptm_A_B')} vs {R('gcex', 'pair_iptm_A_B')}; PAE A→B 중앙값 {R('native', 'pae_median_A_to_B', '{:.1f}')} vs "
         f"{R('gcex', 'pae_median_A_to_B', '{:.1f}')} Å; <b>비교한 31개 지표 중 완전 분리는 0개</b>, G/C 교환의 Cα pLDDT 평균이 오히려 약간 높다"
         f"({MN('gcex', 'plddt_protein_CA')} vs {MN('native', 'plddt_protein_CA')}; native 우세 2/25 교차쌍). pos4 접촉 미끄러짐 지도에서 canonical "
         f"register(잔기 4↔top 29, 19↔25, 34↔21, 49↔17, 64↔13)는 <b>DNA 모델 0/10</b>에서만 재현되고, canonical 3번째 염기 위치 접촉(<4 Å)은 "
         f"{SLIP['totals']['n_canonical_contact']}/50, top-strand 기준 코드 일치는 {SLIP['totals']['n_code_match_top_strand']}/50이다. "
-        f"(3) <b><code>has_clash = 0.0</code> 모순:</b> 15/15 모델이 0.0인데 10/10 DNA 모델에 단백질–DNA 중원자 <2.0 Å 쌍이 있다"
-        f"({CL['total_sub2_pairs']}쌍; {CL['total_sub15_pairs']}쌍 <1.5 Å; 최소 0.38 Å; native 2–54쌍, G/C 교환 2–10쌍). "
-        f"(4) <b><code>ranking_score</code> 역전:</b> DNA 없는 apo m0(0.45)가 모든 DNA 복합체(native 최고 0.40, G/C 교환 최고 0.37)보다 높다.", "abstract"))
+        f"(3) <b><code>has_clash = 0.0</code>(전역 충돌 플래그):</b> AF3 전역 기준(체인 50% 초과 또는 100개 초과 충돌 원자)의 플래그가 15/15 모델에서 0.0인데, "
+        f"10/10 DNA 모델에 단백질–DNA 중원자 <2.0 Å 쌍이 있다({CL['total_sub2_pairs']}쌍; {CL['total_sub15_pairs']}쌍 <1.5 Å; 최소 0.38 Å; native 2–54쌍, G/C 교환 2–10쌍) — "
+        f"<b>전역 충돌 플래그 임계치 이하의 국소 중첩</b>. (4) <b><code>ranking_score</code> 역전(순위–계면 지표 불일치):</b> DNA 없는 apo m0(0.45)가 모든 DNA 복합체(native 최고 0.40, G/C 교환 최고 0.37)보다 높다 — "
+        f"공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>에서 예상되는 순위–계면 지표 불일치(알고리즘 결함 아님).", "abstract"))
     st.append(P(
-        "<b>결론.</b> 정확한 주장은 «<i>E. disa</i>에서 서열 규칙 H→G/N→C가 33/33으로 재현되며(상관이며 인과 증명 아님), AF3 75-aa 단편은 "
-        "dsDNA 존재에 의해 Cα pLDDT +8.4~+9.7·단백질 내 PAE −13.6 Å의 유도 폴딩을 보이지만 <b>세 번째 염기 종류와 무관</b>하게 접히고, "
-        "염기 특이 판독이나 canonical register는 이 단편·단일 seed 설계에서 검출되지 않는다»까지다. 습식 실험 없음, 동료심사 전. "
-        "미실행 대조 3종(reversed, unit-swap, H↔N mutant)과 전장 transposase는 범위 밖임을 명시한다.", "abstract"))
-    st.append(Spacer(1, 2))
+        "<b>결론.</b> 정확한 주장은 «<i>E. disa</i>에서 서열 규칙 H→G/N→C가 33/33(중복 제거 24/24)으로 재현되며(상관이며 인과 증명 아님), AF3 75-aa 단편은 "
+        "dsDNA와 함께 Cα pLDDT +8.4~+9.7·단백질 내 PAE −13.6 Å의 <b>DNA 연관 예측 구조 변화</b>(예측 신뢰도 상승)를 보이지만 <b>세 번째 염기 종류와 무관</b>하고, "
+        "염기 특이 판독이나 canonical register는 이 단편·단일 seed 설계에서 검출되지 않는다»까지다. <b>권고 결론:</b> “<i>E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.</i>” "
+        "습식 실험 없음, 동료심사 전. 미실행 대조 3종(reversed, unit-swap, H↔N mutant)과 전장 transposase는 범위 밖임을 명시한다.", "abstract"))
     st.append(P(
         "<b>키워드:</b> Claude Conjecture #135 · <i>Erebia disa</i> · Helitron transposase · 15-aa 반복 단위 · PF14214 · 4-bp 반복 · "
         "H→G/N→C 코드 · AlphaFold 3 · AlphaFold Server · 템플릿-프리 · G/C 교환 대조 · apo 기저 · 구조 감사", "kw"))
@@ -518,26 +528,36 @@ def build_story():
         ["항목", "값"],
         ["제목", "Claude Conjecture #135 독립 컴퓨테이션 감사 — Erebia disa Helitron 15-aa 반복 코드와 AF3 15모델: native · G/C 교환 dsDNA vs apo (template-free)"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
-        ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · 로컬 git 저장소 <code>publish/conj135-helitron-15aa-audit/</code>"],
-        ["상태 · DOI", "로컬 preprint 빌드 — 단일 로컬 커밋; <b>외부 push·Release·Zenodo·DOI 없음</b> (local build / DOI pending). 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [2])"],
+        ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <b>로컬 개정판(미배포)</b> · 저장소 <code>publish/conj135-helitron-15aa-audit/</code>"],
+        ["상태 · DOI", "<b>v1.1.0 로컬 개정판</b>(2026-12-28 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 적용) — <b>원격 미배포(push·Release·tag·Zenodo·새 DOI 없음)</b>. v1.0.0 공개 기록: GitHub Release v1.0.0(id 500604461) · Zenodo record 25711857 · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856. 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [2])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
-        ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷(16:55 KST) + AF3 3작업 출력 저장(17:19–17:36 KST)"],
+        ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷(16:55 KST) + AF3 3작업 출력 저장(17:19–17:36 KST) + v1.1.0 독립 통계감사"],
+        ["독립 감사 (v1.1.0)", "2026-12-28 독립 통계감사: 5 family·7좌표, 33/33 → 중복 제거 <b>24/24</b> (9자리, 27.3%); n_eff 21.35/7.51/4.56/1.56–2.34; Thr7 예외 0건·미검증; 우연 확률 1/40,000 → 길이·G 개수별 배열 교환 <b>p=0.25</b> (공동유전 배제 실패); <i>B. piniaria</i> 미입증(회문·17/33 vs 26/33); 16 vs 14 ORF·4/7 해소"],
         ["난제", "Claude Conjecture <b>#135</b> · 버전 2 (2026-12-17T16:20:17Z) · <b>conjecture (Open)</b> · <code>content_sha256 9bfca3e5…c69c95</code> · 관련 133, 23, 21, 51"],
         ["대표 단백질", "FamA_1 75-aa unit array (5 × 15 aa; <i>E. disa</i> GCA_964271725.1; ORF <code>OZ186320.1|-|2|5650704|5651738</code>, 1034 aa; array aa 428–502) · pos4 잔기 4 N, 19 H, 34 N, 49 H, 64 H · 코드 예측 3번째 염기(5′→3′) GGCGC"],
         ["대표 DNA", "40-bp dsDNA: 5′ flank <code>GCTGCTCGTG</code> + 20-nt 반복 + 3′ flank <code>TTGATCACCT</code> — native 반복 <code>CTGACTGACTCACTGACTCA</code>(3번째 GGCGC) · G/C 교환 반복 <code>CTCACTCACTGACTCACTGA</code>(3번째 CCGCG) · bottom = reverse complement"],
-        ["AF3 입력", "제출 3작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code>): native(<b>135001</b>), G/C 교환(<b>135002</b>), apo(<b>135006</b>) — 각 5모델 = <b>15모델</b>. 미실행 3종: reversed 135003, unit-swap 135004, H↔N mutant 135005(<code>inputs/not_executed/</code>)"],
+        ["AF3 입력", "제출 3작업 JSON(v3, dialect <code>alphafoldserver</code>, 전부 <code>useStructureTemplate: false</code> — <b>추론 시 템플릿 차단(MSA·학습 기억은 유지)</b>): native(<b>135001</b>), G/C 교환(<b>135002</b>), apo(<b>135006</b>) — 각 5 diffusion samples = <b>15모델</b>, <b>단일 seed 의사반복</b>(실질 n=1/조건, 조건·seed 효과 미분리). 미실행 3종: reversed 135003, unit-swap 135004, H↔N mutant 135005(<code>inputs/not_executed/</code>)"],
         ["템플릿", "<b>3개 출력 폴더 모두 <code>templates/</code> 없음; 15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>"],
         ["체인 귀속 (모델별 검증)", "<b>A = 75-aa 단백질 · B = 40-nt DNA top · C = 40-nt DNA bottom</b>(DNA 작업) — 제출 순서 그대로, <b>AF3 체인 재배치 없음</b>; 40/40 Watson–Crick 염기쌍 형성"],
         ["라이선스", "문서·표·그림·스크립트·파생 데이터 CC BY 4.0 (<code>LICENSE</code>, <code>LICENSE-DATA</code>) · AF3 파생 지표는 AlphaFold Server Output Terms of Use(<code>terms_of_use.md</code>)"],
-        ["정직성 고지", "검색된 공개 인덱스에서 #135 선행 감사 0팀(우선권 주장 아님); 습식 실험 없음; 단일 seed(의사반복); 31지표 완전분리 0; canonical register 0/10; <code>has_clash = 0.0</code>은 겹침 없음이 아님(10/10 DNA 모델 &lt;2.0 Å); ranking_score apo 우선; 미실행 대조 3종; 원문 전 게놈 통계 미재현"],
+        ["정직성 고지", "검색된 공개 인덱스에서 #135 선행 감사 0팀(우선권 주장 아님); 습식 실험 없음; <b>단일 seed 의사반복(탐색적 기술통계)</b>; 31지표 표본 수준 분리 0; canonical register 0/10; <code>has_clash = 0.0</code>은 전역 충돌 플래그(체인 50% 초과 또는 100개 초과 충돌 원자)이며 임계치 이하 국소 중첩(10/10 DNA 모델 &lt;2.0 Å, 143쌍)을 배제하지 않음; ranking_score는 순위–계면 지표 불일치(고유 apex 아님 = apo 우선); 미실행 대조 3종; 원문 전 게놈 통계 미재현; 공동유전 배제 실패 p=0.25; Thr7 미검증; <i>B. piniaria</i> 미입증; 선택 편향 크기 미확정"],
     ]
     st.append(table_block(1, "문서 정보", make_table(docinfo, [82, 421], font_size=6.8, leading=9.0)))
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
-        ["<b>v1.0.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
-         "초기 빌드(로컬 전용 패키지, <code>publish/conj135-helitron-15aa-audit/</code>; 미투고 · DOI pending). "
-         "Phase 1 재검증 스냅샷(<i>E. disa</i> GCA_964271725.1; 330,957 ORF → 81 PF14214 hit → 14 배열 ORF → 5 family·7좌표 33/33; 선행 감사 0팀). "
+        ["<b>v1.1.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>로컬 개정판(미배포; push/Release/tag/Zenodo/새 DOI 없음)</b> — v1.0.0 공개 기록(Version DOI 10.5281/zenodo.25711857) 기준. "
+         "<b>축 1</b> 2026-12-28 독립 통계감사 반영: 5 family·7좌표(33/33 → 중복 제거 <b>24/24</b>), n_eff 21.35/7.51/4.56/1.56–2.34, "
+         "Thr7 예외 0건·미검증(사후 보정 p 0.000025–0.002000), 우연 확률 1/40,000 → 길이·G 개수별 배열 교환 <b>p=0.25</b>(공동유전 배제 실패), "
+         "역순/이동 대조 15/33·11/33·11/33, <i>B. piniaria</i> 미입증(회문 7/10·원형 이동 9/10·p=0.2619/0.3000·5 ORF 합산 17/33 vs 26/33·p=0.4107), "
+         "16 vs 14 ORF·4/7 재현성 잡음 해소. <b>축 2</b> 피어리뷰 Major Revision 표준: 초록 최상단 단일 seed 의사반복(실질 n=1/조건) 명시, "
+         "5/5·15/15·0/31은 탐색적 기술통계로 격하, <i>DNA 연관 예측 구조 변화</i>·예측 신뢰도 상승/하락·계면 예측 신뢰도 용어, "
+         "<code>has_clash</code> 전역 정의 명시·국소 중첩 표현, <code>ranking_score</code> 공식 산식·순위–계면 지표 불일치, <code>useStructureTemplate: false</code> 추론 시 템플릿 차단(MSA·학습 기억 유지). "
+         "AF3 원시 수치·CSV·그림·<code>data/phase1/</code> JSON은 v1.0.0 동결(변조 없음); <code>results/independent_audit_v1_1_0.json</code> 추가."],
+        ["<b>v1.0.0</b>", "2026-12-28<br/>업데이트: 2026-12-28 18:20 KST<br/>(빌드 17:55 KST)",
+         "초기 공개 프리프린트(v1.0.0; GitHub Release id 500604461; Zenodo record 25711857; Version DOI 10.5281/zenodo.25711857). "
+         "Phase 1 재검증 스냅샷(<i>E. disa</i> GCA_964271725.1; 330,957 ORF → 81 PF14214 hit → 14 P-앵커 배열 ORF → 5 family·7좌표 33/33; 선행 감사 0팀). "
          "<b>AF3 3조건 × 5모델 = 15모델</b>(native 135001; G/C 교환 135002; apo 135006) — 전부 <code>useStructureTemplate: false</code>, "
          "<code>_ma_template</code> 0행; 출력 mmCIF·토큰 수로 체인 귀속 확인. 미실행 입력 3종은 NOT EXECUTED 표시. "
          "전 지표 원시 출력에서 재계산 → <code>results/verified_numbers.json</code> (+ CSV 3종). 그림 1–3(300 dpi PNG+PDF), 15모델 전체 표(부록 A), 주장별 판정표(부록 B), 용어(부록 C), 국문 PDF."],
@@ -565,10 +585,10 @@ def build_story():
         "좌표의 구조 검증만 수행했다. Phase 1이 준비한 대조 3종(역순 배열, unit-swap, H↔N 치환)은 실행하지 않았으며 <code>inputs/not_executed/</code>에 "
         "NOT EXECUTED로 표시해 두었다.", "body"))
     st.append(P(
-        "<b>주장하는 것:</b> (i) 서열 수준 H→G/N→C 규칙이 <i>E. disa</i> 7좌표에서 33/33으로 성립한다; (ii) AF3에서 native와 G/C 교환 dsDNA가 "
-        "세 번째 염기 종류와 무관하게 같은 폴딩·같은 신뢰도로 모델링된다; (iii) <code>has_clash = 0.0</code>이 10/10 DNA 모델의 2.0 Å 미만 겹침을 "
-        "가린다; (iv) AF3 <code>ranking_score</code>가 DNA 없는 apo 모델을 1위로 채점한다. <b>주장하지 않는 것:</b> 코드의 반증, 33/33 상관의 인과성, "
-        "염기 특이적 결합, 습식 결합, 우선권.", "body"))
+        "<b>주장하는 것:</b> (i) 서열 수준 H→G/N→C 규칙이 <i>E. disa</i> 7좌표에서 33/33(중복 제거 24/24, 5 family)으로 성립한다; (ii) AF3에서 native와 G/C 교환 dsDNA가 "
+        "세 번째 염기 종류와 무관하게 유사한 예측 구조·신뢰도를 보인다(탐색적 기술통계, 단일 seed 의사반복); (iii) 전역 <code>has_clash = 0.0</code> 플래그가 10/10 DNA 모델의 2.0 Å 미만 "
+        "국소 중첩과 공존한다(전역 충돌 플래그 임계치 이하); (iv) AF3 <code>ranking_score</code>가 DNA 없는 apo 모델을 1위로 채점한다(순위–계면 지표 불일치). "
+        "<b>주장하지 않는 것:</b> 코드의 반증, 33/33 상관의 인과성(공동유전 배제 실패 p=0.25), 염기 특이적 결합, 습식 결합, 우선권.", "body"))
 
     # ================= Ⅱ. Phase 1 =================
     st.extend(h1("Ⅱ", "Phase 1 — 공개 기록 재검증 (2026-12-28)"))
@@ -592,9 +612,10 @@ def build_story():
         ["게놈", "<i>Erebia disa</i> GCA_964271725.1 · 584.06 Mb · 46 서열 · 주석 없음"],
         ["6-frame ORF (≥100 aa)", "330,957"],
         ["Pfam PF14214(<i>Helitron_like_N</i>) hmmsearch hit (E ≤ 1e-3)", "81"],
-        ["15-aa period-15 배열 보유 ORF", "14"],
+        ["P-앵커 15-aa period-15 배열 보유 ORF (원시 16 − 비-P-앵커 3-unit 2; §2.6.5)", "14"],
         ["5′ 4-bp 반복 배열까지 짝지어진 좌표 (5 family)", "7"],
-        ["단위 ↔ 반복 일치", f"<b>{P1['matched_positions']}/{P1['total_units']} ({100 * P1['match_rate']:.0f}%)</b>"],
+        ["단위 ↔ 반복 일치 (원시)", f"<b>{P1['matched_positions']}/{P1['total_units']} ({100 * P1['match_rate']:.0f}%)</b>"],
+        ["동일 사본 9자리(27.3%) 중복 제거 후 일치", "<b>24/24 (5 family)</b>"],
     ]
     st.extend(table_split(4, "Phase 1 게놈 스캔 퍼널 (<i>E. disa</i>)", make_table(t_funnel, [280, 223], font_size=6.6, leading=8.8)))
     st.append(P(
@@ -602,15 +623,15 @@ def build_story():
         "(코돈 변성 정규식 0 hit; 완화 6-frame 정규식 <code>[VILM][RK][RK][YF][QE][QE][RK][HKRN]</code>으로 <i>E. disa</i> 35·<i>B. piniaria</i> 31 "
         "무작위 수준 hit, ≥9/15 0건). <i>E. disa</i>의 unit은 발산형이다(예 <code>PQSNRKAVQQYTAAH</code>, <code>PQVHQEAVQRYTVTH</code>). "
         "<i>B. piniaria</i>(GCA_977969895.1; ORF 385,375 · PF14214 45 hit · 배열 ORF 18개)의 unit은 컨센서스에 더 가깝지만"
-        "(<code>PEVHRESVKKYTSSK</code> 등) 이번 패스의 반복 배열 일치는 부분(대표 7/10)이라 <b>[미확인]</b>으로 표기한다.", "body"))
+        "(<code>PEVHRESVKKYTSSK</code> 등) 교차종 재현성은 <b>미입증</b>이다 — 대표 예측 <code>CCGGGGGGCC</code>는 회문(원방향=역순 7/10, 원형 이동 최고 9/10, G/C 고정 p=0.2619, 원형 이동 p=0.3000), 18 ORF 중 동일 길이 중복 제거 5 ORF 합산 제안 17/33 &lt; 역순 19/33 &lt; 무조건 G 26/33 (조성 기대 15.5/33, 합산 조건부 p=0.4107; 원 가설 별도 장독해 14/17과 구분).", "body"))
 
-    st.extend(h2("2.3 33/33 H→G / N→C 코드 매트릭스"))
+    st.extend(h2("2.3 33/33 H→G / N→C 코드 매트릭스 — 중복 제거 24/24 병기"))
     tmat = [["Family", "ORF (chrom|strand|frame|aa0|aa1)", "ORF aa", "units", "pos4 (N→C)", "예측 3′ (5′→3′)", "관측 3′ (5′→3′)", "일치"]]
     for f in P1["families"]:
         tmat.append([f"<b>{f['id']}</b>", f"<code>{esc(f['orf'])}</code>", str(f["orf_len_aa"]), str(f["n_units"]),
                      f["pos4_NtoC"], f"<b>{f['predicted_3rd_5to3']}</b>", f"<b>{f['observed_3rd_5to3']}</b>", f"<b>{f['match']}</b>"])
     tmat.append(["<b>합계</b>", "", "", f"<b>{P1['total_units']}</b>", "", "", "", f"<b>{P1['matched_positions']}/{P1['total_units']} (100%)</b>"])
-    st.extend(table_split(5, "Phase 1 코드 매트릭스 — 5 family / 7좌표, 33/33 일치 (스냅샷에서 본 스크립트로 재유도)",
+    st.extend(table_split(5, "Phase 1 코드 매트릭스 — 5 family / 7좌표 33/33 (A·B 동일 사본 9자리 제외 시 24/24); 스냅샷에서 재유도",
                           make_table(tmat, [42, 128, 33, 26, 46, 48, 48, 53], font_size=5.8, leading=7.8)))
     st.append(P(
         f"대표 FamA_1(AF3 입력; ORF <code>OZ186320.1|-|2|5650704|5651738</code>, 1034 aa; array aa 428–502; + strand 좌표 2,201,111–2,201,131):<br/>"
@@ -624,7 +645,7 @@ def build_story():
         "<b>Phase 1의 자기반증.</b> (i) 표본은 <i>E. disa</i> 1종(<i>B. piniaria</i>는 부분)이며 원문의 전 게놈 통계(90/156 등)는 재계산하지 않았다. "
         "(ii) exon-less/exon-bearing 구분 없이 완전 intact ORF만 사용했다. (iii) repeat 수 = unit 수인 경우만 일치로 세었다(원문은 repeat = unit + 1까지 허용). "
         "(iv) 33/33 일치의 단순 우연 확률은 2^-33 수준이지만, 반복 배열과 단위가 같은 계통에서 공동유전(coinheritance)될 수 있어 "
-        "<b>단백질–DNA 인식의 증거가 아니다</b>(원문도 같은 한계 명시).", "body"))
+        "<b>단백질–DNA 인식의 증거가 아니다</b>(원문도 같은 한계 명시). (v) 독립 감사: 동일 사본(A 2좌표·B 2좌표) 9자리(27.3%)를 제거하면 <b>24/24 (5 family)</b>; n_eff 민감도 21.35/7.51/4.56/1.56–2.34; Thr7 예외 적용 0건(*E. disa* 33단위, *B. piniaria* 115단위); 길이·G 개수별 전체 배열 교환에서 가능한 배정 4가지 → <b>p=0.25</b>로 공동유전 배제 실패.", "body"))
 
     st.extend(h2("2.4 템플릿 순환성 — 없음"))
     t_tc = [
@@ -632,7 +653,7 @@ def build_story():
         ["UniProt <i>E. disa</i> (taxon 1664817)", "<b>0 entries</b> → 이 서열에 대한 AFDB 모델 없음"],
         ["PDB 'Helitron transposase'", "<b>7LCC</b> 하나(박쥐 Helraiser + LTS, cryo-EM 3.66 Å) — 모델 잔기 <b>110–1495</b>, N-말단 <b>1–109 미해상</b>(STPR-유사 영역)"],
         ["STPR/FMBP-1 선례", "<b>5D23</b>(1.95 Å, 13-bp) · <b>5D2Q</b>(2.40 Å, 20-bp) · <b>5D2S</b>(2.20 Å, 18-bp): 23-aa 반복(2-aa linker + 21-aa helix), 반복당 4 bp, 주로 major groove를 따라 <b>모양(shape)</b> 판독; 15-aa unit과 서열 비상동"],
-        ["판정", "템플릿 순환성 없음(AF3 <code>useStructureTemplate: false</code>; <code>templates/</code> 0개; 15/15 mmCIF <code>_ma_template</code> 0행)"],
+        ["판정", "템플릿 순환성 없음(AF3 <code>useStructureTemplate: false</code> = <b>추론 시 템플릿 차단, MSA·학습 기억은 유지</b>; <code>templates/</code> 0개; 15/15 mmCIF <code>_ma_template</code> 0행)"],
     ]
     st.extend(table_split(6, "템플릿 순환성·도메인 상태", make_table(t_tc, [92, 411], font_size=6.3, leading=8.4)))
     st.append(P(
@@ -653,8 +674,85 @@ def build_story():
                           make_table(t_in, [18, 32, 150, 26, 142, 135], font_size=5.8, leading=7.7)))
     st.append(P(
         "공통 형식: top-level 1-element list · <code>dialect: alphafoldserver</code> · <code>version 3</code> · <code>modelSeeds</code> 문자열 1개 · "
-        "모든 proteinChain <code>useStructureTemplate: false</code> · name/stem <code>[A-Za-z0-9_]+</code> · DNA 두 체인은 reverse complement. "
-        "Phase 1 입력 검증 6/6 유효, 오류 0(<code>data/phase1/inputs_validation.json</code>).", "body"))
+        "모든 proteinChain <code>useStructureTemplate: false</code> — <b>추론 시 템플릿 차단(MSA·학습 기억은 유지)</b> · name/stem <code>[A-Za-z0-9_]+</code> · DNA 두 체인은 reverse complement. "
+        "Phase 1 입력 검증 6/6 유효, 오류 0(<code>data/phase1/inputs_validation.json</code>). 조건당 seed 1개(5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리)이며 모든 5/5·15/15·0/31 표기는 탐색적 기술통계다.", "body"))
+    st.append(Spacer(1, 4))
+
+    # ================= 2.6 독립 통계감사 (v1.1.0) =================
+    st.extend(h2("2.6 독립 통계감사(2026-12-28) — 공통조상·과적합·우연 확률·교차종"))
+    st.append(P(
+        "2026-12-28 독립 수리·통계 감사(GitHub v1.0.0 JSON 6종 재계산)의 검증 수치를 정확히 반영한다(<code>results/independent_audit_v1_1_0.json</code>). "
+        "원시 스냅샷 <code>data/phase1/</code>은 변조하지 않았다.", "body"))
+    t_fam = [
+        ["패밀리", "좌표", "관측 패턴", "동일 사본"],
+        ["<b>A</b>", "2", "<code>GGCGC</code>", "예 — FamA_1·FamA_2 단백질·DNA 배열 완전 동일"],
+        ["<b>B</b>", "2", "<code>GGCG</code>", "예 — FamB_1·FamB_2 단백질·DNA 배열 완전 동일"],
+        ["<b>C</b>", "1", "<code>GCGCC</code>", "—"],
+        ["<b>G</b>", "1", "<code>GCCGC</code>", "—"],
+        ["<b>F</b>", "1", "<code>CCGGG</code>", "—"],
+    ]
+    st.extend(table_split("2.6-1", "패밀리 5개·좌표 7개 (4·7번 잔기 제외 유사도; A·B 사본 완전 동일)", make_table(t_fam, [50, 40, 70, 313], font_size=6.2, leading=8.3)))
+    st.append(P(
+        "• <b>중복 제거:</b> 처음 33/33 → 동일 사본 9자리(27.3%; A 5 + B 4) 중복 제거 후 <b>24/24 (5 family)</b> 병기.<br/>"
+        "• <b>n_eff 민감도:</b> 동일 사본만 완전상관 <b>21.35</b> · family 내 추가 상관 0.5 <b>7.51</b> · family=1사건 <b>4.56</b> · 공통 진화 가지 반영 <b>1.56–2.34</b> (실제 계통 독립 사건 수는 현 자료로 확정 불가).", "body"))
+    t_neff = [
+        ["상관관계 가정", "n_eff"],
+        ["동일 사본만 완전상관", "21.35"],
+        ["family 내 추가 상관 0.5", "7.51"],
+        ["family 전체가 하나의 사건", "4.56"],
+        ["공통 진화 가지까지 반영한 모형", "1.56–2.34"],
+    ]
+    st.extend(table_split("2.6-2", "유효 표본 수(n_eff) 민감도", make_table(t_neff, [330, 143], font_size=6.3, leading=8.4)))
+    t_thr = [
+        ["항목", "결과"],
+        ["Thr7 예외 규칙(Asn→G) 적용 사례", "<b><i>E. disa</i> 33단위 0건 · <i>B. piniaria</i> 115단위 0건</b> → 예외 삭제해도 33/33 유지(예외 규칙 자체는 <b>미검증</b>)"],
+        ["기본 규칙 (G/C 고정 사후 보정 p)", "0.000025"],
+        ["Thr7 예외 선택", "0.000025"],
+        ["다른 14위치 × 20잔기 예외", "0.000025"],
+        ["모든 이진 대응표", "0.000075"],
+        ["양방향 정렬", "0.000150"],
+        ["양방향 + 전체 공통 이동", "0.002000"],
+    ]
+    st.extend(table_split("2.6-3", "Thr7 예외 규칙 과적합 감사 — 패밀리별 G/C 개수 고정 조건부", make_table(t_thr, [185, 288], font_size=6.0, leading=8.0)))
+    t_chance = [
+        ["귀무모형", "완전 일치 확률"],
+        ["독립 33회 이진 시행", "1/8,589,934,592"],
+        ["7좌표별 G/C 비율 고정", "1/1,600,000"],
+        ["중복 제거 + G/C 비율 고정", "1/40,000"],
+        ["4-bp 모티프 배경까지 고정", "1/5,760"],
+        ["패밀리별 독립 원형 이동", "1/2,500"],
+        ["모든 패밀리 공통 원형 이동", "1/20"],
+        ["길이별 패밀리 전체 배열 교환", "1/24"],
+        ["길이·G 개수별 전체 배열 교환 (A↔F, C↔G, B 고정 → 4가지)", "<b>1/4 (p = 0.25)</b>"],
+    ]
+    st.extend(table_split("2.6-4", "<i>E. disa</i> 33/33의 귀무모형별 완전 일치 확률", make_table(t_chance, [330, 143], font_size=6.0, leading=8.0)))
+    t_ctrl = [
+        ["정렬 방식", "전체", "중복 제거"],
+        ["원래 방향", "33/33", "24/24"],
+        ["역순", "15/33", "10/24"],
+        ["왼쪽 1칸 이동", "11/33", "8/24"],
+        ["오른쪽 1칸 이동", "11/33", "8/24"],
+    ]
+    st.extend(table_split("2.6-5", "역순·이동 대조 (원시·중복 제거)", make_table(t_ctrl, [233, 120, 120], font_size=6.2, leading=8.2)))
+    t_bp = [
+        ["항목", "결과"],
+        ["대표 7/10", "예측 <code>CCGGGGGGCC</code> = <b>회문(palindrome)</b> → 역순도 7/10; 원형 이동 최고 <b>9/10</b>; G/C 고정 정확검정 p=0.2619; 원형 이동 p=0.3000"],
+        ["18 ORF 중 동일 길이 중복 제거 5 ORF 합산", "제안 코드 <b>17/33</b> &lt; 역순 <b>19/33</b> &lt; <b>무조건 G 26/33</b> (조성 기반 무작위 기대 15.5/33; 합산 조건부 p=0.4107)"],
+        ["원 가설의 별도 장독해 14/17", "별도 자료로 구분"],
+    ]
+    st.extend(table_split("2.6-6", "<i>B. piniaria</i> 교차종 재현성 — 미입증", make_table(t_bp, [150, 323], font_size=5.9, leading=7.9)))
+    st.append(P(
+        "<b>판정:</b> 단순 G/C 우연설은 조건부 기각되고 위치 특이 순서 대응은 강하나, <b>공동유전 가설 배제에는 통계적 검정력 부족(p=0.25)</b>; Thr7 예외 규칙은 미검증; "
+        "<i>B. piniaria</i> 교차종 코드 보존은 미입증; 직접적인 단백질-DNA 판독은 미입증.", "body"))
+    st.append(P(
+        "<b>2.6.5 내부 재현성 잡음 해소(16 vs 14 ORF · 4/7):</b> 초기 <code>array_loci_analysis.json</code>(08 스캔)은 <b>16</b> 후보 ORF를 나열하며, 이 중 비-P-앵커 3-unit 후보 2개"
+        "(<code>OZ186311.1|+|2|2479737|2481458</code>, <code>OZ186327.1|+|1|2025496|2027419</code>; <code>TSIGGNPISRYGIPE…</code>)를 제외한 <b>14 P-앵커 ORF</b>가 보고서 수치다(7 최종좌표 + 7 미확정 배열). "
+        "초기 엄격 <code>CT[GC]A</code> 반복 목록에서 최종 DNA 전체가 그대로 일치하는 것은 <b>4/7</b>(FamA_1, FamA_2, FamB_1, FamB_2)이며, FamC·FamG·FamF는 <code>TTCA</code>/<code>GTCA</code>로 부분만 포착했다. "
+        "최종 7좌표 단위 절단은 모두 초기 offset 절단과 다르다(+5/+7/−5 aa, FamC 4-unit 절단). 경계 재정렬과 반복 정의 변경으로 설명되나 전체 선별 이력 복원 불가로 선택 편향 크기는 <b>미확정</b>. "
+        "원시 JSON은 변조하지 않았고 상세는 <code>docs/phase1-audit-2026-12-28.md</code> §10 부록에 있다.", "body"))
+    st.append(P(
+        "<b>권고 결론(정확히 유지):</b> “<i>E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. "
+        "그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.</i>”", "body"))
     st.append(Spacer(1, 4))
 
     # ================= Ⅲ. Phase 2 =================
@@ -664,14 +762,14 @@ def build_story():
         "모든 모델은 출력 mmCIF와 full-data JSON에서 검증했다(입력 순서를 가정하지 않음): <b>chain A</b> Cα 서열 = 75-aa FamA_1 배열(75), "
         "<b>chain B</b> P 서열 = 40-nt DNA top, <b>chain C</b> P 서열 = 40-nt DNA bottom(DNA 작업); 토큰 수 A=75, B=40, C=40(DNA 작업)/A=75(apo); "
         "원자 수 A=628(15/15). 출력 체인 순서는 3개 작업 모두 제출 순서와 같다(<b>AF3 체인 재배치 없음</b>). "
-        "템플릿-프리: 작업 요청 3/3 <code>useStructureTemplate: false</code>, <code>templates/</code> 디렉터리 0개, <b>15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>. "
+        "템플릿-프리: 작업 요청 3/3 <code>useStructureTemplate: false</code> — <b>추론 시 템플릿 차단(MSA·학습 기억은 유지)</b>, <code>templates/</code> 디렉터리 0개, <b>15/15 mmCIF에서 <code>_ma_template</code> 행 0</b>. "
         f"DNA 이중가닥 무결성: 10/10 DNA 모델에서 40/40 Watson–Crick 염기쌍 형성(염기 최소 거리 {BP['native']['mean_min_base_dist_range']} Å native, "
         f"{BP['gcex']['mean_min_base_dist_range']} Å G/C 교환), B–C chain-pair ipTM {R('native', 'pair_iptm_B_C')} / {R('gcex', 'pair_iptm_B_C')}, "
         f"PAE 최소 B→C {R('native', 'pae_min_B_to_C')} / {R('gcex', 'pae_min_B_to_C')} Å.", "body"))
 
-    st.extend(h2("3.2 DNA 유도 폴딩 (apo → +DNA)"))
+    st.extend(h2("3.2 DNA 연관 예측 구조 변화 (apo → +DNA; 탐색적 기술통계)"))
     t_fold = [
-        ["지표 (5모델 범위)", "N native dsDNA", "G G/C 교환 dsDNA", "A apo", "Δ vs apo (N / G)", "apo 대비 분리"],
+        ["지표 (5모델 범위)", "N native dsDNA", "G G/C 교환 dsDNA", "A apo", "Δ vs apo (N / G)", "apo 대비 표본 수준 분리"],
     ]
     sep_pair = CMP["native_vs_apo"]
     sep_pair_g = CMP["gcex_vs_apo"]
@@ -684,7 +782,7 @@ def build_story():
     ]
     for key, lab, fmt, dv in rows_def:
         both = sep_pair[key]["complete_separation"] and sep_pair_g[key]["complete_separation"]
-        sep = "예 5-vs-5" if both else "아니오(겹침; apo m0 0.45)"
+        sep = "기술적 5-vs-5" if both else "아니오(겹침; apo m0 0.45)"
         if key == "plddt_protein_CA":
             t_fold.append([f"<b>{lab}</b>", f"<b>{R('native', key, fmt)}</b>", f"<b>{R('gcex', key, fmt)}</b>", f"<b>{R('apo', key, fmt)}</b>", f"<b>{dv}</b>", sep])
         elif key == "pae_median_AA":
@@ -693,15 +791,15 @@ def build_story():
             t_fold.append([f"<b>{lab}</b>", f"<b>{R('native', key, fmt)}</b>", f"<b>{R('gcex', key, fmt)}</b>", f"<b>{R('apo', key, fmt)}</b>", f"<b>{dv}</b>", sep])
         else:
             t_fold.append([lab, R('native', key, fmt), R('gcex', key, fmt), R('apo', key, fmt), dv, sep])
-    st.extend(table_split(8, "apo 대비 DNA 유도 폴딩 — 조건별 5모델 범위와 Δ",
+    st.extend(table_split(8, "apo 대비 DNA 연관 예측 구조 변화 — 조건별 5모델 범위와 Δ (탐색적 기술통계)",
                           make_table(t_fold, [88, 66, 66, 62, 78, 143], font_size=6.1, leading=8.2)))
     st.append(P(
-        f"두 dsDNA 조건 모두 5/5 모델에서 apo 대비 배열을 접는다(Cα pLDDT +{DV['plddt_protein_CA']['native']:.2f} / +{DV['plddt_protein_CA']['gcex']:.2f}; "
+        f"두 dsDNA 조건 모두 5모델에서 apo 대비 <b>DNA 연관 예측 구조 변화</b>(예측 신뢰도 상승)를 보인다(Cα pLDDT +{DV['plddt_protein_CA']['native']:.2f} / +{DV['plddt_protein_CA']['gcex']:.2f}; "
         f"PAE 중앙값 {DV['pae_median_AA']['native']:+.2f} / {DV['pae_median_AA']['gcex']:+.2f} Å; pTM +{DV['ptm']['native']:.3f} / +{DV['ptm']['gcex']:.3f}). "
-        "완전 5-vs-5 분리는 pLDDT(Cα/all)·PAE 중앙값·pTM에서 성립한다(교환가능성 가정 시 정확 순열확률 단측 1/252). 조건당 seed가 하나라 "
-        "5모델은 의사반복이며 기술적 기술(descriptive)로만 읽는다.", "body"))
+        "표본 수준 5-vs-5 분리는 pLDDT(Cα/all)·PAE 중앙값·pTM에서 보이며(교환가능성 가정 시에만 정확 순열확률 단측 1/252), "
+        "조건당 seed가 하나(5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리)이므로 <b>탐색적 기술통계(exploratory descriptive separation)</b>로만 읽는다.", "body"))
 
-    st.extend(h2("3.3 native vs G/C 교환 — 염기 특이 판독 비분리"))
+    st.extend(h2("3.3 native vs G/C 교환 — 염기 특이 판독 비분리 (탐색적 기술통계)"))
     t_cmp = [["지표 (5모델 범위)", "N native dsDNA", "G G/C 교환 dsDNA", "N > G (25 교차쌍)"]]
     for key, lab, fmt in [
         ("pair_iptm_A_B", "chain-pair ipTM A–B (단백질–top)", "{:.2f}"),
@@ -723,12 +821,12 @@ def build_story():
     ]:
         c = CMP["native_vs_gcex"][key]
         t_cmp.append([lab, R('native', key, fmt), R('gcex', key, fmt), f"{c['n_cross_pairs_a_gt_b']}/25"])
-    st.extend(table_split(9, "native vs G/C 교환 — 비교한 31개 지표 중 완전 5-vs-5 분리 0개",
+    st.extend(table_split(9, "native vs G/C 교환 — 비교한 31개 지표 중 완전 5-vs-5 분리 0개 (탐색적 기술통계)",
                           make_table(t_cmp, [180, 95, 95, 83], font_size=6.1, leading=8.2)))
     st.append(P(
-        f"모든 범위가 겹친다. G/C 교환 DNA는 native 이상으로 잘 결합·폴딩한다(평균 Cα pLDDT {MN('gcex', 'plddt_protein_CA')} vs {MN('native', 'plddt_protein_CA')}; "
+        f"모든 범위가 겹친다. G/C 교환 DNA의 예측 신뢰도·계면 지표가 native 이상으로 높다(평균 Cα pLDDT {MN('gcex', 'plddt_protein_CA')} vs {MN('native', 'plddt_protein_CA')}; "
         f"native 우세 2/25 교차쌍; 접촉 &lt;4 Å 평균 {MN('native', 'contacts_lt4', '{:.1f}')} vs {MN('gcex', 'contacts_lt4', '{:.1f}')}). "
-        "단백질–DNA chain-pair ipTM은 두 조건 모두 0.06–0.08로 낮고 반올림 안에서 같으며, DNA 이중가닥 자체는 B–C ipTM 0.31–0.36으로 높다.", "body"))
+        "단백질–DNA 계면 예측 신뢰도(chain-pair ipTM)는 두 조건 모두 0.06–0.08로 낮고 반올림 안에서 같으며, DNA 이중가닥 자체는 B–C ipTM 0.31–0.36으로 높다.", "body"))
 
     st.extend(h2("3.4 pos4(His/Asn) 접촉 미끄러짐 지도"))
     st.append(P(
@@ -752,7 +850,7 @@ def build_story():
         f"(평행 {tot['n_models_parallel_to_top_strand']} / 역평행 {tot['n_models_antiparallel_to_top_strand']}; native 역평행 4+평행 1, "
         "G/C 교환 역평행 1+평행 4). canonical register를 재현한 모델은 <b>0/10</b>이며, 한 모델 안에서도 잔기마다 접촉 염기가 미끄러진다.", "body"))
 
-    st.extend(h2("3.5 has_clash = 0.0 vs 2.0 Å 미만 겹침 — 10/10 DNA 모델 모순"))
+    st.extend(h2("3.5 전역 has_clash = 0.0 플래그 vs 2.0 Å 미만 국소 중첩 — 전역 충돌 플래그 임계치 이하의 국소 중첩 (DNA 10/10 모델)"))
     t_cl = [["조건", "has_clash=0", "min&lt;2.0 Å 모델", "min&lt;1.5 Å 모델", "쌍 &lt;2.0 Å", "쌍 &lt;1.5 Å", "최소 거리 (Å)", "모델당 쌍"]]
     for cond, nm in [("native", "native"), ("gcex", "G/C 교환"), ("apo", "apo")]:
         b = CL["by_condition"][cond]
@@ -762,13 +860,16 @@ def build_story():
                      f"{b['n_models_min_dist_lt1_5']}/{b['n_models']}", str(b["sub2_pairs_total"]), str(b["sub15_pairs_total"]), mr, pr])
     t_cl.append(["<b>합계</b>", f"<b>{CL['n_models_has_clash_0']}/15</b>", f"<b>{CL['n_models_min_dist_lt2']}/10 DNA</b>",
                  f"<b>{CL['n_models_min_dist_lt1_5']}/10 DNA</b>", f"<b>{CL['total_sub2_pairs']}</b>", f"<b>{CL['total_sub15_pairs']}</b>", "0.38", "2–54"])
-    st.extend(table_split(11, "has_clash 플래그 vs 재계산 단백질–DNA 중원자 겹침", make_table(t_cl, [48, 44, 58, 58, 46, 44, 62, 43], font_size=6.0, leading=8.0)))
+    st.append(P(
+        "<b><code>has_clash</code> 공식 정의:</b> AF3 <code>has_clash</code>는 <b>전역 충돌 플래그</b>로, 한 체인의 잔기 50% 초과 또는 100개 초과 충돌 원자를 기준으로 한다. "
+        "15/15 모델의 0.0은 이 전역 임계치를 넘지 않았다는 뜻일 뿐이며, 아래 2.0 Å 미만 <b>국소 중첩(전역 충돌 플래그 임계치 이하)</b>을 배제하지 못한다.", "body"))
+    st.extend(table_split(11, "전역 has_clash 플래그 vs 재계산 단백질–DNA 중원자 국소 중첩", make_table(t_cl, [48, 44, 58, 58, 46, 44, 62, 43], font_size=6.0, leading=8.0)))
     top_res = ", ".join(f"res {r}({n}쌍)" for r, n in CL["sub2_pair_residue_top"][:8])
     ex = "; ".join(f"{e['protein_res']} {e['protein_aa']}–{e['dna_chain']}{e['dna_res']} {e['dna_comp']} {e['dist']} Å" for e in CL["sub2_residue_top_examples"][:3])
     st.append(P(
-        f"겹침 다발 잔기: {top_res}. 예: {ex}. <code>has_clash</code> 플래그는 15/15 모델에서 0.0이며 이 겹침들을 포착하지 못한다.", "body"))
+        f"겹침 다발 잔기: {top_res}. 예: {ex}. <code>has_clash</code> 플래그는 15/15 모델에서 0.0인데, 이는 전역 임계치를 넘지 않았다는 뜻이며 임계치 이하 국소 중첩들을 배제하지 못한다.", "body"))
 
-    st.extend(h2("3.6 ranking_score 역전 — DNA 없는 apo 모델이 1위"))
+    st.extend(h2("3.6 ranking_score 역전 — 순위–계면 지표 불일치(알고리즘 결함 아님)"))
     t_rk = [["조건", "m0", "m1", "m2", "m3", "m4", "최고"]]
     for cond, nm in [("apo", "apo"), ("native", "native"), ("gcex", "G/C 교환")]:
         v = [x["ranking_score"] for x in RT["by_condition"][cond]]
@@ -777,7 +878,8 @@ def build_story():
     st.append(P(
         f"15개 모델 전체에서 가장 높은 <code>ranking_score</code>는 DNA 없는 <b>apo m0({RT['apo_m0_ranking_score']:.2f})</b>이며, "
         f"native 최고(0.40)·G/C 교환 최고(0.37)보다 높다. apo m0는 DNA 복합체 {RT['n_dna_models_beaten_by_apo_m0']}/{RT['n_dna_models']}개를 앞선다. "
-        "ranking 기반 모델 선택은 리간드 없는 모델을 고르게 된다.", "body"))
+        "공식 산식 <code>ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>에서 apo는 pTM·fraction_disordered가 높아 생기는 "
+        "<b>예상된 순위–계면 지표 불일치(알고리즘 결함 아님)</b>이며, 계면 지표(chain-pair ipTM·PAE)는 별도로 보고한다. ranking 기반 모델 선택은 리간드 없는 모델을 고르게 된다.", "body"))
     st.append(Spacer(1, 4))
 
     # ================= figures =================
@@ -787,19 +889,18 @@ def build_story():
     st.append(figure_block(2, "fig2_apo_vs_dna_15models.png",
                            "apo vs native vs G/C 교환 — A Cα pLDDT · B 단백질 내 PAE 중앙값 · C pTM · D chain-pair ipTM · E PAE A→가닥 · F DNA pLDDT (15모델)."))
     st.append(figure_block(3, "fig3_clash_ranking_pos4_slip.png",
-                           "has_clash 모순(A) · ranking_score 역전(B) · pos4 접촉 미끄러짐 지도(C)."))
+                           "전역 has_clash 플래그 vs 임계치 이하 국소 중첩(A) · ranking_score 역전(B) · pos4 접촉 미끄러짐 지도(C). (그림 파일은 v1.0.0 동결)"))
 
     # ================= Ⅳ. 논의 =================
     st.extend(h1("Ⅳ", "논의와 정직한 해석"))
     st.append(P(
-        "1. <b>서열 규칙은 이 표본에서 실제이지만 상관이다.</b> <i>E. disa</i> 7좌표·5 family에서 33/33 일치를 게놈에서 독립 재유도해 원문의 "
-        "패턴을 확인했다. 그러나 반복 배열과 단백질 단위는 같은 locus에 있으므로 공동유전만으로도 같은 상관이 생길 수 있다(원문도 명시).", "body"))
+        "1. <b>서열 규칙은 이 표본에서 실제이지만 상관이며, 공동유전은 배제되지 않는다.</b> <i>E. disa</i> 7좌표·5 family 33/33을 게놈에서 독립 재유도해 확인했고, A·B 동일 사본 9자리(27.3%)를 제거하면 <b>24/24(5 family)</b>다. 독립 감사는 단순 G/C 우연설을 조건부 기각하고 위치 특이 순서 대응을 강하게 지지하나(e.g. 1/40,000 중복 제거+G/C 고정), 길이·G 개수별 전체 배열 교환에서는 가능한 배정이 4가지뿐이라 <b>p=0.25</b>로 <b>공동유전 가설 배제에 실패</b>한다(통계적 검정력 부족). n_eff 민감도 21.35/7.51/4.56/1.56–2.34; Thr7 예외는 0건 적용·미검증; <i>B. piniaria</i> 교차종 재현성은 미입증(회문·17/33 vs 26/33).", "body"))
     st.append(P(
-        "2. <b>AF3는 75-aa 배열의 DNA 유도 폴딩을 모델링한다.</b> dsDNA를 넣으면 Cα pLDDT 64.7–65.4 → 72.4–74.5 / 74.1–75.3, 단백질 내 PAE 중앙값 "
-        "19.6–21.4 → 6.9–7.2 / 6.9–7.3 Å, pTM 0.25–0.27 → 0.31–0.32로 조건당 5/5 모델이 접힌다. 이는 ‘배열이 dsDNA에 의해 유도되는 폴드를 가진다’는 "
-        "약한 진술만 지지한다.", "body"))
+        "2. <b>AF3는 75-aa 배열의 DNA 연관 예측 구조 변화를 보인다.</b> dsDNA를 넣으면 Cα pLDDT 64.7–65.4 → 72.4–74.5 / 74.1–75.3, 단백질 내 PAE 중앙값 "
+        "19.6–21.4 → 6.9–7.2 / 6.9–7.3 Å, pTM 0.25–0.27 → 0.31–0.32로 예측 신뢰도가 상승한다(조건당 5모델 전부, 표본 수준 분리). "
+        "조건당 seed가 1개(5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리)라 <b>탐색적 기술통계</b>이며, ‘배열이 dsDNA와 함께 예측 신뢰도 상승을 보인다’는 약한 진술만 지지한다.", "body"))
     st.append(P(
-        "3. <b>염기 특이 판독은 검출되지 않는다.</b> 코드가 제안대로 읽힌다면 native dsDNA가 G/C 교환 dsDNA보다 canonical register에서 우선해야 한다. "
+        "3. <b>염기 특이 판독은 검출되지 않는다(탐색적 기술통계).</b> 코드가 제안대로 읽힌다면 native dsDNA가 G/C 교환 dsDNA보다 canonical register에서 우선해야 한다. "
         "실제로는 31개 지표 어디에서도 두 조건이 분리되지 않고, G/C 교환의 평균 Cα pLDDT가 오히려 약간 높으며, canonical register는 0/10 모델에서만 "
         "재현된다. pos4 잔기가 canonical 3번째 염기 위치를 접촉한 경우는 50쌍 중 2쌍, 코드 일치는 top-strand 기준 1/50(native)·contacted base 기준 "
         "2/50(native 1 + G/C 교환 1, 반대 가닥)이다. 펩타이드는 groove에 앉지만 모델마다 register가 미끄러지고 극성이 뒤집힌다 — STPR 모양 판독 "
@@ -809,22 +910,26 @@ def build_story():
         "도메인과 동일 배열을 가짐)다. 조건당 seed가 하나이고 6종 설계 중 3종만 실행했다(역순·unit-swap·H↔N 치환 135003–135005 미실행). "
         "AF3는 결합 친화도를 보고하지 않으며 결합을 증명하지도 반증하지도 않는다. dsDNA도 40 bp(20-bp 반복)로 짧고, 습식 실험 데이터는 없다.", "body"))
     st.append(P(
-        "5. <b>방법론적 발견.</b> (i) <code>has_clash = 0.0</code>이 15/15 모델에서 반환되었지만 10/10 DNA 모델에 2.0 Å 미만 단백질–DNA 중원자 겹침이 "
-        "있다(143쌍, 53쌍 &lt;1.5 Å, 최소 0.38 Å) — 이 플래그는 ‘겹침 없음’의 근거가 될 수 없다. (ii) <code>ranking_score</code>는 DNA 없는 apo m0(0.45)에서 "
-        "가장 높다 — 다른 감사에서 지적된 ranking 함정과 같은 역전이다. (iii) 조성·구조만 같은 염기 교환 대조 없이 DNA 유도 폴딩만 보았다면 오도되었을 "
-        "것이다 — G/C 교환 대조도 똑같이 접힌다.", "body"))
+        "5. <b>방법론적 발견.</b> (i) <code>has_clash = 0.0</code>은 전역 충돌 플래그(체인 50% 초과 또는 100개 초과 충돌 원자) 기준이며 15/15 모델에서 반환되었지만, "
+        "10/10 DNA 모델에 2.0 Å 미만 단백질–DNA 중원자 겹침이 있다(143쌍, 53쌍 &lt;1.5 Å, 최소 0.38 Å) — 전역 충돌 플래그 임계치 이하의 국소 중첩이다. (ii) <code>ranking_score</code>는 "
+        "DNA 없는 apo m0(0.45)에서 가장 높다 — 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>상 예상되는 순위–계면 지표 불일치(알고리즘 결함 아님)다. "
+        "(iii) 조성·구조만 같은 염기 교환 대조 없이 DNA 연관 예측 구조 변화만 보았다면 오도되었을 것이다 — G/C 교환 대조도 같은 크기의 예측 신뢰도 상승을 보인다. "
+        "(iv) <code>useStructureTemplate: false</code>는 추론 시 템플릿 차단일 뿐 MSA·학습 기억은 유지된다.", "body"))
 
     # ================= Ⅴ. 한계 =================
     st.extend(h1("Ⅴ", "한계와 자기반증"))
     st.append(P(
         "1. 대표 1종·1 family(FamA_1, 75 aa)만 모델링; 전장 transposase와 다른 종/family는 미모델링.<br/>"
-        "2. 조건당 seed 1개 — 조건당 5모델은 의사반복이며 생물학적 반복이 아니다; 완전 분리 시 정확 순열확률 이상의 유의성 주장 없음.<br/>"
+        "2. <b>단일 seed 의사반복:</b> 조건당 seed 1개(5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리), 생물학적 반복 아님; 모든 5/5·15/15·0/31 표기는 <b>탐색적 기술통계(exploratory descriptive separation)</b>이며 확증적 유의성 주장 없음.<br/>"
         "3. 준비한 6조건 중 3조건만 실행; 역순·unit-swap·H↔N 치환 대조는 NOT EXECUTED로 패키지.<br/>"
         "4. 40-bp dsDNA(20-bp 반복 + 양쪽 flank 10 bp); 더 긴 DNA나 전장 transposon end라면 register가 달라질 수 있음.<br/>"
         "5. AF3 출력은 친화도를 측정하지 않음 — 음성 판독이 원문을 반증하지 않고, 양성 판독도 결합을 증명하지 않는다.<br/>"
-        "6. 원문의 전 게놈 통계(90/156, 52/79, 88/107 등) 미재현; <i>B. piniaria</i> 일치 부분(7/10)은 [미확인].<br/>"
+        "6. 원문의 전 게놈 통계(90/156, 52/79, 88/107 등) 미재현; <i>B. piniaria</i> 교차종 재현성 미입증 — 대표 <code>CCGGGGGGCC</code>는 회문(원방향=역순 7/10, 원형 이동 최고 9/10, G/C 고정 p=0.2619, 원형 이동 p=0.3000), 5 ORF 합산 제안 17/33 &lt; 역순 19/33 &lt; 무조건 G 26/33(p=0.4107); 별도 장독해 14/17과 구분.<br/>"
         "7. 선행 감사 검색은 지정 공개 인덱스 범위(GitHub code 401 미인증; OpenAlex q2–q4 HTTP 429).<br/>"
-        "8. 습식 실험 없음; 동료심사 전; 로컬 프리프린트 빌드(DOI pending). AF3 원시 좌표 재배포 없음.", "body"))
+        "8. <b>계통 비독립·유효 표본 수:</b> A·B 동일 사본 9/33(27.3%) 제거 후 24/24(5 family); n_eff 21.35/7.51/4.56/1.56–2.34; 길이·G 개수별 배열 교환 <b>p=0.25</b>로 공동유전 배제 실패.<br/>"
+        "9. <b>Thr7 예외 규칙 미검증:</b> 적용 0건(*E. disa* 33단위, *B. piniaria* 115단위); 사후 보정 p 0.000025–0.002000.<br/>"
+        "10. <b>선택 편향 크기 미확정:</b> 초기 16 ORF vs 보고서 14 P-앵커 ORF(비-P-앵커 3-unit 2개 제외), 초기 CT 목록과 최종 DNA 전체 일치 4/7; 원시 JSON 변조 없음.<br/>"
+        "11. 습식 실험 없음; 동료심사 전; <b>v1.1.0 로컬 개정판</b>(v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음). AF3 원시 좌표 재배포 없음.", "body"))
 
     # ================= Ⅵ. 재현 =================
     st.extend(h1("Ⅵ", "재현과 파일 목록"))
@@ -832,18 +937,19 @@ def build_story():
         "<code>cd publish/conj135-helitron-15aa-audit</code><br/>"
         "<code>python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjecture-135</code><br/>"
         "<code>python3 scripts/02_make_fig1_code_matrix.py</code> · <code>03_make_fig2_apo_vs_dna.py</code> · <code>04_make_fig3_clash_ranking_pos4_slip.py</code><br/>"
-        f"<code>CONJ135_UPDATE_TS=\"2026-12-28 17:55 KST\" python3 scripts/05_write_manuscript_md.py</code> · <code>06_build_ko_pdf.py</code><br/>"
+        f"<code>CONJ135_UPDATE_TS=\"2026-12-28 22:00 KST\" python3 scripts/05_write_manuscript_md.py</code> · <code>06_build_ko_pdf.py</code><br/>"
         "<code>python3 scripts/07_verify_package.py --write-manifest</code>", "body"))
     t_files = [
         ["경로", "내용"],
-        ["<code>results/verified_numbers.json</code>", "15모델 전체 값·범위·비교·Δ·clash·ranking 역전·접촉 미끄러짐·염기쌍·Phase 1 재검증"],
+        ["<code>results/verified_numbers.json</code>", "v1.0.0 동결 — 15모델 전체 값·범위·비교·Δ·clash·ranking 역전·접촉 미끄러짐·염기쌍·Phase 1 재검증"],
+        ["<code>results/independent_audit_v1_1_0.json</code>", "v1.1.0 독립 통계감사 수치 (family 좌표·중복 24/24·n_eff·Thr7·우연 확률·대조·<i>B. piniaria</i>·16/14·4/7)"],
         ["<code>results/af3_15model_table.csv</code>", "15모델 표"],
         ["<code>results/pos4_contact_slip_map.csv</code>", "50행 pos4 최근접 염기/접촉 표"],
         ["<code>results/per_residue_plddt_min_dist.csv</code>", "75잔기 pLDDT·최소 거리 프로파일"],
         ["<code>results/sha256_manifest.txt</code>", "패키지 전 파일(.git·manifest 제외) SHA-256"],
         ["<code>inputs/</code> · <code>inputs/not_executed/</code>", "실행 3종 JSON + 메타·FASTA · 미실행 3종 JSON + <code>EXECUTION_STATUS.json</code>"],
         ["<code>data/phase1/</code>", "Phase 1 스냅샷 8종 (families, hits, validation, prior audit, summary 등)"],
-        ["<code>docs/phase1-audit-2026-12-28.md</code>", "Phase 1 감사 보고서"],
+        ["<code>docs/phase1-audit-2026-12-28.md</code>", "Phase 1 감사 보고서 + v1.1.0 부록(16 vs 14 ORF · 4/7 해소)"],
         ["<code>figures/</code>", "그림 3장 (300 dpi PNG + PDF)"],
         ["<code>scripts/</code>", "재현·검증 스크립트 7종 + README"],
     ]
@@ -883,16 +989,20 @@ def build_story():
     st.extend(h1("부록 B", "주장별 판정표"))
     t_verdict = [
         ["#", "주장 / 검사 항목", "검사", "결과", "판정"],
-        ["B1", "서열 규칙 H→G/N→C (<i>E. disa</i>)", "7좌표 재유도", "33/33 (100%), 5 family", "<b>재현(상관)</b>"],
+        ["B1", "서열 규칙 H→G/N→C (<i>E. disa</i>)", "7좌표 재유도", "33/33 (100%) → 중복 제거 <b>24/24</b> (5 family); 단순 G/C 우연 조건부 기각", "<b>재현(상관)</b>"],
         ["B2", "컨센서스 <code>VKKYQQKH</code> 축자 존재", "6-frame 검색", "0건; 완화 hit 35/31, ≥9/15 0", "<b>부재(발산형)</b>"],
         ["B3", "선행 독립 감사", "6개 공개 인덱스", "0팀(범위 한정); code 401·OpenAlex 429", "<b>0팀</b>"],
         ["B4", "템플릿 순환성", "UniProt/AFDB/PDB", "UniProt 0·AFDB 0; 7LCC N-말단 미해상", "<b>없음</b>"],
-        ["B5", "AF3가 75-aa 배열을 dsDNA에 접는다", "apo vs +DNA (5-vs-5)", f"Cα +{DV['plddt_protein_CA']['native']:.2f}/+{DV['plddt_protein_CA']['gcex']:.2f}; PAE −13.6 Å; 분리", "<b>지지(가설)</b>"],
-        ["B6", "염기 특이 판독 (native > G/C 교환)", "31지표 5-vs-5", "완전분리 0; G/C 교환 pLDDT 약간 높음", "<b>미지지</b>"],
+        ["B5", "AF3가 75-aa 배열의 DNA 연관 예측 구조 변화를 보인다", "apo vs +DNA (표본 수준 5-vs-5)", f"Cα +{DV['plddt_protein_CA']['native']:.2f}/+{DV['plddt_protein_CA']['gcex']:.2f}; PAE −13.6 Å; 탐색적 기술통계(단일 seed)", "<b>지지(탐색적)</b>"],
+        ["B6", "염기 특이 판독 (native > G/C 교환)", "31지표 표본 수준 분리", "완전분리 0; G/C 교환 pLDDT 약간 높음", "<b>미지지</b>"],
         ["B7", "canonical register / pos4 판독", "접촉 지도", "register 0/10; canonical 접촉 2/50; 코드일치 1/50", "<b>미지지</b>"],
-        ["B8", "<code>has_clash = 0.0</code> = 겹침 없음", "중원자 거리 재계산", "10/10 &lt;2.0 Å; 143쌍; 53쌍 &lt;1.5 Å; 최소 0.38 Å", "<b>반박(플래그 한계)</b>"],
-        ["B9", "ranking_score가 최적 모델을 고른다", "15모델 순위", "apo m0 0.45 > native 0.40 > G/C 0.37", "<b>역전 적발</b>"],
-        ["B10", "생체 내 코드 인식", "—", "습식 없음; 단일 seed; 3조건만; 미실행 대조 3종", "<b>미결</b>"],
+        ["B8", "<code>has_clash = 0.0</code> = 겹침 없음", "전역 플래그 정의·중원자 거리 재계산", "전역 기준(체인 50% 초과 또는 100개 초과 원자); 10/10 &lt;2.0 Å; 143쌍; 53쌍 &lt;1.5 Å; 최소 0.38 Å — 임계치 이하 국소 중첩", "<b>플래그 한계</b>"],
+        ["B9", "ranking_score가 최적 모델을 고른다", "15모델 순위·공식 산식", "apo m0 0.45 > native 0.40 > G/C 0.37 — 순위–계면 지표 불일치(결함 아님)", "<b>불일치</b>"],
+        ["B10", "생체 내 코드 인식", "—", "습식 없음; 단일 seed(탐색적 기술통계); 3조건만; 미실행 대조 3종", "<b>미결</b>"],
+        ["B11", "공동유전 가설 배제", "길이·G 개수별 배열 교환 (4가지)", "13·33/33 우연 확률 1/40,000 → <b>p=0.25</b>; n_eff 21.35/7.51/4.56/1.56–2.34", "<b>배제 실패</b>"],
+        ["B12", "Thr7 예외 규칙(Asn→G)", "적용 사례·사후 탐색 보정", "0건(*E. disa* 33단위·*B. piniaria* 115단위); 예외 삭제해도 33/33; 보정 p 0.000025–0.002000", "<b>미검증</b>"],
+        ["B13", "<i>B. piniaria</i> 교차종 코드 보존", "회문·원형 이동·5 ORF 합산", "회문 7/10(양방향)=원형 이동 9/10; p=0.2619/0.3000; 5 ORF 합산 17/33 &lt; 역순 19/33 &lt; 무조건 G 26/33 (p=0.4107)", "<b>미입증</b>"],
+        ["B14", "내부 재현성(16 vs 14 ORF · 4/7)", "원시 JSON 직접 확인", "16 − 비-P-앵커 3-unit 2 = 14; 4/7 전체 일치; 7/7 단위 절단 차이; 선택 편향 크기 미확정", "<b>해소·미확정</b>"],
     ]
     st.extend(table_split("B1", "주장별 판정표 — 지지/미지지/미결을 분리",
                           make_table(t_verdict, [24, 104, 64, 194, 91], font_size=6.0, leading=8.1)))
@@ -907,14 +1017,18 @@ def build_story():
         "• <b>top-strand 좌표</b> — chain B(40 nt) 5′→3′의 1–40; 5′ flank 1–10, 4-bp 반복 배열 11–30, 3′ flank 31–40; 세 번째 염기 위치 13, 17, 21, 25, 29. chain C의 k번 뉴클레오타이드는 top 좌표 41−k에 대응.<br/>"
         "• <b>canonical register</b> — 코드 규칙(마지막 unit ↔ 첫 repeat)에 의한 정렬: 잔기 4↔top 29, 19↔25, 34↔21, 49↔17, 64↔13.<br/>"
         "• <b>미끄러짐(slip)</b> — 각 pos4 잔기의 최근접 염기 top 좌표가 canonical에서 벗어난 정도; 기울기는 unit index에 대한 회귀(nt/unit), 부호가 극성(평행/역평행).<br/>"
-        "• <b>완전 분리</b> — 두 조건의 5모델 범위가 겹치지 않음; 교환가능성 가정에서 정확 순열확률 단측 1/252.<br/>"
-        "• <b>[미확인]</b> — 이 패키지에서 확보·검증하지 못한 값(예 <i>B. piniaria</i> 반복 일치 7/10).", "body"))
+        "• <b>탐색적 기술통계(exploratory descriptive separation)</b> — 단일 seed 의사반복(조건당 5 diffusion samples = 실질 n=1/조건, 조건·seed 효과 미분리)의 표본 수준 분리; 확증적 유의성 아님. 교환가능성 가정 시에만 정확 순열확률 단측 1/252.<br/>"
+        "• <b><code>has_clash</code> 공식 정의</b> — 전역 충돌 플래그: 한 체인 잔기 50% 초과 또는 100개 초과 충돌 원자. 0.0은 이 전역 임계치를 넘지 않았다는 뜻이며, 임계치 이하 국소 중첩을 배제하지 않음.<br/>"
+        "• <b><code>ranking_score</code> 공식 산식</b> — 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash. apo 우선은 순위–계면 지표 불일치(알고리즘 결함 아님).<br/>"
+        "• <b><code>useStructureTemplate: false</code></b> — 추론 시 템플릿 차단(MSA·학습 기억은 유지).<br/>"
+        "• <b>n_eff</b> — 계통적 유효 표본 수 민감도(21.35/7.51/4.56/1.56–2.34).<br/>"
+        "• <b>미입증/미확인</b> — <i>B. piniaria</i> 교차종 재현성(회문 7/10, 17/33 vs 26/33), Thr7 예외 규칙, 직접 분자 인식 기전.", "body"))
 
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
-        f"<i>업데이트: {UPDATE_TS} · {VERSION} (로컬 빌드; DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
-        "AF3 지표는 <code>scripts/01_analyze_af3_15models.py</code>가 <code>results/verified_numbers.json</code>으로 재계산.</i>", "note"))
+        f"<i>업데이트: {UPDATE_TS} · {VERSION} 로컬 개정판(미배포; v1.0.0 공개 DOI 10.5281/zenodo.25711857 기준, 새 DOI 없음) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
+        "AF3 지표는 <code>scripts/01_analyze_af3_15models.py</code>가 <code>results/verified_numbers.json</code>으로, v1.1.0 독립 감사 수치는 <code>results/independent_audit_v1_1_0.json</code>으로 기록.</i>", "note"))
     return st
 
 

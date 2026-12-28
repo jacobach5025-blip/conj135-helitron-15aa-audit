@@ -1,16 +1,16 @@
 # Independent computational audit of Claude Conjecture #135 — Insect Helitron 15-aa repeat code (*Erebia disa*): a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5′ repeat dsDNA against an apo baseline
 
-**Updated:** 2026-12-28 18:20 KST · **업데이트: 2026-12-28 18:20 KST** · **Version 1.0.0 — published (Release v1.0.0 · Zenodo record 25711857)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)**
+**Updated:** 2026-12-28 22:00 KST · **업데이트: 2026-12-28 22:00 KST** · **Version 1.1.0 — local revision (not pushed; no new Release/tag/Zenodo record) of the v1.0.0 preprint** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
 
-**DOI:** [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); Zenodo record <https://zenodo.org/records/25711857>)
+**DOI (v1.0.0 record):** [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); Zenodo record <https://zenodo.org/records/25711857>). This v1.1.0 is a local revision and has no new DOI.
 
-**Status:** public preprint — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), Release `v1.0.0` (id 500604461); Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). Metadata-only DOI update 2026-12-28 18:20 KST; frozen build files (`MANUSCRIPT_KO.pdf`, `figures/`, `scripts/`, `inputs/`, numeric `results/`) retain the build stamp 업데이트: 2026-12-28 17:55 KST.
+**Status:** v1.1.0 local revision of the public preprint — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), v1.0.0 Release (id 500604461); Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). This revision applies the 2026-12-28 independent statistical audit and a peer-review Major Revision terminology/statistics standard; it is not pushed and creates no new Release, tag, Zenodo record or DOI. The numeric AF3 build artifacts (`results/verified_numbers.json`, CSV files, figures) and `data/phase1/` snapshots are unchanged from v1.0.0; the v1.1.0 audit numbers are in `results/independent_audit_v1_1_0.json`.
 
 **Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162).
 
-**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/verified_numbers.json` · **Figures:** `figures/fig1_code_matrix_33of33.{png,pdf}`, `figures/fig2_apo_vs_dna_15models.{png,pdf}`, `figures/fig3_clash_ranking_pos4_slip.{png,pdf}`
+**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/verified_numbers.json` (v1.0.0 AF3 build, frozen) · `results/independent_audit_v1_1_0.json` (v1.1.0 audit) · **Figures:** `figures/fig1_code_matrix_33of33.{png,pdf}`, `figures/fig2_apo_vs_dna_15models.{png,pdf}`, `figures/fig3_clash_ranking_pos4_slip.{png,pdf}`
 
 > AlphaFold Server Output Terms of Use apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.
 
@@ -18,13 +18,17 @@
 
 ## Abstract
 
+**Single-seed pseudo-replication statement (v1.1.0, top of abstract).** Each AF3 condition is a single seed (5 diffusion samples = effectively *n* = 1 per condition; condition and seed effects are not separable). Therefore all `5/5`, `15/15` and `0/31` counts below are **exploratory descriptive separation** only, not confirmatory statistical inference.
+
 **Background.** Claude Conjecture #135 proposes that some insect Helitron transposases read the 5′ end of their transposon through a modular code: 15-aa protein units, whose fourth residue is His or Asn, paired to 4-bp DNA repeats whose third base is G or C (His → G, Asn → C; an Asn followed by Thr at unit position 7 is counted as G). We performed an independent computational audit: a Phase-1 re-verification of the public record from genome sequence, followed by a Phase-2 AlphaFold Server v3 (AF3) test of the 75-aa repeat array of *Erebia disa* (FamA_1) against its own 5′ repeat dsDNA.
 
-**Phase 1.** In *E. disa* GCA_964271725.1 (584.06 Mb, no annotation), a 6-frame ORF scan (330,957 ORFs ≥100 aa) and a Pfam PF14214 (*Helitron_like_N*) hmmsearch yielded 81 hits and 14 array-bearing ORFs. In five families and seven loci, the paired 5′ 4-bp repeat array was recovered in the same coordinate frame, and the rule (last unit aligned to first repeat) matched **33/33 positions (100%)** — the representative FamA_1 array 5 units (`PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`, pos4 N,H,N,H,H) against `CTGACTGACTCACTGACTCA` (third bases G,G,C,G,C). The printed consensus core `VKKYQQKH` was absent verbatim (relaxed 6-frame regex: *E. disa* 35 / *Bupalus piniaria* 31 hits, none scoring ≥9/15; *B. piniaria* repeat matching only partial, 7/10, flagged unconfirmed). No prior independent audit was found in the searched public indexes (0 teams; scoped statement, not a priority claim). No template circularity: *E. disa* has 0 UniProt entries and no AFDB model; the only PDB Helitron transposase structure (7LCC) lacks the N-terminal 1–109 region, and STPR/FMBP-1 structures (5D23/5D2Q/5D2S) are 23-aa shape-readout repeats with no sequence homology.
+**Phase 1.** In *E. disa* GCA_964271725.1 (584.06 Mb, no annotation), a 6-frame ORF scan (330,957 ORFs ≥100 aa) and a Pfam PF14214 (*Helitron_like_N*) hmmsearch yielded 81 hits and 14 P-anchored array-bearing ORFs (16 raw candidates minus 2 non-P-anchored 3-unit candidates; §2.6.5). In five families and seven loci, the paired 5′ 4-bp repeat array was recovered in the same coordinate frame, and the rule (last unit aligned to first repeat) matched **33/33 positions (100%)** — the representative FamA_1 array 5 units (`PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`, pos4 N,H,N,H,H) against `CTGACTGACTCACTGACTCA` (third bases G,G,C,G,C). After removing 9 duplicate positions (27.3%) from identical A and B copies, the code is **24/24 positions across 5 families**. The printed consensus core `VKKYQQKH` was absent verbatim (relaxed 6-frame regex: *E. disa* 35 / *Bupalus piniaria* 31 hits, none scoring ≥9/15; *B. piniaria* repeat matching only partial, 7/10, flagged unconfirmed). No prior independent audit was found in the searched public indexes (0 teams; scoped statement, not a priority claim). No template circularity: *E. disa* has 0 UniProt entries and no AFDB model; the only PDB Helitron transposase structure (7LCC) lacks the N-terminal 1–109 region, and STPR/FMBP-1 structures (5D23/5D2Q/5D2S) are 23-aa shape-readout repeats with no sequence homology. **Independent statistical audit (2026-12-28):** effective sample size n_eff spans 21.35 / 7.51 / 4.56 / 1.56–2.34 under increasing correlation assumptions (actual independent-event count not fixed); the Thr7 exception is applied 0 times (E. disa 33 units; B. piniaria 115 units) and is unverified; G/C-fixed post-hoc adjusted p is 0.000025 (base rule) to 0.002000 (bidirectional + global common shift); chance of complete match ranges from 1/40,000 (dedup + G/C fixed) to **1/4 (p = 0.25)** under length- and G-count-matched full-array swaps, so **coinheritance cannot be excluded (insufficient statistical power)**; *B. piniaria* cross-species reproduction is unconfirmed (representative `CCGGGGGGCC` is a palindrome: 7/10 both directions, circular-shift max 9/10, G/C-fixed p = 0.2619, circular-shift p = 0.3000; 5 same-length-deduplicated ORFs aggregate 17/33 proposed < 19/33 reverse < 26/33 unconditional G, conditional p = 0.4107; original long-read 14/17 is a separate dataset).
 
-**Phase 2 (3 conditions × 5 models = 15 template-free AF3 models; 1 seed per condition).** (1) **DNA-induced folding:** the protein Cα pLDDT rose from apo 64.72–65.36 to 72.41–74.52 (native dsDNA, Δ +8.44) and 74.14–75.25 (G/C-exchanged dsDNA, Δ +9.72); the within-protein PAE median fell from 19.6–21.4 Å to 6.9–7.2 Å and 6.9–7.3 Å (Δ -13.64 / -13.56 Å); pTM rose from 0.25–0.27 to 0.31–0.32 / 0.31–0.32. All four folding metrics separate both DNA conditions from apo 5-vs-5 (p = 1/252 if separated). (2) **No base-specific readout:** native and G/C-exchanged DNA are indistinguishable — chain-pair ipTM A–B/A–C 0.06–0.08 vs 0.07–0.08; PAE A→B median 26.6–28.4 vs 26.4–28.0 Å; **none of the 31 compared metrics shows complete 5-vs-5 separation**, and the G/C-exchanged condition even has the slightly higher mean pLDDT (Cα 74.82 vs 73.55; native higher in 2/25 cross pairs). In the pos4 contact-slip map, the canonical code register (residue 4 ↔ top 29, 19 ↔ 25, 34 ↔ 21, 49 ↔ 17, 64 ↔ 13) is reproduced by 0/10 DNA models; only 2/50 residue–model pairs contact the canonical third-base position (<4 Å), and only 1/50 match the code on the top-strand base. (3) **`has_clash = 0.0` contradiction:** all 15/15 models report `has_clash = 0.0`, yet all 10/10 DNA models have protein–DNA heavy-atom pairs <2.0 Å (143 pairs; 53 <1.5 Å; minimum 0.38 Å; native 2–54 pairs, G/C-exchanged 2–10). (4) **`ranking_score` inversion:** the DNA-free apo model m0 scores 0.45, higher than every DNA complex (native max 0.40; G/C-exchanged max 0.37).
+**Phase 2 (3 conditions × 5 models = 15 template-free AF3 models; 1 seed per condition; single-seed pseudo-replicates, exploratory descriptive separation only).** (1) **DNA-associated change in predicted structure:** the protein Cα pLDDT rose from apo 64.72–65.36 to 72.41–74.52 (native dsDNA, Δ +8.44) and 74.14–75.25 (G/C-exchanged dsDNA, Δ +9.72); the within-protein PAE median fell from 19.6–21.4 Å to 6.9–7.2 Å and 6.9–7.3 Å (Δ -13.64 / -13.56 Å); pTM rose from 0.25–0.27 to 0.31–0.32 / 0.31–0.32. In exploratory descriptive terms, all four confidence metrics show sample-level separation of both DNA conditions from apo (5-vs-5; exact permutation probability 1/252 only if the 5 models were exchangeable). (2) **No base-specific readout detected:** native and G/C-exchanged DNA are indistinguishable — chain-pair ipTM A–B/A–C 0.06–0.08 vs 0.07–0.08; PAE A→B median 26.6–28.4 vs 26.4–28.0 Å; **0 of 31 compared metrics shows complete 5-vs-5 separation (exploratory descriptive)**, and the G/C-exchanged condition even has the slightly higher mean pLDDT (Cα 74.82 vs 73.55; native higher in 2/25 cross pairs). In the pos4 contact-slip map, the canonical code register (residue 4 ↔ top 29, 19 ↔ 25, 34 ↔ 21, 49 ↔ 17, 64 ↔ 13) is reproduced by 0/10 DNA models; only 2/50 residue–model pairs contact the canonical third-base position (<4 Å), and only 1/50 match the code on the top-strand base. (3) **Global clash flag below threshold with local overlaps:** all 15/15 models report `has_clash = 0.0` (AF3 global clash criterion: >50% of a chain or >100 clashing atoms), yet all 10/10 DNA models have protein–DNA heavy-atom pairs <2.0 Å (143 pairs; 53 <1.5 Å; minimum 0.38 Å; native 2–54 pairs, G/C-exchanged 2–10) — local overlaps below the global clash-flag threshold. (4) **`ranking_score` inversion (ranking–interface-metric mismatch):** the DNA-free apo model m0 scores 0.45, higher than every DNA complex (native max 0.40; G/C-exchanged max 0.37); under the official AF3 formula `0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash` this is an expected ranking–interface-metric mismatch, not an algorithm defect.
 
-**Scope statement.** We do not claim that the code is disproved, that the 33/33 correlation is causal, or that binding was tested. We report what the Phase-1 sequences and the 15 AF3 models actually show: the sequence-level rule is reproducible in *E. disa*; AF3 folds the 75-aa array on dsDNA irrespective of the third-base identity; no base-specific readout or canonical register is detected in this 75-aa fragment and single-seed design.
+**Scope statement.** We do not claim that the code is disproved, that the 33/33 correlation is causal, or that binding was tested. We report what the Phase-1 sequences and the 15 AF3 models actually show: the sequence-level rule is reproducible in *E. disa* (33/33; 24/24 after deduplication) but coinheritance is not excluded; AF3 shows a DNA-associated change in predicted structure of the 75-aa array irrespective of the third-base identity, and no base-specific readout or canonical register is detected in this 75-aa fragment and single-seed design.
+
+**Recommended conclusion (independent audit, kept verbatim in Korean; English rendering follows).** *E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.* — ’The complete sequence correspondence observed in E. disa greatly exceeded the random expectation from simple base composition alone. However, because of phylogenetic non-independence at the family level and limited cross-species reproducibility, a direct molecular recognition mechanism is not established.’
 
 ## 1. Introduction and scope
 
@@ -32,7 +36,7 @@ Claude Conjecture #135 (*Some insect Helitron transposases may recognize their t
 
 This audit has two phases. **Phase 1** re-verifies the public record from genome sequence and checks for prior independent audits and template circularity (`docs/phase1-audit-2026-12-28.md`, machine-readable snapshots in `data/phase1/`). **Phase 2** tests the structural prediction with AlphaFold Server v3: the 75-aa unit array of the *E. disa* representative FamA_1 was modelled with its native 5′ repeat dsDNA (40 bp), with a G/C-exchanged dsDNA of identical composition and structure (third bases inverted at every repeat), and alone (apo). We did not reproduce the original author's genome-wide statistics; we test one representative locus structurally. We did not run the three additional controls that Phase 1 had prepared (reversed array, unit-swap, H↔N mutant) — they are packaged as `inputs/not_executed/` and flagged NOT EXECUTED.
 
-**What is claimed and what is not.** Claimed: (i) the sequence-level H→G / N→C rule holds 33/33 across 7 *E. disa* loci; (ii) AF3 models both dsDNA complexes with the same fold and confidence, irrespective of the third-base identity; (iii) `has_clash = 0.0` masks sub-2.0 Å overlaps in 10/10 DNA models; (iv) the AF3 `ranking_score` ranks the apo model first. Not claimed: disproval of the code; causality of the 33/33 correlation (coinheritance is possible); base-specific binding; wet-lab binding; priority.
+**What is claimed and what is not.** Claimed: (i) the sequence-level H→G / N→C rule holds 33/33 across 7 *E. disa* loci; (ii) AF3 predicts a similar structure and confidence for both dsDNA complexes, irrespective of the third-base identity; (iii) the global `has_clash = 0.0` flag coexists with sub-2.0 Å local overlaps in 10/10 DNA models; (iv) the AF3 `ranking_score` ranks the apo model first (ranking–interface-metric mismatch). Not claimed: disproval of the code; causality of the 33/33 correlation (coinheritance is possible); base-specific binding; wet-lab binding; priority.
 
 ## 2. Phase 1 — public-record re-verification (2026-12-28)
 
@@ -57,7 +61,8 @@ Verdict: prior dedicated audits = 0 within the searched public indexes (checked 
 | Genome | *Erebia disa* GCA_964271725.1, 584.06 Mb, 46 sequences, no annotation |
 | 6-frame ORFs ≥100 aa | 330,957 |
 | Pfam PF14214 (`Helitron_like_N`) hmmsearch hits (E ≤ 1e-3) | 81 |
-| 15-aa period-15 array-bearing ORFs | 14 |
+| 15-aa period-15 array-bearing ORFs (P-anchored; 16 raw candidates − 2 non-P-anchored 3-unit; §2.6.5) | 14 |
+| After duplicate removal (identical A and B copies) | 24/24 positions (5 families) |
 | Loci with a matched 5′ 4-bp repeat array (5 families) | 7 |
 | Matched unit ↔ repeat positions | 33/33 (100%) |
 
@@ -65,7 +70,7 @@ The printed consensus core `VKKYQQKH` (`PEV[H/N]RAAVKKYQQKH`) does not occur ver
 
 ### 2.3 The 33/33 H→G / N→C code matrix
 
-Rule: the last 15-aa unit is aligned to the first 4-bp repeat; His → G, Asn → C; an Asn with Thr at unit position 7 is counted as G. Table 1 lists all seven loci, re-derived from `data/phase1/GCA_964271725.1_representative_families.json` by `scripts/01_analyze_af3_15models.py`.
+Rule: the last 15-aa unit is aligned to the first 4-bp repeat; His → G, Asn → C; an Asn with Thr at unit position 7 is counted as G (this exception is applied 0 times in the 33 units and 115 B. piniaria units; §2.6.2). Table 1 lists all seven loci, re-derived from `data/phase1/GCA_964271725.1_representative_families.json` by `scripts/01_analyze_af3_15models.py`. After deduplication of identical copies (9 positions; 27.3%) the same rule gives **24/24 across 5 families**.
 
 **Table 1.** Phase-1 code matrix — 5 *E. disa* families / 7 loci, 33 unit↔repeat positions, 33/33 matched.
 
@@ -102,7 +107,7 @@ Caution from the STPR precedent: an all-alpha repeat array can sit on dsDNA by s
 
 ### 2.5 AF3 input design (6 inputs; 3 executed)
 
-All inputs: `dialect: alphafoldserver`, `version: 3`, top-level 1-element list, single string `modelSeeds`, all `proteinChain.useStructureTemplate: false`, DNA top/bottom chains reverse complements, name/file stem `[A-Za-z0-9_]+`. 40-nt top strand = 10-nt 5′ flank `GCTGCTCGTG` + 20-nt repeat array + 10-nt 3′ flank `TTGATCACCT`; bottom = reverse complement.
+All inputs: `dialect: alphafoldserver`, `version: 3`, top-level 1-element list, single string `modelSeeds`, all `proteinChain.useStructureTemplate: false`, DNA top/bottom chains reverse complements, name/file stem `[A-Za-z0-9_]+`. 40-nt top strand = 10-nt 5′ flank `GCTGCTCGTG` + 20-nt repeat array + 10-nt 3′ flank `TTGATCACCT`; bottom = reverse complement. **`useStructureTemplate: false` denotes template blocking at inference time: MSA and learned memory are retained** (this is not a parametric-memory-free prediction).
 
 | Key | Seed | File | Protein + DNA → tokens | Design | Status |
 | :-: | ---: | --- | --- | --- | --- |
@@ -115,29 +120,92 @@ All inputs: `dialect: alphafoldserver`, `version: 3`, top-level 1-element list, 
 
 Phase-1 input validation: 6/6 files valid, 0 errors (`data/phase1/inputs_validation.json`). The three unexecuted inputs are included (flagged) for reproducibility but contribute no models to this audit.
 
+### 2.6 Independent statistical audit (2026-12-28) — ancestry, overfitting, chance and reproducibility
+
+An independent statistical and reproducibility audit of the v1.0.0 GitHub JSON snapshots (6 files, SHA-256 checked) recomputed the Phase-1 claims; the numbers are recorded in `results/independent_audit_v1_1_0.json`. The raw snapshots in `data/phase1/` are unchanged (no tampering).
+
+#### 2.6.1 Common ancestry, duplicate removal and effective sample size
+
+**Table 7.** Family coordinates and code patterns (amino-acid positions 4 and 7 excluded from family similarity).
+
+| Family | Coordinates | Observed pattern | Identical copies |
+| --- | ---: | --- | --- |
+| **A** | 2 | `GGCGC` | yes — FamA_1 and FamA_2 have identical protein and DNA arrays |
+| **B** | 2 | `GGCG` | yes — FamB_1 and FamB_2 have identical protein and DNA arrays |
+| **C** | 1 | `GCGCC` | — |
+| **G** | 1 | `GCCGC` | — |
+| **F** | 1 | `CCGGG` | — |
+
+- **5 families, 7 loci.** Original observation 33/33; duplicate copies add 9 positions (27.3%; A 5 + B 4); after deduplication **24/24 positions across 5 families**. Both counts are reported side by side.
+- **Effective sample size sensitivity (`n_eff`)**: identical copies only with complete correlation **21.35**; within-family additional correlation 0.5 **7.51**; family treated as one event **4.56**; common evolutionary-branch model **1.56–2.34** (two distance metrics, sensitivity analysis). The actual number of phylogenetically independent events cannot be fixed from the current data.
+
+#### 2.6.2 Thr7 exception rule (Asn→G) and overfitting audit
+
+- **Application cases: 0 in *E. disa* 33 units; 0 in *B. piniaria* 115 units.** Removing the Asn+Thr7→G exception keeps 33/33 unchanged; the exception rule itself is **unverified** (pre-specified in the original post but never applied).
+- Post-hoc search adjusted *p*, conditional on the per-family G/C count: base rule **0.000025**; Thr7 exception selection **0.000025**; other 14 positions × 20 residues exception **0.000025**; all binary mapping tables **0.000075**; bidirectional alignment **0.000150**; bidirectional + global common shift **0.002000**.
+- The base H/N rule has a strong order correspondence, but the Thr7 exception is unverified; genome-wide candidate-selection and boundary-search corrections cannot be computed from public data alone.
+
+#### 2.6.3 Exact chance probabilities and failure to exclude coinheritance
+
+**Table 8.** Null models and probability of complete match.
+
+| Null model | Probability of complete match |
+| --- | ---: |
+| Independent 33 binary trials | 1/8,589,934,592 |
+| G/C ratio fixed per 7 coordinates | 1/1,600,000 |
+| Deduplication + G/C ratio fixed | 1/40,000 |
+| 4-bp motif background fixed | 1/5,760 |
+| Per-family independent circular shift | 1/2,500 |
+| Common circular shift across all families | 1/20 |
+| Length-based family full-array swap | 1/24 |
+| Length- and G-count-matched full-array swap (A↔F, C↔G, B fixed: only 4 assignments) | **1/4 (p = 0.25)** |
+
+**Direction and shift controls:** original direction **33/33 (24/24 dedup)**; reverse **15/33 (10/24)**; left shift by 1 nt **11/33 (8/24)**; right shift by 1 nt **11/33 (8/24)**.
+
+**Verdict:** the simple G/C chance explanation is conditionally rejected and position-specific order correspondence is strong, but **excluding coinheritance fails (p = 0.25; insufficient statistical power)**.
+
+#### 2.6.4 *B. piniaria* cross-species reproducibility — unconfirmed
+
+- Representative 7/10: predicted `CCGGGGGGCC` is a **palindrome** → reverse also 7/10; best circular shift **9/10**; G/C-fixed exact test **p = 0.2619**; circular-shift test **p = 0.3000**.
+- Across the 18 ORFs in the repository, removing same-length duplicates leaves **5 ORFs** (33 positions): proposed code **17/33** < reverse **19/33** < unconditional G prediction **26/33** (composition-based random expectation 15.5/33; aggregate conditional **p = 0.4107**).
+- The separate *B. piniaria* long-read result reported by the original hypothesis (**14/17**) is a distinct dataset and is kept separate from this assembly-based analysis.
+
+#### 2.6.5 Internal reproducibility noise — reconciliation (16 vs 14 ORFs; 4/7)
+
+- `data/phase1/GCA_964271725.1_array_loci_analysis.json` (early 08 scan) lists **16** candidate array-bearing ORFs. Two (`OZ186311.1|+|2|2479737|2481458`, `OZ186327.1|+|1|2025496|2027419`) are 3-unit non-P-anchored candidates (`TSIGGNPISRYGIPE…`); removing them gives the report's **14 P-anchored** array-bearing ORFs (= 7 final loci + 7 unconfirmed arrays).
+- The early strict CT[GC]A repeat list matches the final full repeat array in **4/7** loci (FamA_1, FamA_2, FamB_1, FamB_2); FamC, FamG and FamF contain TTCA/GTCA and were captured only by the final P-anchored array extraction.
+- All **7/7** final unit cuts differ from the early offset-based cuts (phase +5 aa for A/B, +7 aa for G, −5 aa for F; FamC truncated at 4 units). Boundary re-alignment and repeat-definition change explain the differences, but the full selection history cannot be reconstructed, so the magnitude of selection bias is **undetermined**.
+- Raw JSON snapshots were not altered; the detailed reconciliation is in the v1.1.0 addendum to `docs/phase1-audit-2026-12-28.md`.
+
+#### 2.6.6 Recommended conclusion (kept verbatim)
+
+> E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.
+
+*English rendering:* The complete sequence correspondence observed in *E. disa* greatly exceeded the random expectation from simple base composition alone. However, because of phylogenetic non-independence at the family level and limited cross-species reproducibility, a direct molecular recognition mechanism is not established.
+
 ## 3. Phase 2 — AF3 3 conditions × 5 models = 15 models (all template-free)
 
 ### 3.1 Chain verification and template-free status
 
-Every model was verified from its output mmCIF and full-data JSON (not assumed from the input order): **chain A** CA sequence = the 75-aa FamA_1 array; **chain B** P-sequence = the 40-nt DNA top strand; **chain C** P-sequence = the 40-nt bottom strand (DNA jobs); token counts A=75, B=40, C=40 (DNA jobs) / A=75 (apo); atom counts A=628. Output chain order equals submitted order in all three jobs (no AF3 chain rearrangement). Template-free: 3/3 job requests `useStructureTemplate: false`, 0 `templates/` directories, **0 `_ma_template` rows in 15/15 mmCIF**, `_ma_template = 0` per model (`results/verified_numbers.json → af3_design`).
+Every model was verified from its output mmCIF and full-data JSON (not assumed from the input order): **chain A** CA sequence = the 75-aa FamA_1 array; **chain B** P-sequence = the 40-nt DNA top strand; **chain C** P-sequence = the 40-nt bottom strand (DNA jobs); token counts A=75, B=40, C=40 (DNA jobs) / A=75 (apo); atom counts A=628. Output chain order equals submitted order in all three jobs (no AF3 chain rearrangement). Template-free: 3/3 job requests `useStructureTemplate: false` — **template blocking at inference time (MSA and learned memory are retained)** — 0 `templates/` directories, **0 `_ma_template` rows in 15/15 mmCIF**, `_ma_template = 0` per model (`results/verified_numbers.json → af3_design`).
 
 **DNA duplex integrity.** In all 10 DNA models the two DNA strands form a duplex: 40/40 Watson–Crick base pairs (B–C heavy-atom base–base distance <4.0 Å and a canonical WC H-bond atom pair <4.0 Å; mean minimum base–base distance [2.74, 2.77] Å native, [2.74, 2.78] Å G/C-exchanged), with chain-pair ipTM B–C 0.32–0.36 / 0.31–0.36 and PAE minimum B→C 1.50–1.60 / 1.50–1.80 Å.
 
-### 3.2 DNA-induced folding of the 75-aa array (apo → +DNA)
+### 3.2 DNA-associated change in predicted structure of the 75-aa array (apo → +DNA; exploratory descriptive)
 
 **Table 2.** Per-condition ranges (5 models) and apo-relative mean differences. `pLDDT_CA` = mean Cα pLDDT over residues 1–75; `pLDDT_all` = all-atom mean; `AA_PAE median` = median of the 75 × 75 within-protein PAE block; Δ = condition mean − apo mean.
 
 | Metric (5-model range) | **N** native dsDNA | **G** G/C-exchanged dsDNA | **A** apo | Δ vs apo (N / G) | Separation vs apo |
 | --- | ---: | ---: | ---: | ---: | --- |
-| **protein Cα pLDDT** | **72.41–74.52** | **74.14–75.25** | **64.72–65.36** | **+8.44 / +9.72** | yes 5-vs-5 |
-| protein all-atom pLDDT | 67.49–69.41 | 68.99–70.02 | 60.37–60.88 | +7.82 / +8.95 | yes 5-vs-5 |
-| **within-protein PAE median (Å)** | **6.9–7.2** | **6.9–7.3** | **19.6–21.4** | **-13.64 / -13.56** | yes 5-vs-5 |
-| **pTM** | **0.31–0.32** | **0.31–0.32** | **0.25–0.27** | **+0.060 / +0.058** | yes 5-vs-5 |
+| **protein Cα pLDDT** | **72.41–74.52** | **74.14–75.25** | **64.72–65.36** | **+8.44 / +9.72** | descriptive 5-vs-5 |
+| protein all-atom pLDDT | 67.49–69.41 | 68.99–70.02 | 60.37–60.88 | +7.82 / +8.95 | descriptive 5-vs-5 |
+| **within-protein PAE median (Å)** | **6.9–7.2** | **6.9–7.3** | **19.6–21.4** | **-13.64 / -13.56** | descriptive 5-vs-5 |
+| **pTM** | **0.31–0.32** | **0.31–0.32** | **0.25–0.27** | **+0.060 / +0.058** | descriptive 5-vs-5 |
 | ranking_score | 0.28–0.40 | 0.30–0.37 | 0.26–0.45 | -0.004 / -0.018 | no (overlap: apo m0 = 0.45) |
 
-Both dsDNA conditions fold the 75-aa array relative to apo in 5/5 models each (Cα pLDDT +8.44 / +9.72; AA_PAE median -13.64 / -13.56 Å; pTM +0.060 / +0.058). Complete 5-vs-5 separation holds for pLDDT_CA, pLDDT_all, AA_PAE median and pTM (exact one-sided permutation probability 1/252, two-sided 2/252, if the models are treated as exchangeable). Models are pseudo-replicates (one seed per condition), so this is descriptive.
+Both dsDNA conditions show a **DNA-associated change in predicted structure** relative to apo in all 5 models each — an increase in predicted confidence (Cα pLDDT +8.44 / +9.72; within-protein PAE median -13.64 / -13.56 Å; pTM +0.060 / +0.058). In exploratory descriptive terms, sample-level separation (5-vs-5) is seen for pLDDT_CA, pLDDT_all, AA_PAE median and pTM; exact one-sided permutation probability 1/252 applies only under an exchangeability assumption (two-sided 2/252). Models are single-seed pseudo-replicates (one seed per condition; condition and seed effects not separable), so this is exploratory descriptive separation only, not a confirmatory significance test.
 
-### 3.3 Native vs G/C-exchanged DNA — no base-specific readout
+### 3.3 Native vs G/C-exchanged DNA — no base-specific readout detected (exploratory descriptive)
 
 **Table 3.** Interface and confidence metrics (5-model ranges). None of the 31 metrics compared between native and G/C-exchanged DNA shows complete 5-vs-5 separation (`comparisons.native_vs_gcex`).
 
@@ -160,7 +228,7 @@ Both dsDNA conditions fold the 75-aa array relative to apo in 5/5 models each (C
 | repeat-array nucleotides contacted (top positions 11–30) | 8–15 | 12–17 | 3/25 |
 | pos4 residues contacting the canonical third-base position | 0–1 | 0–1 | 4/25 |
 
-All ranges overlap. The G/C-exchanged DNA binds and folds the array at least as well as the native DNA (mean Cα pLDDT 74.82 vs 73.55; native higher in only 2/25 cross pairs; contacts <4 Å mean 432.2 vs 291.2). The ipTM of the protein–DNA pair is low in both conditions (0.06–0.08) and identical within rounding, while the DNA duplex itself is modelled with high pair PAE confidence (B–C ipTM 0.31–0.36).
+All ranges overlap. The G/C-exchanged DNA shows at least as high predicted confidence and interface metrics as the native DNA (mean Cα pLDDT 74.82 vs 73.55; native higher in only 2/25 cross pairs; contacts <4 Å mean 432.2 vs 291.2). The interface prediction confidence for the protein–DNA pair is low in both conditions (ipTM 0.06–0.08) and identical within rounding, while the DNA duplex itself is modelled with high interface prediction confidence (B–C ipTM 0.31–0.36).
 
 ### 3.4 The pos4 (His/Asn) contact-slip map
 
@@ -183,7 +251,7 @@ For each of the five pos4 residues (4 N, 19 H, 34 N, 49 H, 64 H) the nearest DNA
 
 Across the 10 DNA models and 50 pos4 residue–model pairs, only **2/50** contact the canonical third-base position (<4.0 Å; native m2 N4 at 2.92 Å and G/C-exchanged m4 N34 at 3.82 Å). The code matches the top-strand base in **1/50** (native m2 N4 only) and the contacted base in **2/50** (native m2 N4; G/C-exchanged m4 N34 via the bottom-strand C) — i.e., the single 'match' in the G/C-exchanged condition is on the opposite strand and is not a base-specific signal. The register slips by 0–20 nt relative to canonical and the polarity flips (5 models parallel / 5 antiparallel to the top strand: native 4 antiparallel + 1 parallel; G/C-exchanged 1 antiparallel + 4 parallel). No model reproduces the canonical register; the contacting base slips from residue to residue within each model.
 
-### 3.5 `has_clash = 0.0` vs recomputed <2.0 Å overlaps — contradiction in 10/10 DNA models
+### 3.5 Global `has_clash = 0.0` flag vs recomputed <2.0 Å local overlaps — local overlaps below the global clash-flag threshold
 
 **Table 5.** AF3 summary flag vs recomputed protein–DNA heavy-atom overlaps per condition (linear heavy-atom pairs; apo has no DNA).
 
@@ -194,9 +262,11 @@ Across the 10 DNA models and 50 pos4 residue–model pairs, only **2/50** contac
 | apo | 5/5 | 0/5 | 0/5 | 0 | 0 | — | — |
 | **Total** | **15/15** | **10/10 DNA** | **9/10 DNA** | **143** | **53** | **0.38** | 2–54 |
 
-Top overlap residues (all <2.0 Å atom pairs, both DNA conditions): res 56 (25 pairs), res 64 (17 pairs), res 54 (16 pairs), res 53 (15 pairs), res 68 (15 pairs), res 52 (13 pairs), res 11 (8 pairs), res 55 (6 pairs), res 71 (6 pairs), res 19 (5 pairs). Minimum distance example: 71 TYR–C23 DT 0.9 Å; 26 TYR–C12 DG 1.48 Å; 71 TYR–C23 DT 1.55 Å. The `has_clash` summary flag is 0.0 in all 15 models and does not detect these overlaps.
+**Definition of the AF3 `has_clash` flag (global clash criterion):** a model is flagged only when a clash involves more than 50% of the residues of a chain or more than 100 clashing atoms. A value of `0.0` in all 15/15 models therefore means only that this global threshold was not crossed; it does not exclude local protein–DNA heavy-atom overlaps. Here 10/10 DNA models contain **local overlaps below the global clash-flag threshold** (143 pairs <2.0 Å; 53 <1.5 Å; minimum 0.38 Å).
 
-### 3.6 `ranking_score` inversion — the DNA-free apo model ranks first
+Top overlap residues (all <2.0 Å atom pairs, both DNA conditions): res 56 (25 pairs), res 64 (17 pairs), res 54 (16 pairs), res 53 (15 pairs), res 68 (15 pairs), res 52 (13 pairs), res 11 (8 pairs), res 55 (6 pairs), res 71 (6 pairs), res 19 (5 pairs). Minimum distance example: 71 TYR–C23 DT 0.9 Å; 26 TYR–C12 DG 1.48 Å; 71 TYR–C23 DT 1.55 Å. The `has_clash` summary flag is 0.0 in all 15 models because the global clash threshold is not crossed; it does not report these local overlaps below the global clash-flag threshold.
+
+### 3.6 `ranking_score` inversion — a ranking–interface-metric mismatch (not an algorithm defect)
 
 **Table 6.** AF3 `ranking_score` per model.
 
@@ -206,36 +276,37 @@ Top overlap residues (all <2.0 Å atom pairs, both DNA conditions): res 56 (25 p
 | native | 0.40 | 0.36 | 0.35 | 0.34 | 0.28 | **0.40** |
 | gcex | 0.37 | 0.35 | 0.33 | 0.31 | 0.30 | **0.37** |
 
-The highest `ranking_score` among all 15 models belongs to the DNA-free **apo m0 (0.45)**, above the best native dsDNA complex (0.40) and the best G/C-exchanged complex (0.37); apo m0 outranks 10/10 DNA complex models. Ranking-based model selection would therefore pick the ligand-free model.
+The highest `ranking_score` among all 15 models belongs to the DNA-free **apo m0 (0.45)**, above the best native dsDNA complex (0.40) and the best G/C-exchanged complex (0.37); apo m0 outranks 10/10 DNA complex models. The official AF3 ranking score is `ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash`. Because the DNA-free apo model has a higher pTM and fraction_disordered, this ordering is an expected **ranking–interface-metric mismatch**, not an algorithm defect; interface metrics (chain-pair ipTM and PAE) are reported separately. Ranking-based model selection would nevertheless pick the ligand-free model.
 
 ### 3.7 Figures
 
 - Figure 1 — `figures/fig1_code_matrix_33of33.png`: Phase-1 33/33 code matrix, repeat arrays with third bases, genome funnel, verification summary.
 - Figure 2 — `figures/fig2_apo_vs_dna_15models.png`: apo vs native vs G/C-exchanged — pLDDT, AA_PAE, pTM, chain-pair ipTM, PAE A→strand, DNA pLDDT.
-- Figure 3 — `figures/fig3_clash_ranking_pos4_slip.png`: clash-flag contradiction, ranking_score inversion, pos4 contact-slip map.
+- Figure 3 — `figures/fig3_clash_ranking_pos4_slip.png`: global `has_clash` flag vs local overlaps below the global threshold, `ranking_score` inversion, pos4 contact-slip map. (Figure files are unchanged from v1.0.0.)
 
 ## 4. Discussion and honest interpretation
 
-1. **The sequence-level rule is real in this sample, but correlative.** 33/33 matches across 7 *E. disa* loci (5 families) re-derived independently from the genome confirm the pattern reported in the conjecture. Because the repeat array and the protein units sit at the same locus, coinheritance can produce the same correlation without protein–DNA recognition; the original post notes this limitation too.
-2. **AF3 models DNA-induced folding of the 75-aa array.** Adding either dsDNA folds the array (Cα pLDDT 64.7–65.4 → 72.4–74.5 / 74.1–75.3; within-protein PAE median 19.6–21.4 → 6.9–7.2 / 6.9–7.3 Å; pTM 0.25–0.27 → 0.31–0.32) in 5/5 models per condition. This supports only the weak statement that the array has a dsDNA-induced fold consistent with DNA binding.
-3. **No base-specific readout is detected.** If the code were read as proposed, the native dsDNA should be preferred over the G/C-exchanged dsDNA at the canonical register. Instead: no metric of 31 separates the conditions; the G/C-exchanged condition has a slightly higher mean pLDDT; the canonical register is reproduced by 0/10 models; only 2/50 pos4 residue instances contact the canonical third-base position, and the code letters match in 1/50 (native) and 1/50 (G/C-exchanged, via the opposite strand). The peptide sits in the groove with a register that slips and flips polarity among models — consistent with the STPR shape-readout caution (5D23/5D2Q/5D2S), not with base-specific readout in this 75-aa fragment.
-4. **Why this is not a disproof.** The modelled fragment is only 75 aa (5 units); the full FamA_1 ORF is 1034 aa (FamA_2 1863 aa carries a PIF1 helicase domain and the identical array). AF3 was run with a single seed per condition (5 models = pseudo-replicates), and only 3 of 6 designed conditions were executed — the reversed-array, unit-swap and H↔N mutant controls (seeds 135003–135005) were not run. AF3 does not report binding affinity and does not prove or disprove binding; the duplex is short (40 bp, 20-bp repeat array); no wet-lab data exist.
-5. **Methodological findings.** (i) `has_clash = 0.0` was returned in 15/15 models although 10/10 DNA models contain sub-2.0 Å protein–DNA heavy-atom overlaps (143 pairs; 53 <1.5 Å; minimum 0.38 Å), so the flag cannot be used as evidence of a clash-free model. (ii) `ranking_score` was highest for the apo m0 model (0.45), above both DNA complexes — an inversion that parallels the ranking traps noted in other audits. (iii) AF3 modelling of DNA-induced folding alone (without a composition- and structure-matched base-exchange control) would have been misleading: the G/C-exchanged control folds equally well.
+1. **The sequence-level rule is real in this sample, but correlative — and coinheritance is not excluded.** The 33/33 match across 7 *E. disa* loci (5 families), re-derived from the genome, confirms the pattern of the conjecture; after removing 9 duplicate positions from identical A and B copies it is **24/24 across 5 families**. The independent audit finds that simple G/C chance is conditionally rejected (e.g., 1/40,000 with dedup + G/C fixed; 1/5,760 with 4-bp motif background; 1/2,500 with per-family independent circular shift) and that the position-specific order correspondence is strong. However, when length- and G-count-matched full-array swaps are allowed, only 4 assignments exist and **p = 0.25**, so **excluding coinheritance fails for lack of statistical power**; the effective sample size is n_eff 21.35 / 7.51 / 4.56 / 1.56–2.34 depending on the correlation model, and the true number of independent events is unknown. The Thr7 exception is applied 0 times (33 E. disa units; 115 B. piniaria units) and remains unverified. The original post notes coinheritance as a limitation as well.
+2. **AF3 shows a DNA-associated change in predicted structure of the 75-aa array.** Adding either dsDNA is associated with an increase in predicted confidence (Cα pLDDT 64.7–65.4 → 72.4–74.5 / 74.1–75.3; within-protein PAE median 19.6–21.4 → 6.9–7.2 / 6.9–7.3 Å; pTM 0.25–0.27 → 0.31–0.32) in all 5 models per condition. Because each condition is a single seed (5 diffusion samples = effectively n = 1 per condition; condition and seed effects not separable), this is exploratory descriptive separation and supports only the weak statement that the array shows a DNA-associated change in predicted structure.
+3. **No base-specific readout is detected (exploratory descriptive).** If the code were read as proposed, the native dsDNA should be preferred over the G/C-exchanged dsDNA at the canonical register. Instead: no metric of 31 shows complete 5-vs-5 separation; the G/C-exchanged condition has a slightly higher mean pLDDT; the canonical register is reproduced by 0/10 models; only 2/50 pos4 residue instances contact the canonical third-base position, and the code letters match in 1/50 (native) and 1/50 (G/C-exchanged, via the opposite strand). The peptide sits in the groove with a register that slips and flips polarity among models — consistent with the STPR shape-readout caution (5D23/5D2Q/5D2S), not with base-specific readout in this 75-aa fragment. Interface prediction confidence (chain-pair ipTM 0.06–0.08) is low in both conditions.
+4. **Why this is not a disproof.** The modelled fragment is only 75 aa (5 units); the full FamA_1 ORF is 1034 aa (FamA_2 1863 aa carries a PIF1 helicase domain and the identical array). AF3 was run with a single seed per condition (5 diffusion samples = pseudo-replicates, effective n = 1 per condition; condition and seed effects not separable), and only 3 of 6 designed conditions were executed — the reversed-array, unit-swap and H↔N mutant controls (seeds 135003–135005) were not run. AF3 does not report binding affinity and does not prove or disprove binding; the duplex is short (40 bp, 20-bp repeat array); no wet-lab data exist.
+5. **Methodological findings.** (i) `has_clash = 0.0` uses a global clash criterion (>50% of a chain or >100 clashing atoms) and was returned in 15/15 models although 10/10 DNA models contain sub-2.0 Å protein–DNA heavy-atom overlaps (143 pairs; 53 <1.5 Å; minimum 0.38 Å) — local overlaps below the global clash-flag threshold, so the flag cannot be used as evidence of a clash-free model. (ii) `ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash` was highest for the apo m0 model (0.45), above both DNA complexes — an expected ranking–interface-metric mismatch, not an algorithm defect. (iii) Interpreting a DNA-associated change in predicted structure without a composition- and structure-matched base-exchange control would have been misleading: the G/C-exchanged control shows an equally large change in predicted confidence. (iv) `useStructureTemplate: false` blocks templates only at inference time; MSA and learned memory are retained.
 
 ## 5. Limitations and self-refutation
 
 1. Single *E. disa* representative (FamA_1, 75 aa); full-length transposase and other species/families were not modelled.
-2. One seed per condition; the 5 models per condition are pseudo-replicates, not biological replicates; no significance test beyond an exact permutation statement if complete separation is observed.
+2. **Single-seed pseudo-replication:** one seed per condition; the 5 diffusion samples per condition are pseudo-replicates (effectively n = 1 per condition; condition and seed effects are not separable), not biological replicates. All 5/5, 15/15 and 0/31 counts are exploratory descriptive separation only; no confirmatory significance test is claimed.
 3. Only 3 of 6 prepared conditions executed; reversed, unit-swap, H↔N mutant controls are packaged as NOT EXECUTED.
 4. The 40-bp dsDNA contains a 20-bp repeat array (5 repeats) flanked by 10 bp each side; longer DNA or the full transposon end could change the register.
 5. AF3 outputs do not measure affinity; a negative readout does not refute the conjecture; a positive readout would not have proven binding.
-6. Phase-1 statistics of the original post (90/156, 52/79, 88/107 etc.) were not recomputed; *B. piniaria* matching is partial (7/10) and flagged unconfirmed.
+6. Phase-1 statistics of the original post (90/156, 52/79, 88/107 etc.) were not recomputed. *B. piniaria* cross-species reproduction is unconfirmed: the representative predicted string `CCGGGGGGCC` is a palindrome (7/10 both directions; circular-shift max 9/10; G/C-fixed p = 0.2619; circular-shift p = 0.3000), and 5 same-length-deduplicated ORFs aggregate 17/33 proposed < 19/33 reverse < 26/33 unconditional G (conditional p = 0.4107; original long-read 14/17 is a separate dataset).
 7. Prior-audit search is scoped to the named public indexes (GitHub code search was unauthenticated/401; OpenAlex q2–q4 returned HTTP 429).
-8. No wet-lab experiments; not peer reviewed; public preprint v1.0.0 (Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857); Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)). AF3 output coordinates are not redistributed.
+8. **Phylogenetic non-independence and effective sample size:** 9 of 33 positions (27.3%) are identical A/B copies; after deduplication 24/24 across 5 families remain. n_eff is 21.35 / 7.51 / 4.56 / 1.56–2.34 under increasing correlation assumptions, and the number of independent evolutionary events cannot be fixed from current data. Excluding coinheritance fails (p = 0.25 under length- and G-count-matched full-array swaps; insufficient statistical power).
+9. **Thr7 exception rule unverified:** Asn+Thr7→G is applied 0 times in 33 E. disa units and 115 B. piniaria units; removing it keeps 33/33, but the pre-specified exception itself is unverified (post-hoc adjusted p 0.000025–0.002000 under G/C-fixed search).
+10. **Selection bias undetermined:** the early `array_loci_analysis.json` lists 16 candidate ORFs vs 14 P-anchored array-bearing ORFs in the report (2 non-P-anchored 3-unit candidates excluded), and 4/7 final repeat arrays match the early strict CT[GC]A list verbatim; boundary re-alignment explains this but the full selection history cannot be reconstructed (§2.6.5; `docs/phase1-audit-2026-12-28.md` addendum).
+11. No wet-lab experiments; not peer reviewed; **v1.1.0 local revision** of the public preprint v1.0.0 (Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857); Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)); not pushed, no new Release/tag/Zenodo record/DOI. AF3 output coordinates are not redistributed.
 
 ## 6. Reproducibility and file map
-
-- **Package:** `publish/conj135-helitron-15aa-audit/` — public preprint: GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), Release v1.0.0 (id 500604461); Zenodo v1.0.0 Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); record [25711857](https://zenodo.org/records/25711857)).
 
 ```bash
 cd publish/conj135-helitron-15aa-audit
@@ -243,21 +314,22 @@ python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjecture-
 python3 scripts/02_make_fig1_code_matrix.py
 python3 scripts/03_make_fig2_apo_vs_dna.py
 python3 scripts/04_make_fig3_clash_ranking_pos4_slip.py
-CONJ135_UPDATE_TS="2026-12-28 17:55 KST" python3 scripts/05_write_manuscript_md.py
-CONJ135_UPDATE_TS="2026-12-28 17:55 KST" python3 scripts/06_build_ko_pdf.py
+CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/05_write_manuscript_md.py
+CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/06_build_ko_pdf.py
 python3 scripts/07_verify_package.py --write-manifest
 ```
 
 | Path | Content |
 | --- | --- |
 | `results/verified_numbers.json` | all per-model values, ranges, comparisons, delta-vs-apo, clash analysis, ranking inversion, contact-slip map, base pairing, Phase-1 recheck |
+| `results/independent_audit_v1_1_0.json` | v1.1.0 independent statistical audit numbers (family coordinates, dedup 24/24, n_eff, Thr7 audit, chance models, controls, B. piniaria, reconciliation; raw `data/phase1/` unchanged) |
 | `results/af3_15model_table.csv` | 15-model table |
 | `results/pos4_contact_slip_map.csv` | 50-row pos4 nearest-base/contact table |
 | `results/per_residue_plddt_min_dist.csv` | 75-residue pLDDT / min-distance profile |
 | `results/sha256_manifest.txt` | SHA-256 manifest of every package file (except .git and the manifest) |
 | `inputs/` | 3 executed AF3 JSONs + metadata + FASTA; `inputs/not_executed/` 3 unexecuted JSONs; `inputs/EXECUTION_STATUS.json` |
 | `data/phase1/` | Phase-1 machine-readable snapshots (families, scan hits, validation, prior audit, template circularity, summary) |
-| `docs/phase1-audit-2026-12-28.md` | Phase-1 audit report |
+| `docs/phase1-audit-2026-12-28.md` | Phase-1 audit report + v1.1.0 addendum (16 vs 14 ORF; 4/7 CT-repeat reconciliation) |
 | `figures/` | 3 figures, 300 dpi PNG + PDF |
 | `scripts/` | 7 reproduction/verification scripts + README |
 
@@ -308,9 +380,9 @@ python3 scripts/07_verify_package.py --write-manifest
 ## Appendix C. Phase-1 primary facts and file provenance
 
 - Page JSON: `raw` snapshot `page_135_live.json` (32,442 B, md5 `aa9b6d8a6156b13241329357cf8f87b9`), v2, status conjecture, released 2026-12-17T16:20:17Z, content_sha256 `9bfca3e5…c69c95`.
-- Genome scanned: GCA_964271725.1 (*E. disa*, 584,058,884 bp, 46 sequences, 330,957 ORFs ≥100 aa, 81 PF14214 hits, 14 array-bearing ORFs); secondary GCA_977969895.1 (*B. piniaria*, 385,375 ORFs, 45 hits, 18 array-bearing ORFs; matching partial 7/10, unconfirmed).
+- Genome scanned: GCA_964271725.1 (*E. disa*, 584,058,884 bp, 46 sequences, 330,957 ORFs ≥100 aa, 81 PF14214 hits, **14 P-anchored array-bearing ORFs** = 16 raw candidates in `array_loci_analysis.json` − 2 non-P-anchored 3-unit candidates, §2.6.5); secondary GCA_977969895.1 (*B. piniaria*, 385,375 ORFs, 45 hits, 18 array-bearing ORFs; matching unconfirmed: representative 7/10 is a palindrome, 5-ORF aggregate 17/33 vs 26/33 unconditional G, conditional p = 0.4107).
 - Phase-1 snapshots in `data/phase1/`: `summary.json`, `GCA_964271725.1_representative_families.json`, `GCA_964271725.1_array_loci_analysis.json`, `GCA_964271725.1_helitron_like_N_hits.json`, `GCA_977969895.1_array_families.json`, `GCA_977969895.1_helitron_like_N_hits.json`, `inputs_validation.json`, `prior_audit_summary.json`.
-- All numbers in this manuscript are recomputed from local files by `scripts/01_analyze_af3_15models.py`; see `results/verified_numbers.json` and `results/sha256_manifest.txt`.
+- All AF3 numbers in this manuscript are recomputed from local files by `scripts/01_analyze_af3_15models.py` (v1.0.0 build artifacts frozen; see `results/verified_numbers.json` and `results/sha256_manifest.txt`); the 2026-12-28 independent audit numbers are recorded in `results/independent_audit_v1_1_0.json` and were re-derived where structural (dedup 24/24, Thr7 0, reverse/shift controls 15/33, 11/33, 11/33, 16 vs 14, 4/7).
 
-*Updated: 2026-12-28 18:20 KST · 업데이트: 2026-12-28 18:20 KST · Version 1.0.0 · published preprint (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
+*Updated: 2026-12-28 22:00 KST · 업데이트: 2026-12-28 22:00 KST · Version 1.1.0 · local revision of v1.0.0 published preprint (v1.0.0 Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; no new DOI) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
 

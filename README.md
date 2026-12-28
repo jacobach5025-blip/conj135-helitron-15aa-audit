@@ -1,14 +1,14 @@
-# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) (v1.0.0 공개 프리프린트; Zenodo Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)
+# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) (v1.1.0 로컬 개정판 — 독립 통계감사·용어 교정; v1.0.0 공개 프리프린트 Zenodo Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25711857-brightgreen.svg)](https://doi.org/10.5281/zenodo.25711857)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25711856-blue.svg)](https://doi.org/10.5281/zenodo.25711856)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 18:20 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)** (all versions)
+**업데이트: 2026-12-28 22:00 KST** · **Version 1.1.0 — 로컬 개정판(미배포; 새 Release/tag/Zenodo/DOI 없음)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 공개 records DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** (Version DOI) · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)** (v1.0.0 기준; v1.1.0은 로컬 개정판)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** 공개 프리프린트 — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0) (id 500604461) · Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0) · **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
+**Status:** v1.1.0 로컬 개정판(2026-12-28 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 적용; **원격 미배포** — push/Release/tag/Zenodo/DOI 없음). v1.0.0 공개 기록: GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0) (id 500604461) · Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음
-**English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (12쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json)
+**English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (16쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json) (v1.0.0 AF3 빌드, 동결) · [`results/independent_audit_v1_1_0.json`](results/independent_audit_v1_1_0.json) (v1.1.0 독립 감사)
 
 > **AlphaFold Server Output Terms of Use** apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.
 
@@ -18,7 +18,7 @@
 
 **Claude Conjecture #135** (*Some insect Helitron transposases may recognize their transposon’s 5′ end through a modular code*, Version 2, 2026-12-17T16:20:17Z, <https://conjectures.claude.com/genome-gazing/135>, status conjecture/Open, `content_sha256 9bfca3e5…c69c95`, 32,442 B)에 대한 **독립 컴퓨테이션 감사**다. 원문은 15-aa 반복 단위의 네 번째 잔기(His/Asn)와 4-bp 반복의 세 번째 염기(G/C) 사이의 모듈러 코드(마지막 unit ↔ 첫 repeat; His→G, Asn→C; position 7 Thr인 Asn→G)를 제안하고, ESMFold2로 자연 배열 10개를 역순·G/C 교환 대조와 함께 모델링했다고 적으나 결과 수치는 보고하지 않았다.
 
-1. **Phase 1 — 공개 기록 재검증** (`docs/phase1-audit-2026-12-28.md`, 기계판독 스냅샷 `data/phase1/`): *Erebia disa* GCA_964271725.1 (584.06 Mb, 주석 0)에서 6-frame ORF 330,957개 → Pfam **PF14214 `Helitron_like_N`** hmmsearch **81 hit** → **15-aa 배열 보유 ORF 14개** → **5 family · 7좌표**에서 5′ 4-bp 반복 배열 실측. 규칙(마지막 unit ↔ 첫 repeat)으로 **33/33 잔기(100%) 일치** (대표 FamA_1: units `PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`, pos4 `N,H,N,H,H` ↔ 반복 `CTGACTGACTCACTGACTCA`, 3번째 염기 `G,G,C,G,C`). 원문 컨센서스 코어 `VKKYQQKH`는 축자 0건(완화 6-frame 정규식 *E. disa* 35 / *Bupalus piniaria* 31 hit, ≥9/15 0건; *B. piniaria* 반복 일치는 부분 7/10, `[미확인]`). 2026-12-28 공개 인덱스 검색에서 선행 독립 감사 **0팀**(범위 한정; 우선권 주장 아님; GitHub code 401·OpenAlex q2–q4 429 기록만). 템플릿 순환성 없음(*E. disa* UniProt 0·AFDB 0; PDB 7LCC는 110–1495만 모델, N-말단 1–109 미해상; STPR 5D23/5D2Q/5D2S는 23-aa 모양 판독 선례).
+1. **Phase 1 — 공개 기록 재검증** (`docs/phase1-audit-2026-12-28.md`, 기계판독 스냅샷 `data/phase1/`): *Erebia disa* GCA_964271725.1 (584.06 Mb, 주석 0)에서 6-frame ORF 330,957개 → Pfam **PF14214 `Helitron_like_N`** hmmsearch **81 hit** → **P-앵커 15-aa 배열 보유 ORF 14개**(원시 후보 16 − 비-P-앵커 3-unit 2개; §2.6) → **5 family · 7좌표**에서 5′ 4-bp 반복 배열 실측. 규칙(마지막 unit ↔ 첫 repeat)으로 **33/33 잔기(100%) 일치**, 동일 사본 9자리(27.3%) 중복 제거 후 **24/24 (5 family)** (대표 FamA_1: units `PQSNRKAVQQYTAAH` … `PQVHRECVSRYSKTH`, pos4 `N,H,N,H,H` ↔ 반복 `CTGACTGACTCACTGACTCA`, 3번째 염기 `G,G,C,G,C`). 독립 통계감사(2026-12-28): `n_eff` 21.35 / 7.51 / 4.56 / 1.56–2.34; Thr7 예외 적용 0건·미검증; 단순 G/C 우연설은 조건부 기각이나 길이·G 개수별 전체 배열 교환 `p=0.25`로 **공동유전 배제 실패**. 원문 컨센서스 코어 `VKKYQQKH`는 축자 0건(완화 6-frame 정규식 *E. disa* 35 / *Bupalus piniaria* 31 hit, ≥9/15 0건; *B. piniaria* 반복 일치는 미입증 — 회문·17/33 vs 26/33, §2.6). 2026-12-28 공개 인덱스 검색에서 선행 독립 감사 **0팀**(범위 한정; 우선권 주장 아님; GitHub code 401·OpenAlex q2–q4 429 기록만). 템플릿 순환성 없음(*E. disa* UniProt 0·AFDB 0; PDB 7LCC는 110–1495만 모델, N-말단 1–109 미해상; STPR 5D23/5D2Q/5D2S는 23-aa 모양 판독 선례).
 2. **Phase 2 — AF3 3조건 × 5모델 = 15모델, 전부 `useStructureTemplate: false`**:
 
 | 키 | 조건 | seed | 입력 체인 → 출력 체인 (mmCIF 검증) | 토큰 |
@@ -27,7 +27,7 @@
 | **G** | 같은 배열 + **G/C 교환** dsDNA (3번째 `CCGCG` ≠ 코드) | 135002 | **A · B · C** (동일, 재배치 없음) | 155 |
 | **A** | 같은 배열 단독 (apo) | 135006 | 단백질 → **A=단백질(75 aa)** | 75 |
 
-- **템플릿-프리 검증:** `useStructureTemplate: false` 3/3; 출력 폴더 3개 모두 `templates/` 없음; **15/15 mmCIF에서 `_ma_template` 행 0**.
+- **템플릿-프리 검증:** `useStructureTemplate: false` 3/3 — **추론 시 템플릿 차단(MSA·학습 기억은 유지)**; 출력 폴더 3개 모두 `templates/` 없음; **15/15 mmCIF에서 `_ma_template` 행 0**. **단일 seed 의사반복**(조건당 5 diffusion samples = 실질 `n=1/조건`, 조건·seed 효과 미분리)이므로 아래 5/5·15/15·0/31 표기는 모두 탐색적 기술통계다.
 - **체인 검증(모델별 assert):** A = 75-aa FamA_1 배열(CA 서열); B = 제출 dna_top 40-nt(P 서열); C = dna_bottom 40-nt(P 서열); 토큰 수 A=75·B=40·C=40(DNA)/A=75(apo); 원자 수 A=628. **AF3 체인 재배치 없음**(제출 순서 그대로).
 - **DNA 이중가닥 확인:** 10/10 DNA 모델에서 **40/40 Watson–Crick 염기쌍** (B–C ipTM 0.31–0.36, PAE 최소 B→C 1.5–1.8 Å).
 - **미실행 3종:** `inputs/not_executed/`에 **NOT EXECUTED**로 분리 — reversed(135003), unit-swap(135004), H↔N mutant(135005). 이 패키지의 모델 수(15)에 포함되지 않음(`inputs/EXECUTION_STATUS.json`).
@@ -39,7 +39,7 @@
 
 ## 2. 핵심 결과 (3조건 × 5모델 = 15모델, 전부 template-free)
 
-### 2.1 apo 대비 DNA 유도 폴딩 — Cα pLDDT +8.4 / +9.7, 단백질 내 PAE −13.6 Å
+### 2.1 apo 대비 DNA 연관 예측 구조 변화 — Cα pLDDT +8.4 / +9.7, 단백질 내 PAE −13.6 Å (탐색적 기술통계)
 
 | 지표 (5모델 범위) | **N** native dsDNA | **G** G/C 교환 dsDNA | **A** apo | Δ vs apo (평균, N / G) |
 | --- | ---: | ---: | ---: | ---: |
@@ -49,9 +49,9 @@
 | pTM | 0.31–0.32 | 0.31–0.32 | 0.25–0.27 | +0.060 / +0.058 |
 | ranking_score | 0.28–0.40 | 0.30–0.37 | 0.26–0.45 | −0.004 / −0.018 |
 
-- 두 dsDNA 조건 모두 5/5 모델에서 apo 대비 배열을 접는다(pLDDT Cα/all·PAE 중앙값·pTM에서 apo 대비 5-vs-5 완전 분리; 교환가능성 가정 시 정확 순열확률 단측 1/252). 조건당 seed 하나이므로 5모델은 의사반복.
+- **단일 seed 의사반복:** 조건당 seed 1개(조건당 5 diffusion samples = 실질 `n=1/조건`, 조건·seed 효과 미분리). 두 dsDNA 조건 모두 5모델에서 apo 대비 **DNA 연관 예측 구조 변화**(예측 신뢰도 상승 — pLDDT Cα/all·PAE 중앙값·pTM에서 표본 수준 5-vs-5 분리, 탐색적 기술통계 exploratory descriptive separation; 교환가능성 가정 시 정확 순열확률 단측 1/252)를 보인다. 확증적 유의성 주장은 하지 않는다.
 
-### 2.2 native vs G/C 교환 — 31개 지표 중 완전 분리 0개 (염기 특이 판독 비분리)
+### 2.2 native vs G/C 교환 — 31개 지표 중 완전 분리 0개 (염기 특이 판독 비분리; 탐색적 기술통계)
 
 | 지표 (5모델 범위) | **N** native | **G** G/C 교환 | native > G/C (25 교차쌍) |
 | --- | ---: | ---: | ---: |
@@ -64,7 +64,7 @@
 | 접촉 <2.0 Å | 2–54 | 2–10 | 14/25 |
 | 최소 단백질–DNA 거리 (Å) | 0.38–1.35 | 1.33–1.51 | 1/25 |
 
-- **비교한 31개 지표 중 완전 5-vs-5 분리는 0개** — 모든 범위가 겹친다. G/C 교환의 평균 Cα pLDDT가 오히려 약간 높고(74.82 vs 73.55; native 우세 2/25 교차쌍), 접촉 <4 Å 평균은 native가 더 많다(432 vs 291). 염기 특이 판독의 신호는 없고, 단백질–DNA ipTM은 두 조건 모두 0.06–0.08로 낮다.
+- **비교한 31개 지표 중 완전 5-vs-5 분리는 0개(탐색적 기술통계)** — 모든 범위가 겹친다. G/C 교환의 평균 Cα pLDDT가 오히려 약간 높고(74.82 vs 73.55; native 우세 2/25 교차쌍), 접촉 <4 Å 평균은 native가 더 많다(432 vs 291). 염기 특이 판독의 신호는 없고, 단백질–DNA 계면 예측 신뢰도(ipTM)는 두 조건 모두 0.06–0.08로 낮다.
 
 ### 2.3 pos4(His/Asn) 접촉 미끄러짐 지도 — canonical register 0/10 모델
 
@@ -72,7 +72,7 @@
 - **canonical register 재현 모델 0/10**; canonical 3번째 염기 접촉(<4 Å) **2/50** 쌍(native m2 N4 2.92 Å, G/C 교환 m4 N34 3.82 Å); top-strand 기준 코드 일치 **1/50**(native m2 N4); 접촉 염기 기준 **2/50**(native m2 N4 + G/C 교환 m4 N34, 반대 가닥).
 - register는 canonical 대비 **0–20 nt** 미끄러지고 극성이 뒤집힌다(평행 5 / 역평행 5 모델; native 역평행 4+평행 1, G/C 교환 역평행 1+평행 4). 한 모델 안에서도 잔기마다 접촉 염기가 다르다. → `figures/fig3_clash_ranking_pos4_slip.png`, `results/pos4_contact_slip_map.csv`.
 
-### 2.4 `has_clash = 0.0` vs 2.0 Å 미만 중원자 겹침 — DNA 10/10 모델 모순
+### 2.4 `has_clash = 0.0`(전역 충돌 플래그) vs 2.0 Å 미만 국소 중첩 — 전역 충돌 플래그 임계치 이하의 국소 중첩(DNA 10/10 모델)
 
 | 조건 | has_clash = 0 | 최소 거리 <2.0 Å 모델 | <1.5 Å 모델 | 겹침 <2 Å 쌍(합) | <1.5 Å 쌍(합) | 최소 거리 (Å) | 모델당 쌍 |
 | --- | :-: | :-: | :-: | :-: | :-: | --- | :-: |
@@ -82,9 +82,9 @@
 | **합계** | **15/15** | **10/10 DNA** | **9/10 DNA** | **143** | **53** | **0.38** | 2–54 |
 
 - 겹침 다발 잔기: res 56 (25쌍), res 64 (17쌍), res 54 (16쌍), res 53 (15쌍), res 68 (15쌍), res 52 (13쌍), res 11 (8쌍), res 55 (6쌍). 예: native m0 TYR71 CE2–C23 DT OP2 0.90 Å; native m1 HIS19 NE2–C19 DT C7 1.26 Å; native m2 ALA53 CA–C20 DG 0.53 Å; 최소 native m3 0.38 Å.
-- `has_clash` 플래그는 이 겹침을 포착하지 못한다.
+- **`has_clash` 공식 정의:** AF3 `has_clash`는 **전역 충돌 플래그**로, 한 체인의 잔기 50% 초과 또는 100개 초과 충돌 원자를 기준으로 한다. 15/15 모델의 `0.0`은 이 전역 임계치를 넘지 않았다는 뜻일 뿐이며, 위 2.0 Å 미만 **국소 중첩(전역 충돌 플래그 임계치 이하)**을 배제하지 못한다.
 
-### 2.5 `ranking_score` 역전 함정
+### 2.5 `ranking_score` 역전 — 순위–계면 지표 불일치(알고리즘 결함 아님)
 
 | 조건 | m0 | m1 | m2 | m3 | m4 | 최고 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -92,26 +92,43 @@
 | native | 0.40 | 0.36 | 0.35 | 0.34 | 0.28 | 0.40 |
 | G/C 교환 | 0.37 | 0.35 | 0.33 | 0.31 | 0.30 | 0.37 |
 
-- 15모델 전체 1위는 **DNA 없는 apo m0(0.45)** — apo m0가 DNA 복합체 10/10개를 앞선다. ranking 기반 선택은 리간드 없는 모델을 고른다.
+- 15모델 전체 1위는 **DNA 없는 apo m0(0.45)** — apo m0가 DNA 복합체 10/10개를 앞선다. 공식 산식 `ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash`에서 apo는 pTM·fraction_disordered가 높아 생기는 **예상된 순위–계면 지표 불일치**(알고리즘 결함 아님)다. ranking 기반 선택은 리간드 없는 모델을 고른다.
 
-### 2.6 그림 3장 (300 dpi PNG + PDF)
+### 2.6 독립 통계감사(2026-12-28) — 공통조상·과적합·우연 확률·교차종
+
+2026-12-28 독립 수리·통계 감사(GitHub v1.0.0 JSON 6종 재계산; `results/independent_audit_v1_1_0.json`)의 검증 수치.
+
+- **패밀리·좌표:** 5 family · 7좌표 — A(2, `GGCGC`), B(2, `GGCG`), C(1, `GCGCC`), G(1, `GCCGC`), F(1, `CCGGG`). A·B 사본은 단백질·DNA 배열이 완전 동일.
+- **중복 제거:** 처음 33/33 → 동일 사본 9자리(27.3%) 중복 제거 후 **24/24 (5 family)** 병기.
+- **`n_eff` 민감도:** 동일 사본만 완전상관 **21.35** · family 내 추가 상관 0.5 **7.51** · family=1사건 **4.56** · 공통 진화 가지 반영 **1.56–2.34** (실제 계통 독립 사건 수는 현 자료로 확정 불가).
+- **Thr7 예외 규칙(`Asn→G`) 과적합 감사:** 실제 적용 사례 **0건**(*E. disa* 33단위) · **0건**(*B. piniaria* 115단위) → 예외 삭제해도 33/33 유지(예외 규칙 자체는 미검증). G/C 개수 고정 조건부 사후 탐색 보정 p: 기본 규칙 **0.000025** · Thr7 예외 선택 **0.000025** · 다른 14위치×20잔기 예외 **0.000025** · 모든 이진 대응표 **0.000075** · 양방향 정렬 **0.000150** · 양방향+전체 공통 이동 **0.002000**.
+- **우연 확률(완전 일치):** 독립 33회 이진 `1/8,589,934,592` · 7좌표 G/C 고정 `1/1,600,000` · 중복 제거+G/C 고정 `1/40,000` · 4-bp 모티프 배경 고정 `1/5,760` · 패밀리별 독립 원형 이동 `1/2,500` · 공통 원형 이동 `1/20` · 길이별 패밀리 전체 배열 교환 `1/24` · **길이·G 개수별 전체 배열 교환(A↔F, C↔G, B 고정 → 4가지) `1/4` (`p=0.25`)**.
+- **역순·이동 대조:** 원래 방향 **33/33 (24/24)** · 역순 **15/33 (10/24)** · 좌 1칸 **11/33 (8/24)** · 우 1칸 **11/33 (8/24)**.
+- **판정:** 단순 G/C 우연설은 조건부 기각·위치 특이 순서 대응은 강하나 **공동유전 가설 배제에는 통계적 검정력 부족(`p=0.25`)**.
+- ***B. piniaria* 교차종 재현성 미입증:** 대표 7/10 — 예측 `CCGGGGGGCC`가 **회문(palindrome)** → 역순도 7/10, 원형 이동 최고 9/10, G/C 고정 정확검정 p=0.2619, 원형 이동 p=0.3000. 18개 ORF 중 동일 길이 중복 제거 5 ORF 합산: 제안 코드 **17/33** < 역순 **19/33** < **무조건 G 예측 26/33**(조성 기반 무작위 기대 15.5/33, 합산 조건부 p=0.4107). 원 가설의 별도 장독해 14/17 결과는 별도 자료로 구분.
+- **재현성 잡음 해소:** 초기 `GCA_964271725.1_array_loci_analysis.json` 16 ORF vs 보고서 14 ORF = 비-P-앵커 3-unit 후보 2개(`OZ186311.1|+|2|2479737|2481458`, `OZ186327.1|+|1|2025496|2027419`) 제외(14 = 최종 7좌표 + 미확정 7배열). 초기 엄격 `CT[GC]A` 목록과 최종 DNA 전체 일치 **4/7**(FamA_1, FamA_2, FamB_1, FamB_2); FamC·FamG·FamF는 `TTCA`/`GTCA`로 부분만 포착. 최종 7좌표 단위 절단 모두 초기 offset 절단과 다름(+5/+7/−5 aa, FamC 4-unit 절단). 원시 JSON 변조 없음 — `docs/phase1-audit-2026-12-28.md` §10 부록.
+- **권고 결론(원문 유지):** “*E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.*”
+
+### 2.7 그림 3장 (300 dpi PNG + PDF)
 
 - **그림 1** `figures/fig1_code_matrix_33of33.png` — Phase 1 33/33 코드 매트릭스(5 family·7좌표), 반복 배열과 세 번째 염기, 게놈 스캔 퍼널(330,957 ORF → 81 PF14214 → 14 배열 ORF → 7좌표 → 33/33), 검증 요약(선행 감사 0·템플릿 순환성 0·*B. piniaria* 부분).
 - **그림 2** `figures/fig2_apo_vs_dna_15models.png` — apo vs native vs G/C 교환 15모델: Cα pLDDT, 단백질 내 PAE 중앙값, pTM, chain-pair ipTM, PAE A→가닥, DNA pLDDT.
-- **그림 3** `figures/fig3_clash_ranking_pos4_slip.png` — `has_clash` 모순, `ranking_score` 역전, pos4 접촉 미끄러짐 지도.
+- **그림 3** `figures/fig3_clash_ranking_pos4_slip.png` — 전역 `has_clash` 플래그 vs 임계치 이하 국소 중첩, `ranking_score` 역전, pos4 접촉 미끄러짐 지도 (그림 파일은 v1.0.0 동결).
 
 ---
 
 ## 3. 정직한 자기반증·한계 (핵심)
 
-1. **상관이지 인과 아님** — 33/33은 *E. disa* 7좌표에서 재현되나 공동유전만으로도 생길 수 있다.
-2. **단일 seed(의사반복)** — 조건당 seed 1개, 5모델; 완전 분리 시 정확 순열확률 이상의 주장 없음.
-3. **DNA 유도 폴딩만 지지** — AF3는 dsDNA 존재에 의해 접히는 75-aa 배열을 보여줄 뿐, 염기 특이 판독·canonical register·결합을 보이지 않는다; 반증도 아니다.
+1. **상관이지 인과 아님 — 공동유전 배제 실패** — 33/33은 *E. disa* 7좌표에서 재현되고 중복 제거 후 **24/24(5 family)**; 단순 G/C 우연설은 조건부 기각되나 길이·G 개수별 전체 배열 교환에서 가능한 배정이 4가지뿐이라 **`p = 0.25`**(공동유전을 배제할 통계적 검정력 부족). `n_eff` 민감도 21.35 / 7.51 / 4.56 / 1.56–2.34.
+2. **단일 seed(의사반복)** — 조건당 seed 1개(5 diffusion samples = 실질 `n=1/조건`, 조건·seed 효과 미분리); 모든 5-vs-5·15-vs-15·0/31 표기는 **탐색적 기술통계(exploratory descriptive separation)**이며 확증적 유의성 주장 없음.
+3. **DNA 연관 예측 구조 변화만 지지** — AF3는 dsDNA와 함께 75-aa 배열의 예측 신뢰도 상승(pLDDT·PAE·pTM)을 보일 뿐, 염기 특이 판독·canonical register·결합을 보이지 않는다; 반증도 아니다.
 4. **75-aa 단편·40-bp dsDNA** — 전장 FamA_1 ORF는 1034 aa(FamA_2 1863 aa, PIF1 helicase 포함); 더 긴 DNA/전장은 미시험.
 5. **미실행 대조 3종** — reversed·unit-swap·H↔N mutant(135003–135005)는 NOT EXECUTED.
-6. **원문 통계 미재현** — 90/156, 52/79, 88/107 등; *B. piniaria* 부분 7/10은 `[미확인]`.
-7. **`has_clash = 0.0`은 겹침 없음이 아님** — DNA 10/10 모델 <2.0 Å (143쌍, 53쌍 <1.5 Å, 최소 0.38 Å).
-8. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **공개 프리프린트 v1.0.0 (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)**.
+6. **원문 통계 미재현 · *B. piniaria* 교차종 재현성 미입증** — 대표 예측 `CCGGGGGGCC`는 **회문**(원방향=역순 7/10, 원형 이동 최고 9/10, G/C 고정 p=0.2619, 원형 이동 p=0.3000); 동일 길이 중복 제거 5 ORF 합산 제안 코드 **17/33 < 역순 19/33 < 무조건 G 26/33**(조성 기대 15.5/33, 합산 조건부 p=0.4107). 원 가설의 별도 장독해 14/17과 구분.
+7. **`has_clash = 0.0`은 겹침 없음이 아님** — 전역 충돌 플래그(체인 50% 초과 또는 100개 초과 충돌 원자) 기준이며, DNA 10/10 모델 <2.0 Å (143쌍, 53쌍 <1.5 Å, 최소 0.38 Å)은 임계치 이하 국소 중첩.
+8. **Thr7 예외 규칙 미검증** — 적용 사례 0건(*E. disa* 33단위, *B. piniaria* 115단위); 예외 삭제해도 33/33 유지. 사후 탐색 보정 p 0.000025–0.002000.
+9. **선택 편향 크기 미확정** — 초기 `array_loci_analysis.json` 16 ORF vs 보고서 14 P-앵커 ORF(비-P-앵커 3-unit 2개 제외), 초기 CT 목록과 최종 DNA 전체 일치 4/7; 경계 재정렬·반복 정의 변경으로 설명되나 전체 선별 이력 복원 불가.
+10. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **v1.1.0 로컬 개정판(v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음)**.
 
 ---
 
@@ -119,15 +136,16 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `MANUSCRIPT.md` | 영문 원고 (Abstract·1–7장·부록 A–C·표 13개) |
-| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF (12쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-28 17:55 KST`) |
+| `MANUSCRIPT.md` | 영문 원고 v1.1.0 (Abstract·1–7장·§2.6 독립 감사·부록 A–C) |
+| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF v1.1.0 (16쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-28 22:00 KST`) |
 | `NOTICE.md`, `CITATION.cff`, `LICENSE`, `LICENSE-DATA`, `terms_of_use.md` | 감사 고지, 인용, 라이선스, AF3 약관 |
-| `results/verified_numbers.json` | 단일 파생 수치 파일 (15모델 행·범위·평균·비교·Δ 분기·clash·ranking 역전·pos4 미끄러짐·염기쌍·Phase 1 재검증) |
+| `results/verified_numbers.json` | 단일 파생 수치 파일 (v1.0.0 동결: 15모델 행·범위·평균·비교·Δ·clash·ranking 역전·pos4 미끄러짐·염기쌍·Phase 1 재검증) |
+| `results/independent_audit_v1_1_0.json` | v1.1.0 독립 통계감사 수치 (family 좌표·중복 24/24·n_eff·Thr7·우연 확률·대조·*B. piniaria*·16/14·4/7) |
 | `results/af3_15model_table.csv`, `results/pos4_contact_slip_map.csv`, `results/per_residue_plddt_min_dist.csv` | 재현 CSV 3종 |
 | `results/sha256_manifest.txt` | 패키지 전 파일 SHA-256 (`.git`·manifest 제외) |
 | `figures/fig1_code_matrix_33of33.{png,pdf}`, `fig2_apo_vs_dna_15models.{png,pdf}`, `fig3_clash_ranking_pos4_slip.{png,pdf}` | 300 dpi 그림 3장 |
 | `inputs/` | 실행 3종 JSON, `CONJ135_inputs_metadata.json`, `CONJ135_sequences.fasta`, `EXECUTION_STATUS.json`, `README_inputs.md`; `inputs/not_executed/` 미실행 3종 |
-| `docs/phase1-audit-2026-12-28.md` | Phase 1 감사 보고서 |
+| `docs/phase1-audit-2026-12-28.md` | Phase 1 감사 보고서 + v1.1.0 부록(16 vs 14 ORF · 4/7 CT 반복 불일치 해소) |
 | `data/phase1/` | Phase 1 기계판독 스냅샷 8종 (families, hits, validation, prior audit, summary 등) |
 | `scripts/` | 재현 스크립트 7종 + `README.md` |
 
@@ -141,13 +159,13 @@ python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjecture-
 python3 scripts/02_make_fig1_code_matrix.py
 python3 scripts/03_make_fig2_apo_vs_dna.py
 python3 scripts/04_make_fig3_clash_ranking_pos4_slip.py
-CONJ135_UPDATE_TS="2026-12-28 17:55 KST" python3 scripts/05_write_manuscript_md.py
-CONJ135_UPDATE_TS="2026-12-28 17:55 KST" python3 scripts/06_build_ko_pdf.py
+CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/05_write_manuscript_md.py
+CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/06_build_ko_pdf.py
 python3 scripts/07_verify_package.py --write-manifest
 ```
 
 - `01_analyze_af3_15models.py`는 `research/conjecture-135/af3_{native_native,native_GCexchanged,native_apo}` 원시 출력(`summary_confidences_*.json`, `full_data_*.json`, `model_*.cif`, `job_request.json`)을 직접 파싱·검증한다(템플릿 `_ma_template` 0, 체인 서열·토큰·원자 수 assert, 요약↔PAE 교차 확인, Phase 1 33/33 스냅샷 재유도).
-- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ135_UPDATE_TS` 환경변수(기본 `2026-12-28 17:55 KST`)로 일괄 지정한다.
+- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ135_UPDATE_TS` 환경변수(기본 `2026-12-28 22:00 KST`)로 일괄 지정한다.
 
 ---
 
@@ -166,4 +184,4 @@ python3 scripts/07_verify_package.py --write-manifest
 
 ---
 
-**업데이트: 2026-12-28 18:20 KST** · v1.0.0 공개 프리프린트 (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 22:00 KST** · v1.1.0 로컬 개정판 (v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

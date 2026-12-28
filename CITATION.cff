@@ -1,9 +1,9 @@
-# 업데이트: 2026-12-28 18:20 KST
-# Status: published preprint — GitHub Release v1.0.0 (id 500604461) · Zenodo record 25711857 (v1.0.0) · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856
+# 업데이트: 2026-12-28 22:00 KST
+# Status: v1.1.0 local revision (not pushed; no new Release/tag/Zenodo/DOI) of the published v1.0.0 preprint — v1.0.0 GitHub Release (id 500604461) · Zenodo record 25711857 (v1.0.0) · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; Zenodo record https://zenodo.org/records/25711857; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #135 (Version 2, 2026-12-17; https://conjectures.claude.com/genome-gazing/135), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.1.0 local revision; v1.0.0 published preprint; v1.0.0 Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; Zenodo record https://zenodo.org/records/25711857; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #135 (Version 2, 2026-12-17; https://conjectures.claude.com/genome-gazing/135), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
-title: "Independent computational audit of Claude Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5' repeat dsDNA against an apo baseline"
+title: "Independent computational audit of Claude Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5' repeat dsDNA against an apo baseline (v1.1.0 independent statistical audit and terminology revision)"
 abstract: >-
   Independent computational audit of Claude Conjecture #135 (Some insect
   Helitron transposases may recognize their transposon's 5' end through a
@@ -11,54 +11,81 @@ abstract: >-
   conjecture/Open). Phase 1 re-verifies the public record: in Erebia disa
   GCA_964271725.1 (584.06 Mb, no annotation), 330,957 six-frame ORFs (>=100
   aa) and a Pfam PF14214 (Helitron_like_N) hmmsearch yielded 81 hits and 14
-  array-bearing ORFs; in five families and seven loci the paired 5' 4-bp
+  P-anchored array-bearing ORFs (16 raw candidates minus 2 non-P-anchored
+  3-unit candidates); in five families and seven loci the paired 5' 4-bp
   repeat array was recovered and the rule (last unit aligned to first repeat;
   His->G, Asn->C; Asn with Thr at unit position 7 -> G) matched 33/33
   positions (100%) - representative FamA_1 units PQSNRKAVQQYTAAH ...
   PQVHRECVSRYSKTH (pos4 N,H,N,H,H) against repeat CTGACTGACTCACTGACTCA
-  (third bases G,G,C,G,C). The printed consensus core VKKYQQKH was absent
-  verbatim (relaxed 6-frame regex: E. disa 35 / Bupalus piniaria 31 hits,
-  none scoring >=9/15; B. piniaria repeat matching partial 7/10, flagged
-  unconfirmed). No prior independent audit of #135 was found on 2026-12-28 in
-  the searched public indexes (0 teams; scoped index statement, not a priority
-  claim; GitHub code search 401, OpenAlex q2-q4 HTTP 429). Template
-  circularity is negative (E. disa UniProt 0 / AFDB 0; PDB 7LCC models
-  110-1495 only, N-terminal 1-109 unresolved; STPR 5D23/5D2Q/5D2S are 23-aa
-  shape-readout repeats). Phase 2: three AlphaFold Server v3 complex jobs x 5
-  models = 15 models, all useStructureTemplate=false (0 templates/ dirs; 0
-  _ma_template rows in 15/15 mmCIF; chains verified per model: A = 75-aa
-  FamA_1 array, B = 40-nt DNA top strand, C = 40-nt DNA bottom strand; 155
-  tokens for DNA jobs, 75 for apo): native repeat dsDNA (seed 135001),
-  G/C-exchanged repeat dsDNA with identical composition/structure and
-  inverted third bases (seed 135002), and apo (seed 135006). The three
-  prepared but unexecuted controls (reversed array 135003, unit-swap 135004,
-  H<->N mutant 135005) are packaged as NOT EXECUTED. Results: (1) DNA-induced
-  folding - protein CA pLDDT 64.72-65.36 (apo) -> 72.41-74.52 (native; delta
-  +8.44) and 74.14-75.25 (G/C-exchanged; delta +9.72); within-protein PAE
-  median 19.6-21.4 A -> 6.9-7.2 / 6.9-7.3 A (delta -13.64 / -13.56 A); pTM
-  0.25-0.27 -> 0.31-0.32 (complete 5-vs-5 separation for pLDDT, PAE median and
-  pTM; p = 1/252 if separated; single seed per condition, pseudo-replicates);
-  (2) no base-specific readout - native vs G/C-exchanged show complete 5-vs-5
-  separation in 0 of 31 compared metrics (chain-pair ipTM A-B/A-C 0.06-0.08 vs
-  0.07-0.08; PAE A->B median 26.6-28.4 vs 26.4-28.0 A; the G/C-exchanged mean
-  CA pLDDT is slightly higher, 74.82 vs 73.55; native higher in 2/25 cross
-  pairs); in the pos4 contact-slip map the canonical code register (residue 4
-  <-> top 29, 19 <-> 25, 34 <-> 21, 49 <-> 17, 64 <-> 13) is reproduced by
-  0/10 DNA models; only 2/50 pos4 residue-model pairs contact the canonical
-  third-base position (<4 A), code matches the top-strand base in 1/50 and the
-  contacted base in 2/50; register slips 0-20 nt and polarity flips (5 parallel
-  / 5 antiparallel); (3) has_clash = 0.0 in 15/15 models yet 10/10 DNA models
-  have protein-DNA heavy-atom pairs <2.0 A (143 pairs; 53 <1.5 A; minimum
-  0.38 A; native 2-54 pairs, G/C-exchanged 2-10); (4) ranking_score inversion:
-  apo m0 = 0.45 outranks every DNA complex (native max 0.40; G/C-exchanged max
-  0.37). No wet-lab data; not peer reviewed. Published preprint (v1.0.0;
-  Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856;
-  Zenodo record 25711857).
+  (third bases G,G,C,G,C). After removing 9 duplicate positions (27.3%) from
+  identical A (2 loci) and B (2 loci) copies, the code is 24/24 across 5
+  families (C, G, F single loci). v1.1.0 independent statistical audit
+  (2026-12-28): n_eff sensitivity 21.35 / 7.51 / 4.56 / 1.56-2.34; the Thr7
+  exception is applied 0 times (E. disa 33 units; B. piniaria 115 units) and
+  is unverified; G/C-fixed post-hoc adjusted p 0.000025 (base rule) to
+  0.002000 (bidirectional + global common shift); exact complete-match chance
+  1/8,589,934,592 (independent 33 binary), 1/1,600,000 (G/C fixed per 7
+  coordinates), 1/40,000 (dedup + G/C fixed), 1/5,760 (4-bp motif background),
+  1/2,500 (per-family circular shift), 1/20 (common circular shift), 1/24
+  (length-based family array swap), and 1/4 (p=0.25) under length- and
+  G-count-matched full-array swaps (A<->F, C<->G, B fixed: 4 assignments) -
+  coinheritance is not excluded (insufficient statistical power). Direction
+  controls: original 33/33 (24/24 dedup), reverse 15/33 (10/24), left shift
+  11/33 (8/24), right shift 11/33 (8/24). B. piniaria cross-species
+  reproduction is unconfirmed: representative predicted CCGGGGGGCC is a
+  palindrome (7/10 original = 7/10 reverse; circular-shift max 9/10; G/C-fixed
+  p=0.2619; circular-shift p=0.3000); among 18 ORFs, 5 same-length-deduplicated
+  ORFs aggregate 17/33 proposed < 19/33 reverse < 26/33 unconditional G
+  (composition expectation 15.5/33; conditional p=0.4107; original long-read
+  14/17 is a separate dataset). Reproducibility reconciliation: early
+  array_loci_analysis.json lists 16 candidate ORFs vs 14 P-anchored
+  array-bearing ORFs in the report; early strict CT[GC]A list matches the
+  final full DNA array in 4/7 loci (FamC, FamG, FamF contain TTCA/GTCA); all
+  7 final unit cuts differ from early offset cuts; raw snapshots unchanged.
+  Template circularity is negative (E. disa UniProt 0 / AFDB 0; PDB 7LCC
+  models 110-1495 only; STPR 5D23/5D2Q/5D2S are 23-aa shape-readout repeats).
+  Phase 2: three AlphaFold Server v3 complex jobs x 5 diffusion samples = 15
+  models, all useStructureTemplate=false (template blocking at inference time;
+  MSA and learned memory retained; 0 templates/ dirs; 0 _ma_template rows in
+  15/15 mmCIF; chains verified per model: A = 75-aa FamA_1 array, B = 40-nt
+  DNA top strand, C = 40-nt DNA bottom strand; 155 tokens for DNA jobs, 75 for
+  apo): native repeat dsDNA (seed 135001), G/C-exchanged repeat dsDNA with
+  identical composition/structure and inverted third bases (seed 135002), and
+  apo (seed 135006). Single-seed pseudo-replication: 1 seed per condition; 5
+  diffusion samples = effectively n=1 per condition; condition and seed
+  effects are not separable; all 5/5, 15/15 and 0/31 counts are exploratory
+  descriptive separation only. Three prepared controls (reversed 135003,
+  unit-swap 135004, H<->N mutant 135005) are NOT EXECUTED. Results: (1)
+  DNA-associated change in predicted structure: protein CA pLDDT 64.72-65.36
+  (apo) -> 72.41-74.52 (native; delta +8.44) and 74.14-75.25 (G/C-exchanged;
+  delta +9.72); within-protein PAE median 19.6-21.4 A -> 6.9-7.2 / 6.9-7.3 A
+  (delta -13.64 / -13.56 A); pTM 0.25-0.27 -> 0.31-0.32 (sample-level 5-vs-5
+  descriptive separation only; p=1/252 only under exchangeability); (2) no
+  base-specific readout detected - native vs G/C-exchanged show complete
+  5-vs-5 separation in 0 of 31 compared metrics (chain-pair ipTM A-B/A-C
+  0.06-0.08 vs 0.07-0.08; PAE A->B median 26.6-28.4 vs 26.4-28.0 A; G/C-
+  exchanged mean CA pLDDT slightly higher, 74.82 vs 73.55; native higher in
+  2/25 cross pairs); pos4 contact-slip canonical register reproduced by 0/10
+  DNA models; canonical third-base contact (<4 A) 2/50; code match 1/50
+  top-strand and 2/50 contacted base; (3) global has_clash flag = 0.0 in
+  15/15 models (AF3 global clash criterion: >50% of a chain or >100 clashing
+  atoms) yet 10/10 DNA models have local protein-DNA heavy-atom overlaps
+  <2.0 A (143 pairs; 53 <1.5 A; minimum 0.38 A) - local overlaps below the
+  global clash-flag threshold; (4) ranking_score inversion: apo m0 = 0.45
+  outranks every DNA complex (native max 0.40; G/C-exchanged max 0.37) -
+  expected ranking-interface-metric mismatch under the official formula
+  0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash, not an
+  algorithm defect. Recommended conclusion: E. disa에서 관찰된 완전한 서열
+  대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나
+  패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인
+  분자 인식 기전은 확정되지 않았다. No wet-lab data; not peer reviewed;
+  v1.1.0 local revision of v1.0.0 (v1.0.0 Version DOI 10.5281/zenodo.25711857;
+  Concept DOI 10.5281/zenodo.25711856; Zenodo record 25711857).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
     orcid: "https://orcid.org/0009-0007-7658-6561"
-version: "1.0.0"
+version: "1.1.0"
 date-released: 2026-12-28
 license: CC-BY-4.0
 keywords:
@@ -76,16 +103,20 @@ keywords:
   - G/C-exchanged DNA control
   - apo baseline
   - structural audit
-# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25711857 — Concept DOI (all versions): 10.5281/zenodo.25711856 — Zenodo record (v1.0.0): https://zenodo.org/records/25711857 — GitHub: https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit — Release v1.0.0 (id 500604461): https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 18:20 KST
+  - independent statistical audit
+  - duplicate removal
+  - coinheritance
+  - exploratory descriptive separation
+# v1.1.0 (this version; local revision, not pushed, no new DOI) — the DOI/URL identifiers below identify the published v1.0.0 record: Version DOI 10.5281/zenodo.25711857 — Concept DOI (all versions): 10.5281/zenodo.25711856 — Zenodo record (v1.0.0): https://zenodo.org/records/25711857 — GitHub: https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit — Release v1.0.0 (id 500604461): https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 22:00 KST
 doi: "10.5281/zenodo.25711857"
 url: "https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25711857"
-    description: "Version DOI of v1.0.0 (this version; Zenodo record 25711857)"
+    description: "Version DOI of v1.0.0 (published record; v1.1.0 has no new DOI)"
   - type: doi
     value: "10.5281/zenodo.25711856"
-    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+    description: "Concept DOI (all versions; resolves to the published v1.0.0 record)"
   - type: url
     value: "https://zenodo.org/records/25711857"
     description: "Zenodo record (v1.0.0)"
@@ -103,4 +134,4 @@ references:
       - name: "Gilboda (@gilboda1), Ph.D."
     doi: "10.5281/zenodo.25705162"
     url: "https://doi.org/10.5281/zenodo.25705162"
-# 업데이트: 2026-12-28 18:20 KST · v1.0.0 published preprint (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 22:00 KST · v1.1.0 local revision (v1.0.0 published record Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; no new DOI) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

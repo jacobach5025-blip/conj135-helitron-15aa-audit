@@ -1,0 +1,184 @@
+{
+ "audit": "2026-12-28 independent statistical/reproducibility audit of the v1.0.0 GitHub JSON snapshots (ChatGPT), reflected in v1.1.0",
+ "source_note": "Numbers transcribed from the 2026-12-28 independent audit report in the v1.1.0 brief; structural counts re-derived locally from data/phase1/ snapshots (unchanged).",
+ "family_coordinates": [
+  {
+   "family": "A",
+   "n_coords": 2,
+   "pattern": "GGCGC",
+   "loci": [
+    "FamA_1",
+    "FamA_2"
+   ],
+   "identical_copies": true
+  },
+  {
+   "family": "B",
+   "n_coords": 2,
+   "pattern": "GGCG",
+   "loci": [
+    "FamB_1",
+    "FamB_2"
+   ],
+   "identical_copies": true
+  },
+  {
+   "family": "C",
+   "n_coords": 1,
+   "pattern": "GCGCC",
+   "loci": [
+    "FamC"
+   ]
+  },
+  {
+   "family": "G",
+   "n_coords": 1,
+   "pattern": "GCCGC",
+   "loci": [
+    "FamG"
+   ]
+  },
+  {
+   "family": "F",
+   "n_coords": 1,
+   "pattern": "CCGGG",
+   "loci": [
+    "FamF"
+   ]
+  }
+ ],
+ "n_families": 5,
+ "n_loci": 7,
+ "positions_original": 33,
+ "positions_after_dedup": 24,
+ "duplicated_positions": 9,
+ "duplicated_percent": 27.3,
+ "families_after_dedup": 5,
+ "n_eff_sensitivity": {
+  "identical_copies_only_complete_correlation": 21.35,
+  "within_family_extra_correlation_0.5": 7.51,
+  "family_as_one_event": 4.56,
+  "common_evolutionary_branch_model_range": [
+   1.56,
+   2.34
+  ]
+ },
+ "n_eff_note": "Actual number of phylogenetically independent events cannot be fixed from the current data.",
+ "thr7_exception_audit": {
+  "rule": "Asn at pos4 with Thr at pos7 counted as G",
+  "edisa_units": 33,
+  "edisa_exception_cases": 0,
+  "bpiniaria_units": 115,
+  "bpiniaria_exception_cases": 0,
+  "exception_removed_33of33_retained": true,
+  "exception_rule_verified": false,
+  "posthoc_adjusted_p_gc_fixed": {
+   "base_rule": 2.5e-05,
+   "thr7_exception_selected": 2.5e-05,
+   "other_14_positions_x_20_residues_exception": 2.5e-05,
+   "all_binary_mapping_tables": 7.5e-05,
+   "bidirectional_alignment": 0.00015,
+   "bidirectional_plus_global_common_shift": 0.002
+  }
+ },
+ "chance_models": {
+  "independent_33_binary": "1/8,589,934,592",
+  "gc_ratio_fixed_per_7_coords": "1/1,600,000",
+  "dedup_plus_gc_ratio_fixed": "1/40,000",
+  "motif4_bp_background_fixed": "1/5,760",
+  "per_family_independent_circular_shift": "1/2,500",
+  "common_circular_shift_all_families": "1/20",
+  "length_based_family_full_array_swap": "1/24",
+  "length_and_G_count_full_array_swap": "1/4",
+  "length_and_G_count_full_array_swap_p": 0.25,
+  "swap_pairs": [
+   "A<->F",
+   "C<->G",
+   "B fixed"
+  ],
+  "n_swaps": 4
+ },
+ "direction_shift_controls": {
+  "original": {
+   "all": "33/33",
+   "dedup": "24/24"
+  },
+  "reverse": {
+   "all": "15/33",
+   "dedup": "10/24"
+  },
+  "left_shift_1": {
+   "all": "11/33",
+   "dedup": "8/24"
+  },
+  "right_shift_1": {
+   "all": "11/33",
+   "dedup": "8/24"
+  }
+ },
+ "verdict": {
+  "calculation_accuracy_33of33": "confirmed",
+  "dedup_24of24": "confirmed",
+  "simple_gc_chance": "conditionally rejected",
+  "position_specific_order_correspondence": "strong support",
+  "thr7_exception_rule": "unverifiable",
+  "coinheritance_exclusion": "failed (p=0.25; insufficient statistical power)",
+  "cross_species_code_conservation": "unconfirmed",
+  "direct_protein_DNA_readout": "unproven"
+ },
+ "bpiniaria": {
+  "representative_predicted": "CCGGGGGGCC",
+  "representative_observed": "CGGCGGGCCC",
+  "predicted_is_palindrome": true,
+  "representative_match": "7/10",
+  "reverse_match": "7/10",
+  "circular_shift_max": "9/10",
+  "gc_fixed_exact_p": 0.2619,
+  "circular_shift_p": 0.3,
+  "n_orfs_scanned": 18,
+  "dedup_same_length_orfs": 5,
+  "aggregate_positions": 33,
+  "aggregate": {
+   "proposed_code": "17/33",
+   "reverse": "19/33",
+   "unconditional_G": "26/33",
+   "composition_random_expectation": "15.5/33",
+   "aggregate_conditional_p": 0.4107
+  },
+  "original_gut_read_result": "14/17 (separate long-read data, distinct from this assembly analysis)"
+ },
+ "reproducibility_noise": {
+  "initial_array_loci_json_orfs": 16,
+  "report_array_bearing_orfs": 14,
+  "difference": 2,
+  "excluded_non_P_anchored_3unit_candidates": [
+   "OZ186311.1|+|2|2479737|2481458",
+   "OZ186327.1|+|1|2025496|2027419"
+  ],
+  "p_anchored_14": "7 representative loci + 7 unconfirmed arrays",
+  "initial_ct_repeat_list_exact_final_DNA_matches": "4/7",
+  "matched_families": [
+   "FamA_1",
+   "FamA_2",
+   "FamB_1",
+   "FamB_2"
+  ],
+  "unmatched_families": [
+   "FamC",
+   "FamG",
+   "FamF"
+  ],
+  "final_7_loci_units_differ_from_initial_cut": "7/7",
+  "note": "Raw JSON snapshots in data/phase1/ are unchanged; discrepancy explained by P-anchor boundary re-cutting and stricter initial CT[GC]A regex."
+ },
+ "recommended_conclusion_ko": "E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.",
+ "recommended_conclusion_en": "The complete sequence correspondence observed in E. disa greatly exceeded the random expectation from simple base composition alone. However, because of phylogenetic non-independence at the family level and limited cross-species reproducibility, a direct molecular recognition mechanism is not established.",
+ "terminology_v1_1_0": {
+  "single_seed": "1 seed per condition; 5 diffusion samples = effectively n=1 per condition; condition and seed effects not separable",
+  "counts": "exploratory descriptive separation only",
+  "dna_induced_folding_replaced_by": "DNA-associated change in predicted structure",
+  "has_clash_definition": "global clash flag: >50% of a chain or >100 clashing atoms; has_clash=0.0 does not exclude local overlaps below the global threshold",
+  "ranking_score_formula": "0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash",
+  "useStructureTemplate_false": "inference-time template blocking (MSA and learned memory retained)"
+ }
+}

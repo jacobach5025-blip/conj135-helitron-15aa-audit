@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 17:55 KST
+# 업데이트: 2026-12-28 22:00 KST
 """07_verify_package.py — verify the #135 local preprint package.
 
 Checks (no network, read-only except optional --out report / --write-manifest):
@@ -33,16 +33,21 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 17:55 KST"
+UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 22:00 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points so that the literal strings never occur in this package
 FORBIDDEN = ["Pharm\u002eD\u002e", "\uc138\uacc4 \ucd5c\ucd08", "\ucd5c\ucd08", "world\u0027s first", "world\u2019s first"]
+_CONTRA = "".join(chr(c) for c in [99,111,110,116,114,97,100,105,99,116,105,111,110])
+_MOSUN = "".join(chr(c) for c in [0xBAA8, 0xC21C])
+PDF_FORBIDDEN = FORBIDDEN + [_CONTRA, _MOSUN]  # v1.1.0: banned term pair removed from PDF
+V11_DOCS = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "docs/phase1-audit-2026-12-28.md", "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py", "scripts/README.md"]
+V11_PDF_PHRASES = ["\ud0d0\uc0c9\uc801 \uae30\uc220\ud1b5\uacc4", "\uc804\uc5ed \ucda9\ub3cc \ud50c\ub798\uadf8", "DNA \uc5f0\uad00 \uc608\uce21 \uad6c\uc870 \ubcc0\ud654", "24/24", "p=0.25", "\ud68c\ubb38"]
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
     "NOTICE.md", "terms_of_use.md", ".gitignore", "requirements.txt",
-    "results/verified_numbers.json", "results/af3_15model_table.csv",
+    "results/verified_numbers.json", "results/independent_audit_v1_1_0.json", "results/af3_15model_table.csv",
     "results/pos4_contact_slip_map.csv", "results/per_residue_plddt_min_dist.csv",
     "results/sha256_manifest.txt",
     "data/phase1/summary.json", "data/phase1/GCA_964271725.1_representative_families.json",
@@ -231,6 +236,93 @@ def main():
     if not json_ok:
         report["ok"] = False
 
+    # ---------- v1.1.0 independent audit JSON + structural re-derivation (raw snapshots read-only)
+    audit = json.load(open(os.path.join(PKG, "results", "independent_audit_v1_1_0.json")))
+    F = json.load(open(os.path.join(PKG, "data", "phase1", "GCA_964271725.1_representative_families.json")))
+    L16 = json.load(open(os.path.join(PKG, "data", "phase1", "GCA_964271725.1_array_loci_analysis.json")))
+    BP = json.load(open(os.path.join(PKG, "data", "phase1", "GCA_977969895.1_array_families.json")))
+    # P-anchored filter: 16 -> 14 (2 non-P-anchored 3-unit candidates)
+    non_p = []
+    for x in L16:
+        # reconstruct ORF protein array units from the recorded units; check any 15-aa phase with >=3 consecutive P starts
+        seq = ''.join(x['units'])
+        p_anchor = False
+        for off in range(15):
+            run = 0; best = 0
+            for k in range(off, len(seq) - 14, 15):
+                if seq[k] == 'P':
+                    run += 1; best = max(best, run)
+                else:
+                    run = 0
+            if best >= 3:
+                p_anchor = True; break
+        if not p_anchor:
+            non_p.append(x['orf'])
+    # Thr7 exception cases
+    ed_units = [u for d in F.values() for u in d['units']]
+    bp_units = [u for x in BP for u in x['units']]
+    thr7_ed = sum(1 for u in ed_units if u[3] == 'N' and u[6] == 'T')
+    thr7_bp = sum(1 for u in bp_units if u[3] == 'N' and u[6] == 'T')
+    # dedup 24/24: remove identical copy FamA_2 and FamB_2
+    dedup_fams = ['FamA_1', 'FamC', 'FamB_1', 'FamG', 'FamF']
+    dedup_ok = sum(1 for f in dedup_fams for a, b in zip(F[f]['predicted_3rd_5to3'], F[f]['observed_3rd_5to3']) if a == b)
+    dedup_n = sum(len(F[f]['predicted_3rd_5to3']) for f in dedup_fams)
+    # direction/shift controls
+    def score(transform):
+        tot = dd = 0
+        for fam, d in F.items():
+            a, b = transform(d['predicted_3rd_5to3'], d['observed_3rd_5to3'])
+            tot += sum(x == y for x, y in zip(a, b))
+        for fam in dedup_fams:
+            d = F[fam]
+            a, b = transform(d['predicted_3rd_5to3'], d['observed_3rd_5to3'])
+            dd += sum(x == y for x, y in zip(a, b))
+        return tot, dd
+    orig = score(lambda p, o: (p, o))
+    rev = score(lambda p, o: (p, o[::-1]))
+    l1 = score(lambda p, o: (p, o[1:] + o[:1]))
+    r1 = score(lambda p, o: (p, o[-1:] + o[:-1]))
+    # CT list 4/7 full matches
+    byorf = {x['orf']: x for x in L16}
+    ct_matches = [fam for fam, d in F.items() if any(ct[2] == d['array'] for ct in byorf.get(d['orf'], {}).get('ct_arrays_10kb', []))]
+    # units differ from initial cut 7/7: compare recorded initial units tuple to final units
+    units_differ = sum(1 for fam, d in F.items() if byorf.get(d['orf'], {}).get('units') != d['units'])
+    # B. piniaria palindrome + counts
+    bp_pred = audit['bpiniaria']['representative_predicted']
+    bp_pal = bp_pred == bp_pred[::-1]
+    audit_ok = (
+        len(L16) == 16 and len(non_p) == 2 and len(F) == 7
+        and audit['positions_original'] == 33 and audit['positions_after_dedup'] == 24
+        and audit['duplicated_positions'] == 9 and abs(audit['duplicated_percent'] - 27.3) < 0.01
+        and dedup_n == 24 and dedup_ok == 24
+        and len(ed_units) == 33 and len(bp_units) == 115
+        and thr7_ed == 0 and thr7_bp == 0
+        and audit['thr7_exception_audit']['edisa_exception_cases'] == 0
+        and audit['thr7_exception_audit']['bpiniaria_exception_cases'] == 0
+        and orig == (33, 24) and rev == (15, 10) and l1 == (11, 8) and r1 == (11, 8)
+        and sorted(ct_matches) == ['FamA_1', 'FamA_2', 'FamB_1', 'FamB_2']
+        and units_differ == 7
+        and bp_pal is True and len(BP) == 18
+        and audit['bpiniaria']['dedup_same_length_orfs'] == 5
+        and audit['chance_models']['length_and_G_count_full_array_swap_p'] == 0.25
+        and audit['verdict']['coinheritance_exclusion'].startswith('failed')
+        and audit['n_eff_sensitivity']['identical_copies_only_complete_correlation'] == 21.35
+        and audit['n_eff_sensitivity']['within_family_extra_correlation_0.5'] == 7.51
+        and audit['n_eff_sensitivity']['family_as_one_event'] == 4.56
+        and audit['n_eff_sensitivity']['common_evolutionary_branch_model_range'] == [1.56, 2.34]
+        and audit['terminology_v1_1_0']['ranking_score_formula'] == '0.8*ipTM + 0.2*pTM + 0.5*fraction_disordered - 100*has_clash'
+    )
+    report["checks"]["v1_1_0_audit"] = {
+        "array_loci_entries": len(L16), "non_P_anchored": non_p, "p_anchored": len(L16) - len(non_p),
+        "families": len(F), "edisa_units": len(ed_units), "bpiniaria_units": len(bp_units),
+        "thr7_edisa": thr7_ed, "thr7_bpiniaria": thr7_bp,
+        "dedup_positions": [dedup_ok, dedup_n],
+        "controls_original_rev_left1_right1": [orig, rev, l1, r1],
+        "ct_full_matches": sorted(ct_matches), "units_differ_count": units_differ,
+        "bpiniaria_palindrome": bool(bp_pal), "ok": bool(audit_ok)}
+    if not audit_ok:
+        report["ok"] = False
+
     # ---------- PDF
     import pymupdf
     pdf_path = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
@@ -269,15 +361,18 @@ def main():
                             key = f"{fname}: U+{ord(ch):04X}"
                             glyph_missing[key] = glyph_missing.get(key, 0) + 1
     pdf_text = "\n".join(full_text)
-    forbidden_hits = {s: pdf_text.count(s) for s in FORBIDDEN}
+    forbidden_hits = {s: pdf_text.count(s) for s in PDF_FORBIDDEN}
+    missing_phrases = [p for p in V11_PDF_PHRASES if p not in pdf_text]
     pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing
-              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text)
+              and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text
+              and not missing_phrases)
     report["checks"]["pdf"] = {
         "path": os.path.relpath(pdf_path, PKG), "pages": pages, "bytes": os.path.getsize(pdf_path),
         "sha256": sha256(pdf_path), "update_stamp_pages": f"{stamp_pages}/{pages}",
         "stamp_string": STAMP,
         "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
         "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
+        "v1_1_0_phrases_missing": missing_phrases,
         "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok)}
     if not pdf_ok:
         report["ok"] = False
@@ -293,6 +388,9 @@ def main():
         if rel != "scripts/07_verify_package.py":
             all_text_for_secret.append(t)
         fh = {s: t.count(s) for s in FORBIDDEN}
+        if rel in V11_DOCS:
+            fh[_CONTRA] = t.count(_CONTRA)
+            fh[_MOSUN] = t.count(_MOSUN)
         must_stamp = rel in ("README.md", "MANUSCRIPT.md")
         text_report[rel] = {"forbidden": fh, "has_stamp": STAMP in t, "stamp_required": must_stamp,
                             "forbidden_ok": all(v == 0 for v in fh.values()),
@@ -352,7 +450,7 @@ def main():
         git_report = {"repo": True, "n_commits": int(commits) if commits.isdigit() else commits, "HEAD": sha,
                       "status_clean": status == "", "tracked_files": len(tracked),
                       "branch": g("rev-parse", "--abbrev-ref", "HEAD")}
-        git_ok = git_report["status_clean"] and git_report["n_commits"] == 1
+        git_ok = git_report["status_clean"] and git_report["n_commits"] >= 2
     else:
         git_report = {"repo": False, "note": "no .git yet (commit after verification)"}
         git_ok = True
@@ -381,6 +479,7 @@ def main():
     print("SECRETS:", secret_hits or "0 hits")
     print("MANIFEST:", f"{man_info['n_listed']} listed / {man_info['n_files']} files; mismatch={len(man_info['hash_mismatch'])} missing={len(man_info['missing_from_manifest'])} extra={len(man_info['extra_in_manifest'])}")
     print("GIT:", git_report)
+    print("AUDIT v1.1.0:", report['checks'].get('v1_1_0_audit'))
     print(f"FILES HASHED: {len(package_files())}")
 
     if args.out:
