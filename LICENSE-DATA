@@ -7,8 +7,8 @@ results/per_residue_plddt_min_dist.csv, data/phase1/), the figures
 (MANUSCRIPT.md, MANUSCRIPT_KO.pdf) to the extent they are authored works of
 the author.
 
-Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (local build; DOI pending), 2026-12-28.
-업데이트: 2026-12-28 17:55 KST
+Copyright (c) 2026 Gilboda (@gilboda1). Version 1.0.0 (published), 2026-12-28.
+업데이트: 2026-12-28 18:20 KST
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -41,9 +41,14 @@ Public database records cited (NCBI assemblies GCA_964271725.1,
 GCA_977969895.1; Pfam PF14214, PF05970; PDB 7LCC, 5D23, 5D2Q, 5D2S) remain
 subject to their providers' terms and are not relicensed here.
 
+This package is a published preprint: GitHub Release v1.0.0 (id 500604461)
+and Zenodo record 25711857 (Version DOI 10.5281/zenodo.25711857; Concept DOI
+10.5281/zenodo.25711856; https://zenodo.org/records/25711857).
+
 Suggested attribution:
   Gilboda (@gilboda1), Ph.D. "Independent computational audit of Claude
   Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition,
   15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5'
-  repeat dsDNA against an apo baseline." Version 1.0.0, local build (DOI
-  pending), 2026-12-28.
+  repeat dsDNA against an apo baseline." Version 1.0.0, 2026-12-28. Zenodo
+  record 25711857, Version DOI 10.5281/zenodo.25711857 (Concept DOI
+  10.5281/zenodo.25711856); GitHub Release v1.0.0.

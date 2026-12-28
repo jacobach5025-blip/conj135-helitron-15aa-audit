@@ -1,10 +1,12 @@
 # Independent computational audit of Claude Conjecture #135 — Insect Helitron 15-aa repeat code (*Erebia disa*): a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5′ repeat dsDNA against an apo baseline
 
-**Updated:** 2026-12-28 17:55 KST · **업데이트: 2026-12-28 17:55 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **DOI pending (local build)**
+**Updated:** 2026-12-28 18:20 KST · **업데이트: 2026-12-28 18:20 KST** · **Version 1.0.0 — published (Release v1.0.0 · Zenodo record 25711857)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)**
 
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
 
-**Status:** local preprint package — `publish/conj135-helitron-15aa-audit/` (single local git commit; no GitHub push, no Release, no Zenodo deposit; DOI pending (local build)).
+**DOI:** [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); Zenodo record <https://zenodo.org/records/25711857>)
+
+**Status:** public preprint — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), Release `v1.0.0` (id 500604461); Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). Metadata-only DOI update 2026-12-28 18:20 KST; frozen build files (`MANUSCRIPT_KO.pdf`, `figures/`, `scripts/`, `inputs/`, numeric `results/`) retain the build stamp 업데이트: 2026-12-28 17:55 KST.
 
 **Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162).
 
@@ -229,9 +231,11 @@ The highest `ranking_score` among all 15 models belongs to the DNA-free **apo m0
 5. AF3 outputs do not measure affinity; a negative readout does not refute the conjecture; a positive readout would not have proven binding.
 6. Phase-1 statistics of the original post (90/156, 52/79, 88/107 etc.) were not recomputed; *B. piniaria* matching is partial (7/10) and flagged unconfirmed.
 7. Prior-audit search is scoped to the named public indexes (GitHub code search was unauthenticated/401; OpenAlex q2–q4 returned HTTP 429).
-8. No wet-lab experiments; not peer reviewed; local preprint build only (DOI pending). AF3 output coordinates are not redistributed.
+8. No wet-lab experiments; not peer reviewed; public preprint v1.0.0 (Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857); Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)). AF3 output coordinates are not redistributed.
 
 ## 6. Reproducibility and file map
+
+- **Package:** `publish/conj135-helitron-15aa-audit/` — public preprint: GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), Release v1.0.0 (id 500604461); Zenodo v1.0.0 Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); record [25711857](https://zenodo.org/records/25711857)).
 
 ```bash
 cd publish/conj135-helitron-15aa-audit
@@ -308,5 +312,5 @@ python3 scripts/07_verify_package.py --write-manifest
 - Phase-1 snapshots in `data/phase1/`: `summary.json`, `GCA_964271725.1_representative_families.json`, `GCA_964271725.1_array_loci_analysis.json`, `GCA_964271725.1_helitron_like_N_hits.json`, `GCA_977969895.1_array_families.json`, `GCA_977969895.1_helitron_like_N_hits.json`, `inputs_validation.json`, `prior_audit_summary.json`.
 - All numbers in this manuscript are recomputed from local files by `scripts/01_analyze_af3_15models.py`; see `results/verified_numbers.json` and `results/sha256_manifest.txt`.
 
-*Updated: 2026-12-28 17:55 KST · 업데이트: 2026-12-28 17:55 KST · Version 1.0.0 · local preprint build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
+*Updated: 2026-12-28 18:20 KST · 업데이트: 2026-12-28 18:20 KST · Version 1.0.0 · published preprint (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*
 

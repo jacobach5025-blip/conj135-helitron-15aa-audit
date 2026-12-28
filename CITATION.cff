@@ -1,7 +1,7 @@
-# 업데이트: 2026-12-28 17:55 KST
-# Status: local preprint build — single local git commit; DOI pending (local build); not published
+# 업데이트: 2026-12-28 18:20 KST
+# Status: published preprint — GitHub Release v1.0.0 (id 500604461) · Zenodo record 25711857 (v1.0.0) · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856
 cff-version: 1.2.0
-message: "If you use this manuscript, dataset or code, please cite this local preprint build (v1.0.0; DOI pending (local build); not yet peer reviewed; not published) and the prior work it builds on: Claude Conjecture #135 (Version 2, 2026-12-17; https://conjectures.claude.com/genome-gazing/135), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+message: "If you use this manuscript, dataset or code, please cite this record (v1.0.0; published preprint; Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; Zenodo record https://zenodo.org/records/25711857; GitHub Release v1.0.0; not yet peer reviewed) and the prior work it builds on: Claude Conjecture #135 (Version 2, 2026-12-17; https://conjectures.claude.com/genome-gazing/135), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
 type: software
 title: "Independent computational audit of Claude Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5' repeat dsDNA against an apo baseline"
 abstract: >-
@@ -51,8 +51,9 @@ abstract: >-
   have protein-DNA heavy-atom pairs <2.0 A (143 pairs; 53 <1.5 A; minimum
   0.38 A; native 2-54 pairs, G/C-exchanged 2-10); (4) ranking_score inversion:
   apo m0 = 0.45 outranks every DNA complex (native max 0.40; G/C-exchanged max
-  0.37). No wet-lab data; not peer reviewed. Local preprint build (v1.0.0; DOI
-  pending (local build)).
+  0.37). No wet-lab data; not peer reviewed. Published preprint (v1.0.0;
+  Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856;
+  Zenodo record 25711857).
 authors:
   - name: "Gilboda (@gilboda1), Ph.D."
     alias: gilboda1
@@ -75,14 +76,26 @@ keywords:
   - G/C-exchanged DNA control
   - apo baseline
   - structural audit
-# v1.0.0 (this version) — local preprint build, DOI pending (local build) — single local git commit; no GitHub push, no Release, no Zenodo deposit — 업데이트: 2026-12-28 17:55 KST
-doi: null
-url: "local package publish/conj135-helitron-15aa-audit/"
+# v1.0.0 (this version) — Version DOI: 10.5281/zenodo.25711857 — Concept DOI (all versions): 10.5281/zenodo.25711856 — Zenodo record (v1.0.0): https://zenodo.org/records/25711857 — GitHub: https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit — Release v1.0.0 (id 500604461): https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0 — 업데이트: 2026-12-28 18:20 KST
+doi: "10.5281/zenodo.25711857"
+url: "https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit"
 identifiers:
-  - type: other
-    value: "DOI pending (local build)"
-    description: "Local preprint build — DOI pending (local build); not published"
-repository-code: "local package publish/conj135-helitron-15aa-audit/ (no remote)"
+  - type: doi
+    value: "10.5281/zenodo.25711857"
+    description: "Version DOI of v1.0.0 (this version; Zenodo record 25711857)"
+  - type: doi
+    value: "10.5281/zenodo.25711856"
+    description: "Concept DOI (all versions; resolves to the latest version, v1.0.0)"
+  - type: url
+    value: "https://zenodo.org/records/25711857"
+    description: "Zenodo record (v1.0.0)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0"
+    description: "GitHub Release v1.0.0 (id 500604461)"
+  - type: url
+    value: "https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit"
+    description: "GitHub repository"
+repository-code: "https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit"
 references:
   - type: article
     title: "Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus"
@@ -90,4 +103,4 @@ references:
       - name: "Gilboda (@gilboda1), Ph.D."
     doi: "10.5281/zenodo.25705162"
     url: "https://doi.org/10.5281/zenodo.25705162"
-# 업데이트: 2026-12-28 17:55 KST · v1.0.0 local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+# 업데이트: 2026-12-28 18:20 KST · v1.0.0 published preprint (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

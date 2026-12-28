@@ -1,10 +1,12 @@
-# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) (v1.0.0 로컬 빌드; DOI pending)
+# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) (v1.0.0 공개 프리프린트; Zenodo Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)
 
-![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg) · **DOI pending (local build)** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25711857-brightgreen.svg)](https://doi.org/10.5281/zenodo.25711857)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25711856-blue.svg)](https://doi.org/10.5281/zenodo.25711856)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 17:55 KST** · **Version 1.0.0 — 로컬 빌드(미투고 · DOI pending)** · **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
+**업데이트: 2026-12-28 18:20 KST** · **Version 1.0.0** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 Version DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)** (all versions)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** 로컬 preprint 빌드 — `publish/conj135-helitron-15aa-audit/` 단일 로컬 git 커밋; **GitHub push · Release · Zenodo 예치 · DOI 없음** (`DOI pending (local build)`)
+**Status:** 공개 프리프린트 — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0) (id 500604461) · Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0) · **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
 **Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음
 **English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (12쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json)
 
@@ -109,7 +111,7 @@
 5. **미실행 대조 3종** — reversed·unit-swap·H↔N mutant(135003–135005)는 NOT EXECUTED.
 6. **원문 통계 미재현** — 90/156, 52/79, 88/107 등; *B. piniaria* 부분 7/10은 `[미확인]`.
 7. **`has_clash = 0.0`은 겹침 없음이 아님** — DNA 10/10 모델 <2.0 Å (143쌍, 53쌍 <1.5 Å, 최소 0.38 Å).
-8. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **로컬 빌드(DOI pending)**.
+8. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **공개 프리프린트 v1.0.0 (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)**.
 
 ---
 
@@ -157,10 +159,11 @@ python3 scripts/07_verify_package.py --write-manifest
 
 ## 7. 인용·참고
 
+- **이 프리프린트 (v1.0.0):** Gilboda (@gilboda1), Ph.D. — *Independent computational audit of Claude Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5′ repeat dsDNA against an apo baseline*, Version 1.0.0, 2026-12-28, Zenodo record [25711857](https://zenodo.org/records/25711857), Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857), Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); GitHub Release `v1.0.0` (id 500604461).
 - **동반 방법론 프리프린트 (같은 저자):** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162).
 - Claude Conjecture #135: <https://conjectures.claude.com/genome-gazing/135> (Version 2, 2026-12-17T16:20:17Z).
 - Phase 1 감사 보고서: `docs/phase1-audit-2026-12-28.md`.
 
 ---
 
-**업데이트: 2026-12-28 17:55 KST** · v1.0.0 로컬 빌드 (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-28 18:20 KST** · v1.0.0 공개 프리프린트 (Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
