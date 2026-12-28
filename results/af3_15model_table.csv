@@ -1,0 +1,16 @@
+condition,short,model,seed,iptm,ptm,ranking_score,has_clash,fraction_disordered,pair_iptm_A_B,pair_iptm_A_C,pair_iptm_B_C,pae_median_AA,pae_min_AA,pae_min_A_to_B,pae_median_A_to_B,pae_min_A_to_C,pae_median_A_to_C,pae_min_B_to_C,pae_median_B_to_C,plddt_protein_all,plddt_protein_CA,plddt_dna_B,plddt_dna_C,plddt_dna_all,contacts_lt4,contacts_lt2,contacts_lt15,min_prot_dna_dist,n_contact_res,n_contact_top_repeat,n_contact_top_flank,n_pos4_canonical_contact,n_pos4_code_match_top_strand,n_pos4_code_match_contacted_base,pos4_register_slope,pos4_polarity,n_wc_paired,chain_order
+native,N,0,135001,0.22,0.32,0.4,0.0,0.33,0.08,0.08,0.36,6.9,0.8,12.7,26.7,12.6,26.7,1.5,10.4,68.82,73.91,52.07,51.92,52.0,393,10,2,0.9,44,15,5,0,0,0,-3.4,antiparallel_to_top_strand,40,protein>dna_top>dna_bottom
+native,N,1,135001,0.21,0.32,0.36,0.0,0.27,0.08,0.08,0.36,7.0,0.8,12.6,27.2,12.9,27.3,1.5,11.2,69.41,74.52,52.29,51.85,52.07,286,2,1,1.26,35,15,4,0,0,0,3.5,parallel_to_top_strand,40,protein>dna_top>dna_bottom
+native,N,2,135001,0.2,0.31,0.35,0.0,0.25,0.07,0.07,0.36,7.2,0.8,13.6,26.6,13.2,26.9,1.5,10.85,67.66,72.69,50.14,50.08,50.11,608,53,23,0.53,36,13,1,1,1,1,-2.3,antiparallel_to_top_strand,40,protein>dna_top>dna_bottom
+native,N,3,135001,0.2,0.32,0.34,0.0,0.23,0.07,0.07,0.35,7.0,0.8,14.2,27.9,14.5,27.9,1.5,10.8,67.49,72.41,50.84,50.69,50.76,556,54,21,0.38,43,8,8,0,0,0,-2.6,antiparallel_to_top_strand,40,protein>dna_top>dna_bottom
+native,N,4,135001,0.18,0.31,0.28,0.0,0.15,0.06,0.06,0.32,6.9,0.8,15.4,28.4,15.7,28.3,1.6,11.4,69.12,74.21,50.55,50.48,50.51,318,2,1,1.35,38,12,8,0,0,0,-3.4,antiparallel_to_top_strand,40,protein>dna_top>dna_bottom
+gcex,G,0,135002,0.2,0.31,0.37,0.0,0.31,0.07,0.07,0.35,7.0,0.8,13.4,27.85,13.2,27.9,1.5,11.5,69.93,75.14,50.99,50.59,50.79,300,2,1,1.38,36,15,5,0,0,0,3.5,parallel_to_top_strand,40,protein>dna_top>dna_bottom
+gcex,G,1,135002,0.2,0.32,0.35,0.0,0.25,0.07,0.07,0.36,6.9,0.8,14.7,27.85,15.7,27.8,1.5,10.5,69.55,74.69,51.35,51.05,51.19,343,10,2,1.33,39,12,7,0,0,0,-3.2,antiparallel_to_top_strand,40,protein>dna_top>dna_bottom
+gcex,G,2,135002,0.18,0.31,0.33,0.0,0.25,0.07,0.07,0.32,7.2,0.8,13.9,28.0,14.1,27.95,1.7,12.2,69.68,74.89,50.78,50.45,50.61,249,5,1,1.48,34,15,5,0,0,0,3.9,parallel_to_top_strand,40,protein>dna_top>dna_bottom
+gcex,G,3,135002,0.2,0.31,0.31,0.0,0.19,0.07,0.07,0.35,7.3,0.8,13.6,27.5,13.8,27.6,1.5,11.3,68.99,74.14,50.88,50.57,50.72,278,3,0,1.51,36,16,4,0,0,0,3.5,parallel_to_top_strand,40,protein>dna_top>dna_bottom
+gcex,G,4,135002,0.2,0.32,0.3,0.0,0.16,0.08,0.08,0.31,7.0,0.8,12.8,26.4,12.6,26.4,1.8,11.9,70.02,75.25,51.99,51.99,51.99,286,2,1,1.47,34,17,1,1,0,1,3.6,parallel_to_top_strand,40,protein>dna_top>dna_bottom
+apo,A,0,135006,,0.27,0.45,0.0,0.35,,,,19.6,0.8,,,,,,,60.74,65.19,,,,,,,,,,,,,,,,,protein
+apo,A,1,135006,,0.26,0.42,0.0,0.32,,,,19.7,0.8,,,,,,,60.86,65.36,,,,,,,,,,,,,,,,,protein
+apo,A,2,135006,,0.25,0.32,0.0,0.15,,,,21.1,0.8,,,,,,,60.57,64.95,,,,,,,,,,,,,,,,,protein
+apo,A,3,135006,,0.25,0.3,0.0,0.11,,,,21.4,0.8,,,,,,,60.88,65.31,,,,,,,,,,,,,,,,,protein
+apo,A,4,135006,,0.25,0.26,0.0,0.03,,,,21.4,0.8,,,,,,,60.37,64.72,,,,,,,,,,,,,,,,,protein

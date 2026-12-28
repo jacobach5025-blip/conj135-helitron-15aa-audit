@@ -1,0 +1,31 @@
+[
+ {
+  "name": "CONJ135_HNmutant_array_native_dsDNA",
+  "modelSeeds": [
+   "135005"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "PQSHRKAVQQYTAAHPQVNQEAVQRYTVTHPQVHQEAVQRYTAAHPEINRQAAFRYQHMHPQVNRECVSRYSKTH",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "GCTGCTCGTGCTGACTGACTCACTGACTCATTGATCACCT",
+     "count": 1
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "AGGTGATCAATGAGTCAGTGAGTCAGTCAGCACGAGCAGC",
+     "count": 1
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]

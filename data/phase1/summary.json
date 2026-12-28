@@ -1,0 +1,74 @@
+{
+ "conjecture": "135",
+ "updated_kst": "2026-12-28 16:55 KST",
+ "source_page": {
+  "url": "https://conjectures.claude.com/genome-gazing/135",
+  "json": "https://conjectures.claude.com/data/c/135/v2/page.json",
+  "version": 2,
+  "status": "conjecture",
+  "change_kind": "first",
+  "released_at": "2026-12-17T16:20:17Z",
+  "content_sha256": "9bfca3e5d8f76bd7e9775f4d219f36831129a93ce93dbd75be4f350d96c69c95",
+  "bytes": 32442,
+  "md5": "aa9b6d8a6156b13241329357cf8f87b9",
+  "identical_to_scout_snapshots": true,
+  "title": "Some insect Helitron transposases may recognize their transposon\u2019s 5\u2032 end through a modular code",
+  "related": ["133", "23", "21", "51"],
+  "n_files": 6
+ },
+ "prior_audit": {
+  "checked_kst": "2026-12-28 16:20-16:45 KST",
+  "datacite": {"queries": 6, "all_zero": true, "sweep_claude_conjecture_total": 97, "sweep_135_or_helitron_hits": 0},
+  "zenodo": {"q_claude_conjecture_135_total": 0},
+  "github": {"repo_q135_total": 0, "repo_q_helitron_total": 0, "issues_genomegazing_135_total": 0, "genome_gazing_repos_checked": 9, "claude_conjecture_repos_checked": 127, "hits": 0, "code_search": "HTTP 401 (unauthenticated)"},
+  "europepmc": {"q_claude_conjecture_135": 0, "q_15_residue": 0, "q_claude_conjectures_all": 1, "note": "1 hit = Liu review PPR1400184 (not an audit)"},
+  "crossref": {"q1_top8_relevant": 0, "note": "top results are Helraiser/Helitron background papers (7LCC etc.), no #135 audit"},
+  "openalex": {"q1_claude_conjecture_135": 0, "q2_q3_q4": "HTTP 429 (recorded only)"},
+  "web": {"audit_hits": 0, "other": ["atomgrants.com grant mirror", "LessWrong Elo ranking list mention only", "Zenodo metadata-only catalogue audit (general, not #135)"]},
+  "verdict": "prior dedicated audits = 0"
+ },
+ "genomes_scanned": [
+  {"accession": "GCA_964271725.1", "organism": "Erebia disa", "level": "Chromosome", "bp": 584058884, "n_seqs": 46, "orfs_ge100aa": 330957, "helitron_like_N_hits": 81, "array_bearing_ORFs": 14, "note": "primary; 7 loci / 5 unique families verified 33/33"},
+  {"accession": "GCA_977969895.1", "organism": "Bupalus piniaria", "level": "Chromosome", "bp": 594267391, "orfs_ge100aa": 385375, "helitron_like_N_hits": 45, "array_bearing_ORFs": 18, "note": "secondary; units close to consensus PEV[H/N]RAAVKKYQQKH (e.g. PEVHRESVKKYTSSK); repeat-array matching only partial in this pass"}
+ ],
+ "representative_families_Erebia_disa": {
+  "total_families": 5,
+  "total_loci": 7,
+  "total_units": 33,
+  "total_repeats": 33,
+  "matched_positions": 33,
+  "match_rate": 1.0,
+  "families": [
+   {"id": "FamA_1", "orf": "OZ186320.1|-|2|5650704|5651738", "orf_len_aa": 1034, "n_units": 5, "n_repeats": 5, "pos4_NtoC": "NHNHH", "predicted_5to3": "GGCGC", "observed_5to3": "GGCGC", "match": "5/5", "array_rel_to_orf_nt0": [-3287, -3267], "array_genomic_plus": [2201111, 2201131], "repeats": "CTGACTGACTCACTGACTCA", "units": ["PQSNRKAVQQYTAAH", "PQVHQEAVQRYTVTH", "PQVNQEAVQRYTAAH", "PEIHRQAAFRYQHMH", "PQVHRECVSRYSKTH"], "note": "AF3 representative; identical array also in FamA_2 (fuller ORF with PIF1 helicase PF05970)"},
+   {"id": "FamA_2", "orf": "OZ186303.1|-|2|719625|721488", "orf_len_aa": 1863, "n_units": 5, "n_repeats": 5, "match": "5/5", "array_genomic_plus": [23564798, 23564818]},
+   {"id": "FamC", "orf": "OZ186311.1|-|1|3661879|3663341", "orf_len_aa": 1462, "n_units": 5, "n_repeats": 5, "pos4_NtoC": "NNHNH", "predicted_5to3": "GCGCC", "observed_5to3": "GCGCC", "match": "5/5", "array_genomic_plus": [11045368, 11045388], "repeats": "CTGATTCACTGACTCACTCA", "note": "PF14214 + PF05970 PIF1 helicase"},
+   {"id": "FamB_1", "orf": "OZ186301.1|+|0|4220855|4222322", "orf_len_aa": 1467, "n_units": 4, "n_repeats": 4, "pos4_NtoC": "HNHH", "predicted_5to3": "GGCG", "observed_5to3": "GGCG", "match": "4/4", "array_genomic_plus": [12658939, 12658955], "repeats": "CTGACTGACTCACTGA"},
+   {"id": "FamB_2", "orf": "OZ186306.1|-|1|3435279|3437126", "orf_len_aa": 1847, "n_units": 4, "n_repeats": 4, "match": "4/4", "array_genomic_plus": [13988150, 13988166]},
+   {"id": "FamG", "orf": "OZ186304.1|+|0|3264051|3265924", "orf_len_aa": 1873, "n_units": 5, "n_repeats": 5, "pos4_NtoC": "NHNNH", "predicted_5to3": "GCCGC", "observed_5to3": "GCCGC", "match": "5/5", "array_genomic_plus": [9789822, 9789842], "repeats": "CTGATTCACTCACTGACTCA"},
+   {"id": "FamF", "orf": "OZ186325.1|-|2|2599301|2601329", "orf_len_aa": 2028, "n_units": 5, "n_repeats": 5, "pos4_NtoC": "HHHNN", "predicted_5to3": "CCGGG", "observed_5to3": "CCGGG", "match": "5/5", "array_genomic_plus": [5945244, 5945264], "repeats": "GTCACTCACTGACTGACTGA", "note": "different downstream 5' context (CCTATCATCA) vs canonical TTGATCACCT"}
+  ]
+ },
+ "distinctive_observations": [
+  "Global consensus core VKKYQQKH (PEV[H/N]RAAVKKYQQKH) is NOT found verbatim in E. disa or B. piniaria: relaxed six-frame regex over the whole proteome found only random-level hits (E. disa 35 hits, none scoring >=9/15). Units in E. disa are divergent (e.g. PQSNRKAVQQYTAAH, PQVHQEAVQRYTVTH).",
+  "B. piniaria units are much closer to printed consensus: PEVHRESVKKYTSSK, PQVNRDAVKKYRSNK, PEVNRAAVKKYTSSK, ...",
+  "Common 5' context in E. disa: ...ATATATATAGCTGCTCGTT / GCTGCTCGTG / GCTGTTCGTG + [CTG/TC repeat array] + TTGATCACCTCTCC... (6 of 7 loci; FamF differs: ...CCTATCATCA...).",
+  "His/Asn -> G/C rule (last unit aligned to first repeat, N with Thr at pos7 counted as G) holds 33/33 across the 7 verified E. disa loci."
+ ],
+ "template_circularity": {
+  "uniprot_Erebia_disa_entries": 0,
+  "afdb_model_for_these_sequences": "none (taxon has 0 UniProt entries)",
+  "rcsb_search_helitron_transposase": ["7LCC"],
+  "7LCC": {"title": "Helitron transposase bound to LTS", "method": "cryo-EM 3.66 A", "organism": "Helraiser (Myotis lucifugus)", "modeled_residues": [110, 1495], "missing_N_terminal": "1-109 (STPR-like region disordered, NOT resolved)"},
+  "stpr_fmbp1_structures": ["5D23 (1.95 A, 13-bp DNA)", "5D2Q (2.40 A, 20-bp DNA)", "5D2S (2.20 A, 18-bp DNA)"],
+  "stpr_repeat": "23-aa STPR repeats (2-aa linker + 21-aa helix), 4 bp per repeat, shape readout; no sequence homology to 15-aa units",
+  "verdict": "no template circularity (AF3 run with useStructureTemplate=false; no AFDB/PDB structure of the 15-aa array exists). Caution: STPR structural analogy (all-alpha repeat along major groove) may make AF3 place any helical repeat along the groove irrespective of base identity -> shuffle/GC controls indispensable."
+ },
+ "af3_inputs": {
+  "n_files": 6,
+  "errors": 0,
+  "seeds": ["135001", "135002", "135003", "135004", "135005", "135006"],
+  "tokens": {"with_dsDNA": 155, "apo": 75},
+  "expected_decision_power_out_of_5": 3.5,
+  "validation_file": "results/inputs_validation.json"
+ }
+}

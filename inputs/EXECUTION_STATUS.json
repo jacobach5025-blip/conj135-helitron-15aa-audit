@@ -1,0 +1,62 @@
+{
+ "conjecture": "135",
+ "updated": "2026-12-28 17:55 KST",
+ "executed": [
+  {
+   "file": "af3_135_native_array_native_dsDNA.json",
+   "name": "CONJ135_native_array_native_dsDNA",
+   "seed": "135001",
+   "tokens": 155,
+   "design": "FamA_1 75-aa array + native 5' repeat dsDNA (40 bp; third bases GGCGC = code)",
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-135/af3_native_native/",
+   "n_models": 5
+  },
+  {
+   "file": "af3_135_native_array_GCexchanged_dsDNA.json",
+   "name": "CONJ135_native_array_GCexchanged_dsDNA",
+   "seed": "135002",
+   "tokens": 155,
+   "design": "FamA_1 75-aa array + G/C-exchanged repeat dsDNA (40 bp; third bases CCGCG != code)",
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-135/af3_native_GCexchanged/",
+   "n_models": 5
+  },
+  {
+   "file": "af3_135_native_array_apo.json",
+   "name": "CONJ135_native_array_apo",
+   "seed": "135006",
+   "tokens": 75,
+   "design": "FamA_1 75-aa array alone (apo)",
+   "status": "EXECUTED",
+   "output_dir": "research/conjecture-135/af3_native_apo/",
+   "n_models": 5
+  }
+ ],
+ "not_executed": [
+  {
+   "file": "not_executed/af3_135_reversed_array_native_dsDNA.json",
+   "name": "CONJ135_reversed_array_native_dsDNA",
+   "seed": "135003",
+   "tokens": 155,
+   "design": "array reversed (U5->U1) + native dsDNA",
+   "status": "NOT EXECUTED"
+  },
+  {
+   "file": "not_executed/af3_135_unitswap_array_native_dsDNA.json",
+   "name": "CONJ135_unitswap_array_native_dsDNA",
+   "seed": "135004",
+   "tokens": 155,
+   "design": "unit-swap [U2,U1,U4,U3,U5] + native dsDNA",
+   "status": "NOT EXECUTED"
+  },
+  {
+   "file": "not_executed/af3_135_HNmutant_array_native_dsDNA.json",
+   "name": "CONJ135_HNmutant_array_native_dsDNA",
+   "seed": "135005",
+   "tokens": 155,
+   "design": "H<->N mutant array (pos4 H,N,H,N,N) + native dsDNA",
+   "status": "NOT EXECUTED"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "n_files": 6,
+ "n_ok": 6,
+ "errors_count": 0,
+ "all_ok": true,
+ "files": [
+  {
+   "file": "af3_135_HNmutant_array_native_dsDNA.json",
+   "name": "CONJ135_HNmutant_array_native_dsDNA",
+   "seeds": [
+    "135005"
+   ],
+   "tokens": 155,
+   "protein_tokens": 75,
+   "dna_tokens": 80,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "file": "af3_135_native_array_GCexchanged_dsDNA.json",
+   "name": "CONJ135_native_array_GCexchanged_dsDNA",
+   "seeds": [
+    "135002"
+   ],
+   "tokens": 155,
+   "protein_tokens": 75,
+   "dna_tokens": 80,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "file": "af3_135_native_array_apo.json",
+   "name": "CONJ135_native_array_apo",
+   "seeds": [
+    "135006"
+   ],
+   "tokens": 75,
+   "protein_tokens": 75,
+   "dna_tokens": 0,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "file": "af3_135_native_array_native_dsDNA.json",
+   "name": "CONJ135_native_array_native_dsDNA",
+   "seeds": [
+    "135001"
+   ],
+   "tokens": 155,
+   "protein_tokens": 75,
+   "dna_tokens": 80,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "file": "af3_135_reversed_array_native_dsDNA.json",
+   "name": "CONJ135_reversed_array_native_dsDNA",
+   "seeds": [
+    "135003"
+   ],
+   "tokens": 155,
+   "protein_tokens": 75,
+   "dna_tokens": 80,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  {
+   "file": "af3_135_unitswap_array_native_dsDNA.json",
+   "name": "CONJ135_unitswap_array_native_dsDNA",
+   "seeds": [
+    "135004"
+   ],
+   "tokens": 155,
+   "protein_tokens": 75,
+   "dna_tokens": 80,
+   "chains": [
+    [
+     "protein",
+     75,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ],
+    [
+     "dna",
+     40,
+     1
+    ]
+   ],
+   "errors": [],
+   "warnings": []
+  }
+ ]
+}

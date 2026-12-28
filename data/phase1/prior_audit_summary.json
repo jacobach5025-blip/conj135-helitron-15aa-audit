@@ -1,0 +1,139 @@
+{
+ "dc_q1": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"Claude Conjecture 135\""
+ },
+ "dc_q2": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"genome-gazing/135\""
+ },
+ "dc_q3": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"Claude Conjecture #135\""
+ },
+ "dc_q4": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "Helitron transposase 15-residue modular code"
+ },
+ "dc_q5": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"Some insect Helitron transposases\""
+ },
+ "dc_q6": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "Helitron transposase 5' end 15-residue units His Asn"
+ },
+ "dc_sweep": {
+  "http": 502,
+  "total": "ERR Expecting value: line 1 column 1 (char 0)",
+  "top": [
+   "135/helitron hits: []"
+  ],
+  "query": "\"Claude Conjecture\" size=100"
+ },
+ "epmc_q1": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"Claude Conjecture\" AND 135"
+ },
+ "epmc_q2": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "Helitron transposase \"15-residue\""
+ },
+ "epmc_q3": {
+  "http": 200,
+  "total": 7,
+  "top": [
+   [
+    "42835755",
+    "Next-generation CRISPR systems and advanced delivery paradigms for precision crop improvem"
+   ],
+   [
+    "32028630",
+    "\"What You Need, Baby, I Got It\": Transposable Elements as Suppliers of Cis-Operating Seque"
+   ],
+   [
+    "32955944",
+    "A Field Guide to Eukaryotic Transposable Elements."
+   ],
+   [
+    "29225705",
+    "Using bioinformatic and phylogenetic approaches to classify transposable elements and unde"
+   ],
+   [
+    "29211049",
+    "Living Organisms Author Their Read-Write Genomes in Evolution."
+   ]
+  ],
+  "query": "Helitron transposase modular code DNA recognition"
+ },
+ "epmc_q4": {
+  "http": 200,
+  "total": 1,
+  "top": [
+   [
+    "PPR1400184",
+    "From 270 Claude Conjectures to Eight Questions for Cancer Genetics"
+   ]
+  ],
+  "query": "\"Claude Conjectures\""
+ },
+ "crossref_q1": {
+  "http": 429,
+  "total": "ERR Expecting value: line 1 column 1 (char 0)",
+  "top": [],
+  "query": "Claude Conjecture 135 insect Helitron transposase modular code"
+ },
+ "crossref_q2": {
+  "http": 200,
+  "total": 4530980,
+  "top": [
+   "Helitron transposase bound to LTS",
+   "The large bat Helitron DNA transposase forms a compact monomeric assembly that buries and ",
+   "A chromosome end satellite of\n                    <i>Rhynchosciara americana</i>\n         ",
+   "Horizontal transfer of a non-autonomous Helitron among insect and viral genomes",
+   "Mos1 transposase paired-end complex with left transposon end",
+   "Helitron (helitron transposon)"
+  ],
+  "query": "insect Helitron transposase 15-residue units 5-prime end repeats"
+ },
+ "openalex_q1": {
+  "http": 200,
+  "total": 0,
+  "top": [],
+  "query": "\"Claude Conjecture 135\""
+ },
+ "openalex_q2": {
+  "http": 429,
+  "total": null,
+  "top": [],
+  "query": "\"genome-gazing/135\""
+ },
+ "openalex_q3": {
+  "http": 429,
+  "total": null,
+  "top": [],
+  "query": "Helitron transposase 15-residue modular code"
+ },
+ "openalex_q4": {
+  "http": 429,
+  "total": null,
+  "top": [],
+  "query": "\"Claude Conjecture\" Helitron"
+ }
+}

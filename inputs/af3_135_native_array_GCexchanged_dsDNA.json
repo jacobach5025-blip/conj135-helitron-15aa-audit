@@ -1,0 +1,31 @@
+[
+ {
+  "name": "CONJ135_native_array_GCexchanged_dsDNA",
+  "modelSeeds": [
+   "135002"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "PQSNRKAVQQYTAAHPQVHQEAVQRYTVTHPQVNQEAVQRYTAAHPEIHRQAAFRYQHMHPQVHRECVSRYSKTH",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "GCTGCTCGTGCTCACTCACTGACTCACTGATTGATCACCT",
+     "count": 1
+    }
+   },
+   {
+    "dnaSequence": {
+     "sequence": "AGGTGATCAATCAGTGAGTCAGTGAGTGAGCACGAGCAGC",
+     "count": 1
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]

@@ -1,0 +1,110 @@
+{
+ "conjecture": "135",
+ "representative_family": "FamA_1 (Erebia disa, GCA_964271725.1, ORF OZ186320.1|-|2|5650704|5651738)",
+ "genomic_array_plus_coords": [
+  2201111,
+  2201131
+ ],
+ "units": [
+  "PQSNRKAVQQYTAAH",
+  "PQVHQEAVQRYTVTH",
+  "PQVNQEAVQRYTAAH",
+  "PEIHRQAAFRYQHMH",
+  "PQVHRECVSRYSKTH"
+ ],
+ "repeats_native": "CTGACTGACTCACTGACTCA",
+ "third_bases_observed": "GGCGC",
+ "prediction_native": "GGCGC",
+ "gc_exchanged_repeats": "CTCACTCACTGACTCACTGA",
+ "unit_swap_permutation": [
+  1,
+  0,
+  3,
+  2,
+  4
+ ],
+ "units_swap": [
+  "PQVHQEAVQRYTVTH",
+  "PQSNRKAVQQYTAAH",
+  "PEIHRQAAFRYQHMH",
+  "PQVNQEAVQRYTAAH",
+  "PQVHRECVSRYSKTH"
+ ],
+ "units_HN_mutant": [
+  "PQSHRKAVQQYTAAH",
+  "PQVNQEAVQRYTVTH",
+  "PQVHQEAVQRYTAAH",
+  "PEINRQAAFRYQHMH",
+  "PQVNRECVSRYSKTH"
+ ],
+ "flank_up": "GCTGCTCGTG",
+ "flank_down": "TTGATCACCT",
+ "jobs": [
+  {
+   "file": "af3_135_native_array_native_dsDNA.json",
+   "name": "CONJ135_native_array_native_dsDNA",
+   "seed": "135001",
+   "protein_len": 75,
+   "protein_seq": "PQSNRKAVQQYTAAHPQVHQEAVQRYTVTHPQVNQEAVQRYTAAHPEIHRQAAFRYQHMHPQVHRECVSRYSKTH",
+   "dna_top": "GCTGCTCGTGCTGACTGACTCACTGACTCATTGATCACCT",
+   "dna_bottom": "AGGTGATCAATGAGTCAGTGAGTCAGTCAGCACGAGCAGC",
+   "dna_len": 40,
+   "tokens": 155
+  },
+  {
+   "file": "af3_135_native_array_GCexchanged_dsDNA.json",
+   "name": "CONJ135_native_array_GCexchanged_dsDNA",
+   "seed": "135002",
+   "protein_len": 75,
+   "protein_seq": "PQSNRKAVQQYTAAHPQVHQEAVQRYTVTHPQVNQEAVQRYTAAHPEIHRQAAFRYQHMHPQVHRECVSRYSKTH",
+   "dna_top": "GCTGCTCGTGCTCACTCACTGACTCACTGATTGATCACCT",
+   "dna_bottom": "AGGTGATCAATCAGTGAGTCAGTGAGTGAGCACGAGCAGC",
+   "dna_len": 40,
+   "tokens": 155
+  },
+  {
+   "file": "af3_135_reversed_array_native_dsDNA.json",
+   "name": "CONJ135_reversed_array_native_dsDNA",
+   "seed": "135003",
+   "protein_len": 75,
+   "protein_seq": "PQVHRECVSRYSKTHPEIHRQAAFRYQHMHPQVNQEAVQRYTAAHPQVHQEAVQRYTVTHPQSNRKAVQQYTAAH",
+   "dna_top": "GCTGCTCGTGCTGACTGACTCACTGACTCATTGATCACCT",
+   "dna_bottom": "AGGTGATCAATGAGTCAGTGAGTCAGTCAGCACGAGCAGC",
+   "dna_len": 40,
+   "tokens": 155
+  },
+  {
+   "file": "af3_135_unitswap_array_native_dsDNA.json",
+   "name": "CONJ135_unitswap_array_native_dsDNA",
+   "seed": "135004",
+   "protein_len": 75,
+   "protein_seq": "PQVHQEAVQRYTVTHPQSNRKAVQQYTAAHPEIHRQAAFRYQHMHPQVNQEAVQRYTAAHPQVHRECVSRYSKTH",
+   "dna_top": "GCTGCTCGTGCTGACTGACTCACTGACTCATTGATCACCT",
+   "dna_bottom": "AGGTGATCAATGAGTCAGTGAGTCAGTCAGCACGAGCAGC",
+   "dna_len": 40,
+   "tokens": 155
+  },
+  {
+   "file": "af3_135_HNmutant_array_native_dsDNA.json",
+   "name": "CONJ135_HNmutant_array_native_dsDNA",
+   "seed": "135005",
+   "protein_len": 75,
+   "protein_seq": "PQSHRKAVQQYTAAHPQVNQEAVQRYTVTHPQVHQEAVQRYTAAHPEINRQAAFRYQHMHPQVNRECVSRYSKTH",
+   "dna_top": "GCTGCTCGTGCTGACTGACTCACTGACTCATTGATCACCT",
+   "dna_bottom": "AGGTGATCAATGAGTCAGTGAGTCAGTCAGCACGAGCAGC",
+   "dna_len": 40,
+   "tokens": 155
+  },
+  {
+   "file": "af3_135_native_array_apo.json",
+   "name": "CONJ135_native_array_apo",
+   "seed": "135006",
+   "protein_len": 75,
+   "protein_seq": "PQSNRKAVQQYTAAHPQVHQEAVQRYTVTHPQVNQEAVQRYTAAHPEIHRQAAFRYQHMHPQVHRECVSRYSKTH",
+   "dna_top": null,
+   "dna_bottom": null,
+   "dna_len": 0,
+   "tokens": 75
+  }
+ ]
+}

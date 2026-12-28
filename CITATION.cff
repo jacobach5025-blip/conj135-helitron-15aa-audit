@@ -1,0 +1,93 @@
+# 업데이트: 2026-12-28 17:55 KST
+# Status: local preprint build — single local git commit; DOI pending (local build); not published
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset or code, please cite this local preprint build (v1.0.0; DOI pending (local build); not yet peer reviewed; not published) and the prior work it builds on: Claude Conjecture #135 (Version 2, 2026-12-17; https://conjectures.claude.com/genome-gazing/135), the author's Phase-1 audit report (docs/phase1-audit-2026-12-28.md), and the companion methodology preprint (DOI 10.5281/zenodo.25705162)."
+type: software
+title: "Independent computational audit of Claude Conjecture #135 — Erebia disa Helitron 15-aa repeat code: a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5' repeat dsDNA against an apo baseline"
+abstract: >-
+  Independent computational audit of Claude Conjecture #135 (Some insect
+  Helitron transposases may recognize their transposon's 5' end through a
+  modular code; Version 2, released 2026-12-17T16:20:17Z, status
+  conjecture/Open). Phase 1 re-verifies the public record: in Erebia disa
+  GCA_964271725.1 (584.06 Mb, no annotation), 330,957 six-frame ORFs (>=100
+  aa) and a Pfam PF14214 (Helitron_like_N) hmmsearch yielded 81 hits and 14
+  array-bearing ORFs; in five families and seven loci the paired 5' 4-bp
+  repeat array was recovered and the rule (last unit aligned to first repeat;
+  His->G, Asn->C; Asn with Thr at unit position 7 -> G) matched 33/33
+  positions (100%) - representative FamA_1 units PQSNRKAVQQYTAAH ...
+  PQVHRECVSRYSKTH (pos4 N,H,N,H,H) against repeat CTGACTGACTCACTGACTCA
+  (third bases G,G,C,G,C). The printed consensus core VKKYQQKH was absent
+  verbatim (relaxed 6-frame regex: E. disa 35 / Bupalus piniaria 31 hits,
+  none scoring >=9/15; B. piniaria repeat matching partial 7/10, flagged
+  unconfirmed). No prior independent audit of #135 was found on 2026-12-28 in
+  the searched public indexes (0 teams; scoped index statement, not a priority
+  claim; GitHub code search 401, OpenAlex q2-q4 HTTP 429). Template
+  circularity is negative (E. disa UniProt 0 / AFDB 0; PDB 7LCC models
+  110-1495 only, N-terminal 1-109 unresolved; STPR 5D23/5D2Q/5D2S are 23-aa
+  shape-readout repeats). Phase 2: three AlphaFold Server v3 complex jobs x 5
+  models = 15 models, all useStructureTemplate=false (0 templates/ dirs; 0
+  _ma_template rows in 15/15 mmCIF; chains verified per model: A = 75-aa
+  FamA_1 array, B = 40-nt DNA top strand, C = 40-nt DNA bottom strand; 155
+  tokens for DNA jobs, 75 for apo): native repeat dsDNA (seed 135001),
+  G/C-exchanged repeat dsDNA with identical composition/structure and
+  inverted third bases (seed 135002), and apo (seed 135006). The three
+  prepared but unexecuted controls (reversed array 135003, unit-swap 135004,
+  H<->N mutant 135005) are packaged as NOT EXECUTED. Results: (1) DNA-induced
+  folding - protein CA pLDDT 64.72-65.36 (apo) -> 72.41-74.52 (native; delta
+  +8.44) and 74.14-75.25 (G/C-exchanged; delta +9.72); within-protein PAE
+  median 19.6-21.4 A -> 6.9-7.2 / 6.9-7.3 A (delta -13.64 / -13.56 A); pTM
+  0.25-0.27 -> 0.31-0.32 (complete 5-vs-5 separation for pLDDT, PAE median and
+  pTM; p = 1/252 if separated; single seed per condition, pseudo-replicates);
+  (2) no base-specific readout - native vs G/C-exchanged show complete 5-vs-5
+  separation in 0 of 31 compared metrics (chain-pair ipTM A-B/A-C 0.06-0.08 vs
+  0.07-0.08; PAE A->B median 26.6-28.4 vs 26.4-28.0 A; the G/C-exchanged mean
+  CA pLDDT is slightly higher, 74.82 vs 73.55; native higher in 2/25 cross
+  pairs); in the pos4 contact-slip map the canonical code register (residue 4
+  <-> top 29, 19 <-> 25, 34 <-> 21, 49 <-> 17, 64 <-> 13) is reproduced by
+  0/10 DNA models; only 2/50 pos4 residue-model pairs contact the canonical
+  third-base position (<4 A), code matches the top-strand base in 1/50 and the
+  contacted base in 2/50; register slips 0-20 nt and polarity flips (5 parallel
+  / 5 antiparallel); (3) has_clash = 0.0 in 15/15 models yet 10/10 DNA models
+  have protein-DNA heavy-atom pairs <2.0 A (143 pairs; 53 <1.5 A; minimum
+  0.38 A; native 2-54 pairs, G/C-exchanged 2-10); (4) ranking_score inversion:
+  apo m0 = 0.45 outranks every DNA complex (native max 0.40; G/C-exchanged max
+  0.37). No wet-lab data; not peer reviewed. Local preprint build (v1.0.0; DOI
+  pending (local build)).
+authors:
+  - name: "Gilboda (@gilboda1), Ph.D."
+    alias: gilboda1
+    orcid: "https://orcid.org/0009-0007-7658-6561"
+version: "1.0.0"
+date-released: 2026-12-28
+license: CC-BY-4.0
+keywords:
+  - Claude Conjecture 135
+  - Erebia disa
+  - Helitron transposase
+  - 15-aa repeat unit
+  - PF14214
+  - 4-bp repeat
+  - H->G / N->C code
+  - GCA_964271725.1
+  - AlphaFold 3
+  - AlphaFold Server
+  - template-free
+  - G/C-exchanged DNA control
+  - apo baseline
+  - structural audit
+# v1.0.0 (this version) — local preprint build, DOI pending (local build) — single local git commit; no GitHub push, no Release, no Zenodo deposit — 업데이트: 2026-12-28 17:55 KST
+doi: null
+url: "local package publish/conj135-helitron-15aa-audit/"
+identifiers:
+  - type: other
+    value: "DOI pending (local build)"
+    description: "Local preprint build — DOI pending (local build); not published"
+repository-code: "local package publish/conj135-helitron-15aa-audit/ (no remote)"
+references:
+  - type: article
+    title: "Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus"
+    authors:
+      - name: "Gilboda (@gilboda1), Ph.D."
+    doi: "10.5281/zenodo.25705162"
+    url: "https://doi.org/10.5281/zenodo.25705162"
+# 업데이트: 2026-12-28 17:55 KST · v1.0.0 local build (DOI pending) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561

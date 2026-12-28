@@ -1,0 +1,19 @@
+[
+ {
+  "name": "CONJ135_native_array_apo",
+  "modelSeeds": [
+   "135006"
+  ],
+  "sequences": [
+   {
+    "proteinChain": {
+     "sequence": "PQSNRKAVQQYTAAHPQVHQEAVQRYTVTHPQVNQEAVQRYTAAHPEIHRQAAFRYQHMHPQVHRECVSRYSKTH",
+     "count": 1,
+     "useStructureTemplate": false
+    }
+   }
+  ],
+  "dialect": "alphafoldserver",
+  "version": 3
+ }
+]
