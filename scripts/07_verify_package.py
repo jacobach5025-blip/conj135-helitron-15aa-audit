@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:00 KST
+# 업데이트: 2026-12-29 10:00 KST
 """07_verify_package.py — verify the #135 local preprint package.
 
 Checks (no network, read-only except optional --out report / --write-manifest):
-  * required files exist; 3 figures (PNG 300 dpi + PDF); 3 executed + 3 NOT EXECUTED input JSONs
+  * required files exist; 4 figures (PNG 300 dpi + PDF); 3 executed + 3 NOT EXECUTED input JSONs
   * results/verified_numbers.json internal consistency (3 conditions x 5 = 15 models, template-free,
     chain verified 15/15, no chain rearrangement, has_clash 0 in 15/15 vs <2.0 A in 10/10 DNA models,
     143 pairs <2.0 A, 53 pairs <1.5 A, ranking_score inversion apo m0 0.45 > native 0.40 > G/C 0.37,
     Phase-1 33/33 matrix, 31 compared metrics with 0 complete separation, pos4 canonical 2/50 etc.)
+  * results/boltz2_sensitivity_v1_2_0.json (v1.2.0) internal consistency (10 models, medians, two PAE-min
+    definitions, nested thresholds, direction verification 10/10, AF3 comparison, parameter conditions,
+    raw-file provenance hashes under data/boltz2/)
   * MANUSCRIPT_KO.pdf: pages, bytes, SHA-256, per-page update stamp, margin check,
     glyph coverage per embedded font (0 missing), forbidden string / secret scan
-  * text files: update stamp, forbidden degree/exaggeration strings (0 hits), secret patterns (0 hits)
+  * text files: update stamp, forbidden degree/exaggeration/claim strings (0 hits), secret patterns (0 hits)
   * results/sha256_manifest.txt: covers every package file except .git/ and the manifest itself;
     every hash matches
   * git (if repo present): one commit, clean working tree, tracked file count
@@ -33,7 +36,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(PKG))
 FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
-UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 22:00 KST"
+UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-29 10:00 KST"
 STAMP = f"업데이트: {UPDATE_TS}"
 
 # built from code points so that the literal strings never occur in this package
@@ -43,6 +46,22 @@ _MOSUN = "".join(chr(c) for c in [0xBAA8, 0xC21C])
 PDF_FORBIDDEN = FORBIDDEN + [_CONTRA, _MOSUN]  # v1.1.0: banned term pair removed from PDF
 V11_DOCS = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "CITATION.cff", "docs/phase1-audit-2026-12-28.md", "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py", "scripts/README.md"]
 V11_PDF_PHRASES = ["\ud0d0\uc0c9\uc801 \uae30\uc220\ud1b5\uacc4", "\uc804\uc5ed \ucda9\ub3cc \ud50c\ub798\uadf8", "DNA \uc5f0\uad00 \uc608\uce21 \uad6c\uc870 \ubcc0\ud654", "24/24", "p=0.25", "\ud68c\ubb38"]
+# v1.2.0 banned claims and required phrases (escaped so that the literals never occur in this file)
+V12_FORBIDDEN = [
+    "Independent structural validation", "independent structural validation",
+    "\ub3c5\ub9bd \uad6c\uc870 \uac80\uc99d", "\uc120\ud638 \uc785\uc99d", "\uacb0\ud569\ub825\uc774 \ub354 \uac15",
+    "\uacb0\ud569 \ud655\ub960 40", "\uc5f4\uc5ed\ud559\uc801 \uc548\uc815\uc131", "\uc5f4\uc5ed\ud559\uc801\uc73c\ub85c \uc548\uc815",
+    "thermodynamic stability", "thermodynamically stable", "stronger binding",
+    "\uac19\uc740 \uad6c\uc870\uc801 \uacb0\uacfc", "same structural result",
+    "\uac00\uc124 \ubc18\uc99d", "\uac00\uc124\uc744 \ubc18\uc99d", "conjecture is refuted", "hypothesis is refuted",
+    "\uc591\uadf9\ud654", "bimodal", "Bimodal",
+]
+V12_DOCS = ["MANUSCRIPT.md", "README.md", "NOTICE.md", "scripts/README.md", "data/boltz2/README.md",
+            "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py", "scripts/analyze_boltz2_sensitivity.py",
+            "scripts/08_make_fig4_boltz2_sensitivity.py"]
+V12_PDF_PHRASES = ["Cross-engine sensitivity analysis", "Boltz-2", "0.594", "0.803", "14.29", "7.38",
+                  "7.205", "3.155", "7.09", "3.06", "2.40\u20132.44", "use_potentials=True", "step_scale=1.638",
+                  "query-only", "pair_chains_iptm[0][1]"]
 
 REQUIRED = [
     "MANUSCRIPT.md", "MANUSCRIPT_KO.pdf", "README.md", "CITATION.cff", "LICENSE", "LICENSE-DATA",
@@ -72,6 +91,20 @@ REQUIRED = [
     "figures/fig1_code_matrix_33of33.png", "figures/fig1_code_matrix_33of33.pdf",
     "figures/fig2_apo_vs_dna_15models.png", "figures/fig2_apo_vs_dna_15models.pdf",
     "figures/fig3_clash_ranking_pos4_slip.png", "figures/fig3_clash_ranking_pos4_slip.pdf",
+    "results/boltz2_sensitivity_v1_2_0.json", "results/boltz2_sensitivity_v1_2_0.csv",
+    "figures/fig_boltz2_sensitivity.png", "figures/fig_boltz2_sensitivity.pdf",
+    "scripts/analyze_boltz2_sensitivity.py", "scripts/08_make_fig4_boltz2_sensitivity.py",
+    "data/boltz2/README.md",
+    "data/boltz2/sci5/CONJ135_native_sci5/run_context.json",
+    "data/boltz2/sci5/CONJ135_native_sci5/confidence_CONJ135_native_sci5_model_0.json",
+    "data/boltz2/sci5/CONJ135_native_sci5/pae_CONJ135_native_sci5_model_4.npz",
+    "data/boltz2/sci5/CONJ135_native_sci5/CONJ135_native_sci5_model_0.pdb.gz",
+    "data/boltz2/sci5/CONJ135_native_sci5/CONJ135_native_sci5_0.csv",
+    "data/boltz2/sci5/CONJ135_GCexchanged_sci5/run_context.json",
+    "data/boltz2/sci5/CONJ135_GCexchanged_sci5/confidence_CONJ135_GCexchanged_sci5_model_0.json",
+    "data/boltz2/sci5/CONJ135_GCexchanged_sci5/pae_CONJ135_GCexchanged_sci5_model_4.npz",
+    "data/boltz2/sci5/CONJ135_GCexchanged_sci5/CONJ135_GCexchanged_sci5_model_0.pdb.gz",
+    "data/boltz2/sci5/CONJ135_GCexchanged_sci5/CONJ135_GCexchanged_sci5_0.csv",
 ]
 
 TEXT_FILES = [
@@ -81,6 +114,8 @@ TEXT_FILES = [
     "scripts/03_make_fig2_apo_vs_dna.py", "scripts/04_make_fig3_clash_ranking_pos4_slip.py",
     "scripts/05_write_manuscript_md.py", "scripts/06_build_ko_pdf.py", "requirements.txt", ".gitignore",
     "docs/phase1-audit-2026-12-28.md",
+    "scripts/analyze_boltz2_sensitivity.py", "scripts/08_make_fig4_boltz2_sensitivity.py",
+    "data/boltz2/README.md",
 ]
 
 SECRET_PATTERNS = {
@@ -149,7 +184,8 @@ def main():
     figs = {}
     try:
         from PIL import Image
-        for name in ["fig1_code_matrix_33of33", "fig2_apo_vs_dna_15models", "fig3_clash_ranking_pos4_slip"]:
+        for name in ["fig1_code_matrix_33of33", "fig2_apo_vs_dna_15models", "fig3_clash_ranking_pos4_slip",
+                     "fig_boltz2_sensitivity"]:
             p = os.path.join(PKG, "figures", name + ".png")
             im = Image.open(p)
             dpi = im.info.get("dpi", (0, 0))
@@ -323,6 +359,71 @@ def main():
     if not audit_ok:
         report["ok"] = False
 
+    # ---------- v1.2.0 Boltz-2 cross-engine sensitivity JSON + raw provenance
+    B2 = json.load(open(os.path.join(PKG, "results", "boltz2_sensitivity_v1_2_0.json")))
+    b2m = B2["models"]
+    b2s = B2["summary"]
+    b2ce = B2["cross_engine"]
+    b2th = B2["threshold_counts"]
+    b2dv = B2["direction_verification"]
+    b2runs = B2["engine"]["runs"]
+    b2_native = [m for m in b2m if m["condition"] == "native"]
+    b2_gcex = [m for m in b2m if m["condition"] == "gcex"]
+    prov_bad = []
+    for cond, files in B2["provenance"].items():
+        job = b2runs[cond]["job"]
+        for fn, h in files.items():
+            p = os.path.join(PKG, "data", "boltz2", "sci5", job, fn)
+            if not os.path.isfile(p) or sha256(p) != h:
+                prov_bad.append(f"{cond}/{fn}")
+    mono_ok = all(ms[i]["confidence_score"] >= ms[i + 1]["confidence_score"]
+                  for ms in (b2_native, b2_gcex) for i in range(4))
+    n_b2_files = sum(len(fs) for _, _, fs in os.walk(os.path.join(PKG, "data", "boltz2")))
+    b2_ok = (
+        len(b2m) == 10 and len(b2_native) == 5 and len(b2_gcex) == 5 and not prov_bad and mono_ok
+        and n_b2_files >= 60
+        and abs(b2s["native"]["strand_avg_pair_iptm"]["median"] - 0.594) < 0.001
+        and abs(b2s["gcex"]["strand_avg_pair_iptm"]["median"] - 0.803) < 0.001
+        and abs(b2s["native"]["mean_pae_A_rows"]["median"] - 14.29) < 0.01
+        and abs(b2s["gcex"]["mean_pae_A_rows"]["median"] - 7.38) < 0.01
+        and abs(b2s["native"]["pae_min_strand_avg"]["median"] - 7.205) < 0.002
+        and abs(b2s["gcex"]["pae_min_strand_avg"]["median"] - 3.155) < 0.002
+        and abs(b2s["native"]["pae_min_block_global"]["median"] - 7.09) < 0.01
+        and abs(b2s["gcex"]["pae_min_block_global"]["median"] - 3.06) < 0.01
+        and sum(m["contacts_lt2"] for m in b2m) == 0
+        and round(b2ce["boltz2_clash_pooled"]["min_dist"][0], 2) == 2.40
+        and round(b2ce["boltz2_clash_pooled"]["min_dist"][1], 2) == 2.44
+        and b2ce["af3_clash_pooled"]["total_sub2_pairs"] == 143 and b2ce["af3_clash_pooled"]["n_models_min_lt2"] == 10
+        and b2ce["boltz2_clash_pooled"]["n_models_min_lt2"] == 0 and b2ce["boltz2_clash_pooled"]["total_sub2_pairs"] == 0
+        and abs(b2s["native"]["plddt_CA_mean"]["median"] - 41.1) < 0.2
+        and abs(b2s["gcex"]["plddt_CA_mean"]["median"] - 44.4) < 0.2
+        and b2th["rounded_3dp_as_tabulated"]["ge_0.75"]["native_n"] == 2 and b2th["rounded_3dp_as_tabulated"]["ge_0.75"]["gcex_n"] == 5
+        and b2th["rounded_3dp_as_tabulated"]["ge_0.80"]["native_n"] == 2 and b2th["rounded_3dp_as_tabulated"]["ge_0.80"]["gcex_n"] == 3
+        and b2th["rounded_3dp_as_tabulated"]["ge_0.82"]["native_n"] == 2 and b2th["rounded_3dp_as_tabulated"]["ge_0.82"]["gcex_n"] == 1
+        and b2th["exact"]["ge_0.82"]["native_n"] == 1 and b2th["exact"]["ge_0.82"]["gcex_n"] == 1
+        and b2dv["empirical_iptm_ordinal"]["match_B_pair"] == 10 and b2dv["empirical_iptm_ordinal"]["match_C_pair"] == 10
+        and b2dv["empirical_pae_contact_proxy"]["pae_01_close_to_A_B_block"] == 10
+        and b2dv["empirical_pae_contact_proxy"]["pae_02_close_to_A_C_block"] == 10
+        and all(r["run_params"]["step_scale"] == 1.638 and r["run_params"]["use_potentials"] is True
+                and r["run_params"]["diffusion_samples"] == 5 and r["run_params"]["recycling_steps"] == 5
+                for r in b2runs.values())
+    )
+    report["checks"]["v1_2_0_boltz2"] = {
+        "n_models": len(b2m), "n_native": len(b2_native), "n_gcex": len(b2_gcex),
+        "provenance_mismatch": prov_bad, "confidence_score_monotone": mono_ok, "data_boltz2_files": n_b2_files,
+        "median_strand_avg_pair_iptm": [b2s["native"]["strand_avg_pair_iptm"]["median"], b2s["gcex"]["strand_avg_pair_iptm"]["median"]],
+        "median_mean_pae_A_rows": [b2s["native"]["mean_pae_A_rows"]["median"], b2s["gcex"]["mean_pae_A_rows"]["median"]],
+        "median_pae_min_strand_avg": [b2s["native"]["pae_min_strand_avg"]["median"], b2s["gcex"]["pae_min_strand_avg"]["median"]],
+        "median_pae_min_block_global": [b2s["native"]["pae_min_block_global"]["median"], b2s["gcex"]["pae_min_block_global"]["median"]],
+        "thresholds_ge_0.75_0.80_0.82_3dp": [[b2th["rounded_3dp_as_tabulated"][k]["native_n"], b2th["rounded_3dp_as_tabulated"][k]["gcex_n"]]
+                                              for k in ("ge_0.75", "ge_0.80", "ge_0.82")],
+        "direction_iptm_match": [b2dv["empirical_iptm_ordinal"]["match_B_pair"], b2dv["empirical_iptm_ordinal"]["match_C_pair"]],
+        "direction_pae_proxy_match": [b2dv["empirical_pae_contact_proxy"]["pae_01_close_to_A_B_block"], b2dv["empirical_pae_contact_proxy"]["pae_02_close_to_A_C_block"]],
+        "clash_pooled_boltz2": b2ce["boltz2_clash_pooled"], "clash_pooled_af3": b2ce["af3_clash_pooled"],
+        "ok": bool(b2_ok)}
+    if not b2_ok:
+        report["ok"] = False
+
     # ---------- PDF
     import pymupdf
     pdf_path = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
@@ -361,8 +462,8 @@ def main():
                             key = f"{fname}: U+{ord(ch):04X}"
                             glyph_missing[key] = glyph_missing.get(key, 0) + 1
     pdf_text = "\n".join(full_text)
-    forbidden_hits = {s: pdf_text.count(s) for s in PDF_FORBIDDEN}
-    missing_phrases = [p for p in V11_PDF_PHRASES if p not in pdf_text]
+    forbidden_hits = {s: pdf_text.count(s) for s in PDF_FORBIDDEN + V12_FORBIDDEN}
+    missing_phrases = [p for p in V11_PDF_PHRASES + V12_PDF_PHRASES if p not in pdf_text]
     pdf_ok = (stamp_pages == pages and not margin_bad and not glyph_missing
               and all(v == 0 for v in forbidden_hits.values()) and "\x00" not in pdf_text
               and not missing_phrases)
@@ -372,7 +473,8 @@ def main():
         "stamp_string": STAMP,
         "margin_out_of_bounds_blocks": len(margin_bad), "margin_examples": margin_bad[:5],
         "glyph_missing": glyph_missing, "forbidden_hits": forbidden_hits, "nul_chars": pdf_text.count("\x00"),
-        "v1_1_0_phrases_missing": missing_phrases,
+        "v1_1_0_phrases_missing": [p for p in V11_PDF_PHRASES if p not in pdf_text],
+        "v1_2_0_phrases_missing": [p for p in V12_PDF_PHRASES if p not in pdf_text],
         "first_page_title_snippet": full_text[0][:180].replace("\n", " "), "ok": bool(pdf_ok)}
     if not pdf_ok:
         report["ok"] = False
@@ -391,6 +493,9 @@ def main():
         if rel in V11_DOCS:
             fh[_CONTRA] = t.count(_CONTRA)
             fh[_MOSUN] = t.count(_MOSUN)
+        if rel in V12_DOCS:
+            for s in V12_FORBIDDEN:
+                fh[s] = t.count(s)
         must_stamp = rel in ("README.md", "MANUSCRIPT.md")
         text_report[rel] = {"forbidden": fh, "has_stamp": STAMP in t, "stamp_required": must_stamp,
                             "forbidden_ok": all(v == 0 for v in fh.values()),
@@ -480,6 +585,7 @@ def main():
     print("MANIFEST:", f"{man_info['n_listed']} listed / {man_info['n_files']} files; mismatch={len(man_info['hash_mismatch'])} missing={len(man_info['missing_from_manifest'])} extra={len(man_info['extra_in_manifest'])}")
     print("GIT:", git_report)
     print("AUDIT v1.1.0:", report['checks'].get('v1_1_0_audit'))
+    print("BOLTZ2 v1.2.0:", report['checks'].get('v1_2_0_boltz2'))
     print(f"FILES HASHED: {len(package_files())}")
 
     if args.out:

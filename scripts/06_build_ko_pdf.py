@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:00 KST
+# 업데이트: 2026-12-29 10:00 KST
 """06_build_ko_pdf.py — Claude Conjecture #135 (Erebia disa Helitron 15-aa repeat code) 국문 PDF 빌더.
 
 ReportLab으로 publish/conj135-helitron-15aa-audit/MANUSCRIPT_KO.pdf를 만든다.
-입력: results/verified_numbers.json + figures/fig1–fig3 (*.png).
+입력: results/verified_numbers.json + results/independent_audit_v1_1_0.json + results/boltz2_sensitivity_v1_2_0.json + figures/*.png.
 폰트: reports/assets/fonts/Noto*KR*.ttf.
 모든 페이지(표지 포함)에 `업데이트: {UPDATE_TS}`가 들어간다.
 """
@@ -21,9 +21,9 @@ from reportlab.platypus import (BaseDocTemplate, PageTemplate, Frame, Paragraph,
                                 CondPageBreak, Table, TableStyle, Image, KeepTogether, Flowable,
                                 NextPageTemplate)
 
-UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-28 22:00 KST"
-VERSION = "v1.1.0"
-DATADATE = "2026-12-28"
+UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS") or "2026-12-29 10:00 KST"
+VERSION = "v1.2.0"
+DATADATE = "2026-12-29"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
@@ -32,6 +32,7 @@ FONT_DIR = os.path.join(ROOT, "reports", "assets", "fonts")
 CHART_DIR = os.path.join(PKG, "figures")
 DATA_PATH = os.path.join(PKG, "results", "verified_numbers.json")
 AUD_PATH = os.path.join(PKG, "results", "independent_audit_v1_1_0.json")
+B2_PATH = os.path.join(PKG, "results", "boltz2_sensitivity_v1_2_0.json")
 OUT_PDF = os.path.join(PKG, "MANUSCRIPT_KO.pdf")
 
 for name, fn in [
@@ -75,6 +76,13 @@ CONTENT_W = W - LM - RM
 
 D = json.load(open(DATA_PATH))
 AUD = json.load(open(AUD_PATH))
+B2 = json.load(open(B2_PATH))
+B2M = B2["models"]
+B2S = B2["summary"]
+B2CE = B2["cross_engine"]
+B2TH = B2["threshold_counts"]
+B2DV = B2["direction_verification"]
+B2RUNS = B2["engine"]["runs"]
 RM_ = D["ranges_means"]
 CMP = D["comparisons"]
 CL = D["clash_analysis"]
@@ -406,11 +414,11 @@ def draw_cover(c, doc):
     c.drawString(LM + 4, 106, "문서 성격 · 자원 유형")
     c.setFillColor(NAVY)
     c.setFont("NotoSansKR-Medium", 6.6)
-    c.drawString(LM + 4, 89, "v1.1.0 로컬 개정판(미배포 · v1.0.0 DOI 10.5281/zenodo.25711857) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · Gilboda (@gilboda1), Ph.D.")
+    c.drawString(LM + 4, 89, "v1.2.0 로컬 개정판(미배포 · v1.0.0 DOI 10.5281/zenodo.25711857) — 컴퓨테이션 · 동료심사 전 · 습식 실험 없음 · Gilboda (@gilboda1), Ph.D.")
     c.setFillColor(GOLD_DARK)
     c.setFont("NotoSansKR-Bold", 5.9)
     c.drawString(LM + 4, 72,
-                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀(검색된 공개 인덱스)  ·  v1.1.0 local revision · v1.0.0 DOI 10.5281/zenodo.25711857")
+                 f"업데이트: {UPDATE_TS}  ·  버전 {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  선행 감사 0팀  ·  v1.2.0 local (Cross-engine) · v1.0.0 DOI 10.5281/zenodo.25711857")
     c.setStrokeColor(RULE_LIGHT)
     c.line(LM + 4, 56, W - LM, 56)
     c.setFillColor(LIGHT)
@@ -427,7 +435,7 @@ def _header_footer(c, doc):
     c.saveState()
     c.setFillColor(MUTED)
     c.setFont("NotoSansKR", 6.2)
-    c.drawString(LM, H - 46, "Claude Conjecture #135 독립 감사 · Erebia disa Helitron 15-aa 반복 코드 · AF3 3조건 15모델")
+    c.drawString(LM, H - 46, "Claude Conjecture #135 독립 감사 · Erebia disa Helitron 15-aa 반복 코드 · AF3 3조건 15모델 · Boltz-2 Cross-engine sensitivity (v1.2.0)")
     c.drawRightString(W - RM, H - 46, f"PREPRINT · 업데이트 {UPDATE_TS}")
     c.setStrokeColor(RULE_LIGHT)
     c.setLineWidth(0.6)
@@ -436,7 +444,7 @@ def _header_footer(c, doc):
     c.setFillColor(LIGHT)
     c.setFont("NotoSansKR", 5.9)
     c.drawString(LM, 33,
-                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  v1.1.0 로컬 개정판(미배포) · v1.0.0 공개 DOI 10.5281/zenodo.25711857  ·  AF3 Terms 적용  ·  의료 조언 아님")
+                 f"업데이트: {UPDATE_TS}  ·  {VERSION}  ·  ORCID 0009-0007-7658-6561  ·  v1.2.0 로컬 개정판(미배포) · v1.0.0 공개 DOI 10.5281/zenodo.25711857  ·  AF3 Terms 적용  ·  의료 조언 아님")
     c.setFillColor(SLATE)
     c.setFont("NotoSansKR-Bold", 7.7)
     c.drawRightString(W - RM, 32.5, f"{doc.page:02d}")
@@ -515,6 +523,18 @@ def build_story():
         f"<b>전역 충돌 플래그 임계치 이하의 국소 중첩</b>. (4) <b><code>ranking_score</code> 역전(순위–계면 지표 불일치):</b> DNA 없는 apo m0(0.45)가 모든 DNA 복합체(native 최고 0.40, G/C 교환 최고 0.37)보다 높다 — "
         f"공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>에서 예상되는 순위–계면 지표 불일치(알고리즘 결함 아님).", "abstract"))
     st.append(P(
+        f"<b>Cross-engine sensitivity analysis (v1.2.0 보충자료 — Boltz-2 Scientific 5 vs 5; 탐색적 기술통계, 추론적 p값 없음).</b> 같은 세 서열을 두 번째 엔진 "
+        f"Boltz-2(boltz-community 2.10.12; Boltz-2 Scientific 프리셋: <code>diffusion_samples=5</code>, <code>recycling_steps=5</code>, <code>use_potentials=True</code>, <code>step_scale=1.638</code>[기본 1.5]; "
+        f"<code>--seed</code> 미설정; <code>--use_msa_server</code> → query-only 단일서열 MSA; DNA 서열당 1회 실행)로 돌렸다. m0–m4는 <code>confidence_score</code> 내림차순 신뢰도 순위(대응표본 아님). "
+        f"<code>pair_chains_iptm</code>/<code>pair_chains_pae</code> 방향 인덱싱을 원시 배열과 v2.10.12 소스로 검증한 뒤, <b>가닥평균 pair-ipTM</b>(<code>pair_chains_iptm[0][1]</code>·<code>[0][2]</code> 평균) 중앙값 <b>0.594</b>(native) vs <b>0.803</b>(G/C 교환), "
+        f"<b>평균 PAE</b>(A행 블록) 중앙값 <b>14.29 vs 7.38 Å</b>, <b>PAE 최소 두 정의</b>(① 가닥별 최솟값 평균 <b>7.205 vs 3.155 Å</b>; ② 두 A행 블록 전역 최솟값 <b>7.09 vs 3.06 Å</b>)를 얻었다. "
+        f"ipTM 중첩 임계값(3자리 표기값) ≥0.75 2/5 vs 5/5 · ≥0.80 2/5 vs 3/5 · ≥0.82 2/5 vs 1/5(역전; 비반올림 0.81986 → 1/5 vs 1/5 동률). 분포는 중첩(native 표본 2개가 G/C 교환 범위에 들어옴). "
+        f"단백질–DNA 중원자 <b>&lt;2.0 Å 접촉 0/10 모델·0쌍(최소 2.40–2.44 Å)</b> vs AF3 10/10·143쌍(0.38 Å) — <b><code>use_potentials=True</code> 조건이므로 순수 정확도 비교 아님</b>. "
+        f"AF3 비교값(같은 정의): 가닥평균 pair-ipTM 0.070 vs 0.070, 평균 PAE 25.37 vs 25.94 Å, PAE 최소① 13.40 vs 13.70 Å, ② 13.2 vs 13.6 Å, Cα pLDDT 중앙값 73.91 vs 74.89(Boltz-2 41.1 vs 44.4 — query-only MSA와 겹치지만 AF3 내부 MSA 깊이는 미확인이라 MSA 부족만으로 단정하지 않음). "
+        f"“In one query-only Boltz-2 run per DNA sequence, the G/C-exchanged construct showed a higher median strand-averaged pair-ipTM (0.803 vs 0.594) and lower median mean PAE (7.38 vs 14.29 Å) than the native construct. "
+        f"The score distributions overlapped, with two native samples achieving comparably high interface confidence. These observations do not establish differential binding affinity or base-specific recognition.” "
+        f"<b>본 절은 독립적인 구조 검증이 아닌 엔진 선택의 민감도 분석</b>이며, 두 엔진의 계면 신뢰도 결과는 같지 않다.", "abstract"))
+    st.append(P(
         "<b>결론.</b> 정확한 주장은 «<i>E. disa</i>에서 서열 규칙 H→G/N→C가 33/33(중복 제거 24/24)으로 재현되며(상관이며 인과 증명 아님), AF3 75-aa 단편은 "
         "dsDNA와 함께 Cα pLDDT +8.4~+9.7·단백질 내 PAE −13.6 Å의 <b>DNA 연관 예측 구조 변화</b>(예측 신뢰도 상승)를 보이지만 <b>세 번째 염기 종류와 무관</b>하고, "
         "염기 특이 판독이나 canonical register는 이 단편·단일 seed 설계에서 검출되지 않는다»까지다. <b>권고 결론:</b> “<i>E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.</i>” "
@@ -526,13 +546,14 @@ def build_story():
 
     docinfo = [
         ["항목", "값"],
-        ["제목", "Claude Conjecture #135 독립 컴퓨테이션 감사 — Erebia disa Helitron 15-aa 반복 코드와 AF3 15모델: native · G/C 교환 dsDNA vs apo (template-free)"],
+        ["제목", "Claude Conjecture #135 독립 컴퓨테이션 감사 — Erebia disa Helitron 15-aa 반복 코드와 AF3 15모델: native · G/C 교환 dsDNA vs apo (template-free) + v1.2.0 Cross-engine sensitivity analysis (Boltz-2 Scientific 5 vs 5)"],
         ["저자 · ORCID", "Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561"],
         ["버전 · 자원 유형", f"{VERSION} · <b>프리프린트(Preprint)</b> — 컴퓨테이션 기반, 동료심사 전, 습식 실험 없음 · <b>로컬 개정판(미배포)</b> · 저장소 <code>publish/conj135-helitron-15aa-audit/</code>"],
-        ["상태 · DOI", "<b>v1.1.0 로컬 개정판</b>(2026-12-28 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 적용) — <b>원격 미배포(push·Release·tag·Zenodo·새 DOI 없음)</b>. v1.0.0 공개 기록: GitHub Release v1.0.0(id 500604461) · Zenodo record 25711857 · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856. 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [2])"],
+        ["상태 · DOI", "<b>v1.2.0 로컬 개정판</b>(v1.1.0 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 + 2026-12-29 <i>Cross-engine sensitivity analysis</i> — Boltz-2 Scientific 5 vs 5) — <b>원격 미배포(push·Release·tag·Zenodo·새 DOI 없음)</b>. v1.0.0 공개 기록: GitHub Release v1.0.0(id 500604461) · Zenodo record 25711857 · Version DOI 10.5281/zenodo.25711857 · Concept DOI 10.5281/zenodo.25711856. 동반 방법론 프리프린트: DOI 10.5281/zenodo.25705162 (참조 문헌 [2])"],
         ["<b>업데이트</b>", f"<b>업데이트: {UPDATE_TS}</b>"],
-        ["데이터 기준일", "2026-12-28 (KST): Phase 1 공개 스냅샷(16:55 KST) + AF3 3작업 출력 저장(17:19–17:36 KST) + v1.1.0 독립 통계감사"],
+        ["데이터 기준일", "2026-12-29 (KST): Phase 1 공개 스냅샷(12-28 16:55 KST) + AF3 3작업 출력 저장(12-28 17:19–17:36 KST) + v1.1.0 독립 통계감사 + <b>v1.2.0 Boltz-2 Scientific 5 vs 5</b>(12-29 07:58–08:08 KST; 원시 출력 <code>data/boltz2/</code>)"],
         ["독립 감사 (v1.1.0)", "2026-12-28 독립 통계감사: 5 family·7좌표, 33/33 → 중복 제거 <b>24/24</b> (9자리, 27.3%); n_eff 21.35/7.51/4.56/1.56–2.34; Thr7 예외 0건·미검증; 우연 확률 1/40,000 → 길이·G 개수별 배열 교환 <b>p=0.25</b> (공동유전 배제 실패); <i>B. piniaria</i> 미입증(회문·17/33 vs 26/33); 16 vs 14 ORF·4/7 해소"],
+        ["Cross-engine (v1.2.0)", "<b>Cross-engine sensitivity analysis — Boltz-2 Scientific 5 vs 5</b> (boltz-community 2.10.12; Colab Tesla T4; <code>diffusion_samples=5</code>, <code>recycling_steps=5</code>, <code>use_potentials=True</code>, <code>step_scale=1.638</code> [기본 1.5], <code>--seed</code> 미설정, <code>--use_msa_server</code> → <b>query-only 단일서열 MSA(고유 서열 1개)</b>, DNA 서열당 1회 실행; m0–m4는 <code>confidence_score</code> 내림차순 순위 — 대응표본·추론적 p값 없음). 사슬쌍 ipTM 방향 검증: <code>pair_chains_iptm[0][1]</code> = B행×A열(A를 DNA-B 프레임에서 채점), <code>pair_chains_pae[0][1]</code> = A행×B열(DNA-B를 A에 정렬해 채점). 가닥평균 pair-ipTM 중앙값 <b>0.594 (native) vs 0.803 (G/C 교환)</b>; 평균 PAE 중앙값 <b>14.29 vs 7.38 Å</b>; PAE 최소 ① 가닥별 최솟값 평균 <b>7.205 vs 3.155 Å</b>, ② 두 A행 블록 전역 최솟값 <b>7.09 vs 3.06 Å</b>; ipTM 중첩 임계값(3자리 표기값) ≥0.75 2/5 vs 5/5 · ≥0.80 2/5 vs 3/5 · ≥0.82 2/5 vs 1/5(역전; 비반올림 0.81986은 1/5 vs 1/5 동률); <b>&lt;2.0 Å 중원자 접촉 0/10 모델·0쌍, min d 2.40–2.44 Å</b> (AF3 10/10·143쌍, 0.38 Å) — <b><code>use_potentials=True</code> 조건이므로 순수 정확도 비교 아님</b>."],
         ["난제", "Claude Conjecture <b>#135</b> · 버전 2 (2026-12-17T16:20:17Z) · <b>conjecture (Open)</b> · <code>content_sha256 9bfca3e5…c69c95</code> · 관련 133, 23, 21, 51"],
         ["대표 단백질", "FamA_1 75-aa unit array (5 × 15 aa; <i>E. disa</i> GCA_964271725.1; ORF <code>OZ186320.1|-|2|5650704|5651738</code>, 1034 aa; array aa 428–502) · pos4 잔기 4 N, 19 H, 34 N, 49 H, 64 H · 코드 예측 3번째 염기(5′→3′) GGCGC"],
         ["대표 DNA", "40-bp dsDNA: 5′ flank <code>GCTGCTCGTG</code> + 20-nt 반복 + 3′ flank <code>TTGATCACCT</code> — native 반복 <code>CTGACTGACTCACTGACTCA</code>(3번째 GGCGC) · G/C 교환 반복 <code>CTCACTCACTGACTCACTGA</code>(3번째 CCGCG) · bottom = reverse complement"],
@@ -546,7 +567,18 @@ def build_story():
 
     verhist = [
         ["버전", "작성일 · 업데이트", "내용"],
-        ["<b>v1.1.0</b>", f"2026-12-28<br/><b>업데이트: {UPDATE_TS}</b>",
+        ["<b>v1.2.0</b>", f"2026-12-29<br/><b>업데이트: {UPDATE_TS}</b>",
+         "<b>로컬 개정판(미배포; push/Release/tag/Zenodo/새 DOI 없음)</b> — v1.1.0 및 v1.0.0 공개 기록(Version DOI 10.5281/zenodo.25711857) 기준. "
+         "<b>보충자료 절 <i>Cross-engine sensitivity analysis</i> 추가</b>: Boltz-2 Scientific 5 vs 5(boltz-community 2.10.12; query-only 단일서열 MSA; "
+         "<code>use_potentials=True</code>; <code>step_scale=1.638</code>; <code>--seed</code> 미설정; m0–m4 신뢰도 순위·추론적 p값 없음). "
+         "원시 <code>confidence_*.json</code>·<code>pae_*.npz</code>·PDB에서 직접 재검산해 <b>pair_chains_iptm / pair_chains_pae 방향 인덱싱</b>을 확정 "
+         "(<code>pair_chains_iptm[0][1]</code> = B행×A열, <code>pair_chains_pae[0][1]</code> = A행×B열; 소스 코드 + 원시 배열 10/10 모델 대조), "
+         "<b>PAE 최소 두 정의 분리</b>(① 가닥별 최솟값 평균 7.205 / 3.155 Å; ② 두 A행 블록 전역 최솟값 7.09 / 3.06 Å), "
+         "가닥평균 pair-ipTM 중앙값 <b>0.594 vs 0.803</b>, 평균 PAE <b>14.29 vs 7.38 Å</b>, <b>&lt;2.0 Å 중원자 접촉 0/10·0쌍(min 2.40–2.44 Å)</b>, "
+         "ipTM 중첩 임계값(≥0.75 2/5 vs 5/5 · ≥0.80 2/5 vs 3/5 · ≥0.82 2/5 vs 1/5 역전) 명시. <code>results/boltz2_sensitivity_v1_2_0.json/.csv</code>, "
+         "<code>data/boltz2/</code>, <code>figures/fig_boltz2_sensitivity.png/.pdf</code>, <code>scripts/analyze_boltz2_sensitivity.py</code>·<code>08_make_fig4_boltz2_sensitivity.py</code> 추가. "
+         "AF3 원시 수치·CSV·그림 1–3·<code>data/phase1/</code>은 동결(변조 없음)."],
+        ["<b>v1.1.0</b>", f"2026-12-28<br/><b>업데이트: 2026-12-28 22:00 KST</b>",
          "<b>로컬 개정판(미배포; push/Release/tag/Zenodo/새 DOI 없음)</b> — v1.0.0 공개 기록(Version DOI 10.5281/zenodo.25711857) 기준. "
          "<b>축 1</b> 2026-12-28 독립 통계감사 반영: 5 family·7좌표(33/33 → 중복 제거 <b>24/24</b>), n_eff 21.35/7.51/4.56/1.56–2.34, "
          "Thr7 예외 0건·미검증(사후 보정 p 0.000025–0.002000), 우연 확률 1/40,000 → 길이·G 개수별 배열 교환 <b>p=0.25</b>(공동유전 배제 실패), "
@@ -891,6 +923,133 @@ def build_story():
     st.append(figure_block(3, "fig3_clash_ranking_pos4_slip.png",
                            "전역 has_clash 플래그 vs 임계치 이하 국소 중첩(A) · ranking_score 역전(B) · pos4 접촉 미끄러짐 지도(C). (그림 파일은 v1.0.0 동결)"))
 
+    # ================= 보충자료 S1 (v1.2.0, Boltz-2) =================
+    st.extend(h1("Ⅲ-S", "보충자료 S1 — Cross-engine sensitivity analysis (Boltz-2 Scientific 5 vs 5; v1.2.0)"))
+    st.append(P(
+        "<b>이 절의 성격.</b> v1.2.0에서 추가한 <b>교차엔진 민감도 분석(Cross-engine sensitivity analysis)</b>이다. 2026-12-29 독립 감사(조건부 GO — 보충자료 수준 편입 승인, 핵심 결론 승격 보류)를 반영해, "
+        "AF3 감사(§3)와 같은 세 서열(A 75-aa FamA_1 배열 · B 40-nt DNA top · C 40-nt DNA bottom)을 두 번째 구조예측 엔진 <b>Boltz-2</b>로 돌린 결과를 원시 출력에서 직접 재검산한 것이다. "
+        "<b>독립적인 구조 검증이 아니며</b>, 엔진 선택에 따른 결과의 강건성·민감도를 보이는 보충자료다. 아래 수치는 모두 <b>탐색적 기술통계</b>이며 추론적 p값은 없다.", "body"))
+    st.extend(h2("S1.1 무엇을 돌렸나 — 파라미터 · 조건"))
+    st.append(P(
+        "<b>엔진·실행</b>: Boltz-2 (boltz-community 2.10.12; boltz2nb 2.1.4; Colab Tesla T4 15.6 GB), 2026-12-29 07:58 KST(G/C 교환; UTC 2026-12-28T22:58:23Z) · 08:08 KST(native; UTC 23:08:39Z). "
+        "사슬 A = FamA_1 75-aa 배열, B/C = 각 40-nt top/bottom 가닥(AF3 입력과 동일; native 반복 <code>CTGACTGACTCACTGACTCA</code> 3번째 GGCGC, G/C 교환 <code>CTCACTCACTGACTCACTGA</code> 3번째 CCGCG). "
+        "<b>Boltz-2 Scientific 프리셋</b>: <code>diffusion_samples=5</code>, <code>recycling_steps=5</code>, <code>sampling_steps=200</code>, <code>step_scale=1.638</code>, <code>max_msa_seqs=8192</code>, "
+        "<code>subsample_msa=True</code>(<code>num_subsampled_msa=1024</code>), <code>msa_pairing_strategy=greedy</code>, <code>max_parallel_samples=5</code>, <code>write_full_pae=True</code>, <code>output_format=pdb</code>, "
+        "<code>--use_msa_server</code>, <code>use_potentials=True</code>; <code>--seed</code> 미설정(Boltz-2 기본값); 템플릿 항목 없음 → <b>DNA 서열당 5모델(5 vs 5)</b>.", "body"))
+    st.append(P(
+        "<b>모든 수치와 함께 반드시 병기하는 조건</b>: (i) <code>step_scale=1.638</code> (Boltz-2 기본 1.5와 다름); (ii) <b><code>use_potentials=True</code></b> — 추론 시물리적 potentials가 개입하므로 아래 <code>&lt;2.0 Å</code> 충돌 결과는 AF3(potentials 없음)와의 <b>순수 정확도 비교로 해석하면 안 된다</b>; "
+        "(iii) <code>--use_msa_server</code>가 단일서열 입력에서 <b>query 서열만 반환</b>(MSA CSV에 동일 query 행 2개 = <b>고유 서열 1개; query-only 단일서열 MSA</b>); (iv) DNA 서열당 1회 실행·명시적 random seed 없음 → 확산 표본 5개는 생물학적 반복이 아님; "
+        "(v) <b>모델 m0–m4는 <code>confidence_score</code> 내림차순 정렬</b>(두 조건 모두 단조 비증가 확인) — 모델 번호는 신뢰도 순위이며 조건 간 대응표본이 아니므로 <b>대응표본 비교·추론적 p값 없음</b>; (vi) Boltz-2 apo 실행 없음 → apo 비교 없음. "
+        "초기 1-샘플 탐색 실행(<code>recycling_steps=3</code>, <code>diffusion_samples=1</code>, <code>use_potentials=False</code>; native 1 + G/C 교환 2회)은 <code>data/boltz2/exploratory_1samp/</code>에 기록만 하고 아래 비교에서 제외했다.", "body"))
+    st.extend(h2("S1.2 방향 인덱싱 검증 — pair_chains_iptm vs pair_chains_pae"))
+    st.append(P(
+        "같은 JSON 안에서 <code>pair_chains_iptm</code>과 <code>pair_chains_pae</code>의 인덱스 관습이 <b>서로 반대</b>다. Boltz-community 2.10.12(<code>src/boltz/model/layers/confidence_utils.py</code>)의 <code>compute_ptms</code>는 사슬쌍 마스크를 "
+        "<code>(asym_id[:, None, :] == idx1) * (asym_id[:, :, None] == idx2)</code> — <b>열 = chain idx1, 행 = chain idx2</b> — 로 만들고, PAE 행렬은 <b>행 = 정렬 기준(aligned) 토큰, 열 = 채점(scored) 토큰</b>이다. "
+        "따라서 <b><code>pair_chains_iptm[0][1]</code>은 내부적으로 B행 × A열 = DNA 사슬 B 프레임에서 채점한 단백질 A의 iPTM</b>이다. 반면 <code>compute_pae_summaries</code>는 "
+        "<code>(asym_id.unsqueeze(-1) == idx1)</code>[행] × <code>(asym_id.unsqueeze(-2) == idx2)</code>[열]이므로 <b><code>pair_chains_pae[0][1]</code>은 A행 × B열 = 단백질 A에 정렬했을 때 DNA B의 접촉가중 평균 PAE</b>(통상적인 A→B PAE 방향)다. "
+        "즉 같은 <code>[0][1]</code> 항목이 두 행렬에서 서로 반대 정렬 프레임을 가리킨다.", "body"))
+    st.append(P(
+        f"<b>원시 배열 재검산(10모델 전수)</b>: (a) PAE 행렬에서 Boltz <code>tm_function</code>과 같은 d0 = 1.24·(155−15)<sup>1/3</sup>−1.8 = 4.6387로 계산한 순서형 iPTM 근사값은 "
+        f"B/C행×A열이 A행×B/C열보다 <b>10/10 모델</b>에서 크며, 이는 <code>pair_chains_iptm[0][1] &gt; [1][0]</code> 및 <code>[0][2] &gt; [2][0]</code>와 <b>10/10 모델</b>에서 같은 순서다 "
+        f"(기대값 PAE로 계산하면 절대 iPTM은 낮게 나오므로 방향 판별에만 사용). (b) 구조 기반 접촉 프록시(잔기–뉴클레오타이드 중원자 거리 &lt;8 Å)로 재계산한 접촉가중 평균 PAE는 A행 블록과 <b>10/10 모델</b>에서 일치한다 "
+        f"(직접 A행 배정 평균 |Δ| = {B2DV['empirical_pae_contact_proxy']['mean_abs_diff_if_direct']:.2f} Å vs 전치 배정 {B2DV['empirical_pae_contact_proxy']['mean_abs_diff_if_transposed']:.2f} Å). "
+        "아래 표기의 내부 프레임: <b>가닥평균 pair-ipTM</b> = <code>pair_chains_iptm[0][1]</code>·<code>[0][2]</code> 평균(DNA B/C 프레임에서 채점한 단백질 A); "
+        "<b>평균 PAE</b> = A행 블록 <code>pae[A→B]</code>·<code>pae[A→C]</code> 평균(단백질 A에 정렬해 DNA를 채점); PAE 최솟값도 같은 A행 블록을 쓴다.", "body"))
+    st.extend(h2("S1.3 모델별 결과·요약 통계 (Boltz-2 Scientific 5 vs 5)"))
+    st.append(P(
+        f"조건별 5모델 중앙값(범위는 표 S1-1): <b>가닥평균 pair-ipTM</b> native <b>{B2S['native']['strand_avg_pair_iptm']['median']:.3f}</b> ({B2S['native']['strand_avg_pair_iptm']['min']:.3f}–{B2S['native']['strand_avg_pair_iptm']['max']:.3f}) vs G/C 교환 <b>{B2S['gcex']['strand_avg_pair_iptm']['median']:.3f}</b> ({B2S['gcex']['strand_avg_pair_iptm']['min']:.3f}–{B2S['gcex']['strand_avg_pair_iptm']['max']:.3f}); "
+        f"<b>평균 PAE(A행 블록)</b> <b>{B2S['native']['mean_pae_A_rows']['median']:.2f} Å</b> ({B2S['native']['mean_pae_A_rows']['min']:.2f}–{B2S['native']['mean_pae_A_rows']['max']:.2f}) vs <b>{B2S['gcex']['mean_pae_A_rows']['median']:.2f} Å</b> ({B2S['gcex']['mean_pae_A_rows']['min']:.2f}–{B2S['gcex']['mean_pae_A_rows']['max']:.2f}).", "body"))
+    st.append(P(
+        f"<b>PAE 최솟값 — 두 정의를 분리 표기</b>: ① <b>가닥별 최솟값 산술평균</b>(모델별 <code>min pae[A→B]</code>와 <code>min pae[A→C]</code>의 평균)의 중앙값 <b>{B2S['native']['pae_min_strand_avg']['median']:.3f} Å vs {B2S['gcex']['pae_min_strand_avg']['median']:.3f} Å</b>; "
+        f"② <b>두 A행 블록 전체(<code>pae[A→B] ∪ pae[A→C]</code>) 전역 최솟값</b>의 중앙값 <b>{B2S['native']['pae_min_block_global']['median']:.2f} Å vs {B2S['gcex']['pae_min_block_global']['median']:.2f} Å</b>. "
+        f"(반대 방향 <code>pae[B→A]</code>·<code>pae[C→A]</code>까지 합친 4블록 합집합은 {B2S['native']['pae_min_four_block_global']['median']:.2f} vs {B2S['gcex']['pae_min_four_block_global']['median']:.2f} Å.)", "body"))
+    st.append(P(
+        f"<b>기타(중앙값)</b>: 단백질 평균 Cα pLDDT <b>{B2S['native']['plddt_CA_mean']['median']:.1f}</b> (native; {B2S['native']['plddt_CA_mean']['min']:.1f}–{B2S['native']['plddt_CA_mean']['max']:.1f}) vs <b>{B2S['gcex']['plddt_CA_mean']['median']:.1f}</b> (G/C 교환; {B2S['gcex']['plddt_CA_mean']['min']:.1f}–{B2S['gcex']['plddt_CA_mean']['max']:.1f}); "
+        f"<code>confidence_score</code> {B2S['native']['confidence_score']['median']:.3f} vs {B2S['gcex']['confidence_score']['median']:.3f}; "
+        f"<b>단백질–DNA 중원자 &lt;2.0 Å 접촉: 0/10 모델·0쌍</b>(최소 거리 <b>{B2CE['boltz2_clash_pooled']['min_dist'][0]:.2f}–{B2CE['boltz2_clash_pooled']['min_dist'][1]:.2f} Å</b>; native {B2CE['boltz2']['native']['min_dist_range'][0]:.2f}–{B2CE['boltz2']['native']['min_dist_range'][1]:.2f}, G/C 교환 {B2CE['boltz2']['gcex']['min_dist_range'][0]:.2f}–{B2CE['boltz2']['gcex']['min_dist_range'][1]:.2f}); "
+        f"2.0–3.5 Å 접촉 {B2S['native']['contacts_2_3p5']['median']:.0f} vs {B2S['gcex']['contacts_2_3p5']['median']:.0f}; &lt;4.0 Å 쌍 {B2S['native']['contacts_lt4']['median']:.0f} vs {B2S['gcex']['contacts_lt4']['median']:.0f}. "
+        f"반대 방향(<code>pair_chains_iptm[1][0]</code>·<code>[2][0]</code>) 중앙값은 {B2S['native']['reverse_strand_avg_pair_iptm']['median']:.3f} vs {B2S['gcex']['reverse_strand_avg_pair_iptm']['median']:.3f}이며 CSV/JSON에 양쪽 모두 기록했다.", "body"))
+    t_b2 = [["조건", "m", "conf", "pTM", "ipTM", "가닥평균\npair-ipTM", "평균 PAE\n(Å)", "PAE 최소①\n(Å)", "PAE 최소②\n(Å)", "Cα\npLDDT", "<2 Å", "2–3.5 Å", "<4 Å", "min d\n(Å)", "PAE A→B\n평균 (Å)", "PAE A→C\n평균 (Å)"]]
+    for r in B2M:
+        t_b2.append([r["short"], str(r["model"]), f"{r['confidence_score']:.3f}", f"{r['ptm']:.3f}", f"{r['iptm']:.3f}",
+                     f"{r['strand_avg_pair_iptm']:.3f}", f"{r['mean_pae_A_rows']:.2f}", f"{r['pae_min_strand_avg']:.3f}",
+                     f"{r['pae_min_block_global']:.2f}", f"{r['plddt_CA_mean']:.1f}", str(r["contacts_lt2"]),
+                     str(r["contacts_2_3p5"]), str(r["contacts_lt4"]), f"{r['min_prot_dna_dist']:.2f}",
+                     f"{r['mean_pae_A_to_B']:.2f}", f"{r['mean_pae_A_to_C']:.2f}"])
+    st.extend(table_split("S1-1", "Boltz-2 Scientific 5 vs 5 모델별 값 (B2-N = native, B2-G = G/C 교환; m = confidence_score 순위; data/boltz2/에서 재계산)",
+                          make_table(t_b2, [21, 12, 25, 24, 24, 32, 28, 29, 29, 24, 18, 25, 20, 24, 28, 28], font_size=5.6, leading=7.4)))
+    st.append(Spacer(1, 4))
+    st.extend(h2("S1.4 분포 중첩 — 중첩 임계값과 고신뢰 native 표본 2개"))
+    st.append(P(
+        "신뢰도 순위로 정렬한 가닥평균 pair-ipTM(3자리 표기)은 native 0.820, 0.835, 0.594, 0.588, 0.521; G/C 교환 0.841, 0.810, 0.803, 0.784, 0.765이다. "
+        "<b>native 표본 2개(m0 0.8199, m1 0.8349)가 G/C 교환 분포(0.7646–0.8409) 안에 들어와</b> 교환군 5개 중 3개보다 높다. "
+        "중첩 임계값별 개수(가닥평균 pair-ipTM, 3자리 표기값 기준): <b>≥0.75 → 2/5 vs 5/5 · ≥0.80 → 2/5 vs 3/5 · ≥0.82 → 2/5 vs 1/5(순서 역전)</b>. "
+        "단 비반올림 값(0.81986)으로 판정하면 ≥0.82는 1/5 vs 1/5(동률)이고, 두 가닥 값의 모델별 최댓값을 쓰면 2/5 vs 1/5다. "
+        "따라서 중앙값 차이는 주로 <b>native의 낮은 점수 표본 3개(m2–m4)</b>에서 나오며, 두 분포의 위쪽 끝 사이에 간극이 있는 것은 아니다. "
+        "이것은 한 번의 실행에서 나타난 <b>신뢰도 점수의 이질성</b>으로만 기술하며, 어떤 물리적 결합 상태나 확률도 여기서 추론하지 않는다.", "body"))
+    th3 = B2TH["rounded_3dp_as_tabulated"]
+    t_th = [["임계값 (가닥평균 pair-ipTM)", "native", "G/C 교환", "비고"],
+            ["≥0.75", f"{th3['ge_0.75']['native_n']}/5", f"{th3['ge_0.75']['gcex_n']}/5", "native m0·m1"],
+            ["≥0.80", f"{th3['ge_0.80']['native_n']}/5", f"{th3['ge_0.80']['gcex_n']}/5", "native m0·m1 / G/C m0·m2·m4"],
+            ["≥0.82 (3자리 표기값)", f"{th3['ge_0.82']['native_n']}/5", f"{th3['ge_0.82']['gcex_n']}/5", "순서 역전"],
+            ["≥0.82 (비반올림 0.81986)", "1/5", "1/5", "동률(m1 vs m0)"]]
+    st.extend(table_split("S1-2", "ipTM 중첩 임계값 분포 (Boltz-2 Scientific 5 vs 5; 추론적 검정 아님)",
+                          make_table(t_th, [150, 70, 70, 173], font_size=6.2, leading=8.3)))
+    st.append(P(
+        "<b>권고 영문 문장(원문 그대로)</b>: “In one query-only Boltz-2 run per DNA sequence, the G/C-exchanged construct showed a higher median strand-averaged pair-ipTM (0.803 vs 0.594) "
+        "and lower median mean PAE (7.38 vs 14.29 Å) than the native construct. The score distributions overlapped, with two native samples achieving comparably high interface confidence. "
+        "These observations do not establish differential binding affinity or base-specific recognition.”", "body"))
+    st.append(P(
+        "<b>한국어 해석</b>: 단일서열 조건의 Boltz-2 예측에서 G/C 교환군은 native보다 높은 사슬쌍 ipTM 중앙값과 낮은 평균 PAE 중앙값을 나타냈다. "
+        "두 조건의 점수 분포는 중첩되었으며 native에서도 두 모델이 유사하게 높은 인터페이스 신뢰도를 나타냈다. 이러한 관찰만으로 결합 친화도의 차이나 염기 특이적 인식을 확립할 수 없다.", "body"))
+    st.extend(h2("S1.5 AF3 감사와의 교차 비교 (같은 정의로 재계산)"))
+    st.append(P(
+        "변경하지 않은 AF3 원시 <code>full_data</code> PAE 행렬로 같은 양을 재계산했다(표 S1-3). AF3 가닥평균 pair-ipTM 중앙값은 native·G/C 교환 모두 "
+        f"{B2CE['af3']['native']['strand_avg_pair_iptm']['median']:.3f}(범위 {B2CE['af3']['native']['strand_avg_pair_iptm']['min']:.2f}–{B2CE['af3']['native']['strand_avg_pair_iptm']['max']:.2f}; ≥0.75 0/5), "
+        f"평균 PAE(A행 블록) {B2CE['af3']['native']['mean_pae_A_rows']['median']:.2f} vs {B2CE['af3']['gcex']['mean_pae_A_rows']['median']:.2f} Å, "
+        f"PAE 최소① {B2CE['af3']['native']['pae_min_strand_avg']['median']:.2f} vs {B2CE['af3']['gcex']['pae_min_strand_avg']['median']:.2f} Å · ② {B2CE['af3']['native']['pae_min_block_global']['median']:.1f} vs {B2CE['af3']['gcex']['pae_min_block_global']['median']:.1f} Å, "
+        f"Cα pLDDT 중앙값 {B2CE['af3']['native']['plddt_CA']['median']:.2f} vs {B2CE['af3']['gcex']['plddt_CA']['median']:.2f}이다.", "body"))
+    st.append(P(
+        f"<b>&lt;2.0 Å 중원자 접촉</b>: AF3 <b>10/10 모델·{B2CE['af3_clash_pooled']['total_sub2_pairs']}쌍</b> ({B2CE['af3_clash_pooled']['total_sub15_pairs']}쌍 &lt;1.5 Å; 최소 {B2CE['af3_clash_pooled']['min_dist'][0]:.2f} Å; native {B2CE['af3']['native']['sub2_pairs_total']}쌍, G/C 교환 {B2CE['af3']['gcex']['sub2_pairs_total']}쌍) "
+        f"vs Boltz-2 <b>0/10 모델·0쌍</b>(최소 {B2CE['boltz2_clash_pooled']['min_dist'][0]:.2f}–{B2CE['boltz2_clash_pooled']['min_dist'][1]:.2f} Å). "
+        "<b>단, Boltz-2는 <code>use_potentials=True</code>로 돌렸고 AF3는 아니므로 이 차이를 두 엔진의 순수 정확도 비교로 해석하면 안 된다.</b>", "body"))
+    st.append(P(
+        "두 엔진은 계면 신뢰도 요약의 방향과 크기가 다르다: AF3에서는 native와 G/C 교환이 31개 비교 지표에서 분리되지 않았으나(pair-ipTM 0.06–0.08), "
+        "이번 Boltz-2 단일서열 실행(DNA 서열당 1회)에서는 G/C 교환군의 중앙값이 더 높다. Boltz-2 모델의 절대 pLDDT(Cα 39.5–45.0 vs AF3 72.4–75.3)가 매우 낮은 것은 "
+        "query-only 단일서열 MSA 조건과 겹치지만, AlphaFold Server가 실제 사용한 내부 MSA 깊이는 이 감사에서 확인되지 않았으므로(내보낸 AF3 a3m에는 paired 445행·unpaired 1013행) "
+        "pLDDT 격차를 MSA 부족만으로 단정하지 않는다 — 엔진 보정 차이도 기여할 수 있다. 국소 pLDDT와 사슬 간 ipTM은 서로 다른 양이며 논리적 충돌 없이 공존할 수 있다. "
+        "두 엔진이 이 점에서 다르므로 이 절은 <b>엔진 선택의 민감도 분석</b>이며, 독립적인 구조 검증도 아니고 두 엔진이 동일한 구조적 결론에 이른다는 뜻도 아니다.", "body"))
+    ce = B2CE
+    t_ce = [["지표 (같은 정의로 재계산)", "AF3\nnative", "AF3\nG/C 교환", "Boltz-2\nnative", "Boltz-2\nG/C 교환"]]
+    t_ce.append(["가닥평균 pair-ipTM 중앙값", f"{ce['af3']['native']['strand_avg_pair_iptm']['median']:.3f}", f"{ce['af3']['gcex']['strand_avg_pair_iptm']['median']:.3f}",
+                 f"{ce['boltz2']['native']['strand_avg_pair_iptm']['median']:.3f}", f"{ce['boltz2']['gcex']['strand_avg_pair_iptm']['median']:.3f}"])
+    t_ce.append(["평균 PAE (A행 블록), Å", f"{ce['af3']['native']['mean_pae_A_rows']['median']:.2f}", f"{ce['af3']['gcex']['mean_pae_A_rows']['median']:.2f}",
+                 f"{ce['boltz2']['native']['mean_pae_A_rows']['median']:.2f}", f"{ce['boltz2']['gcex']['mean_pae_A_rows']['median']:.2f}"])
+    t_ce.append(["PAE 최소① 가닥별 최솟값 평균, Å", f"{ce['af3']['native']['pae_min_strand_avg']['median']:.2f}", f"{ce['af3']['gcex']['pae_min_strand_avg']['median']:.2f}",
+                 f"{ce['boltz2']['native']['pae_min_strand_avg']['median']:.3f}", f"{ce['boltz2']['gcex']['pae_min_strand_avg']['median']:.3f}"])
+    t_ce.append(["PAE 최소② A행 블록 전역 최솟값, Å", f"{ce['af3']['native']['pae_min_block_global']['median']:.1f}", f"{ce['af3']['gcex']['pae_min_block_global']['median']:.1f}",
+                 f"{ce['boltz2']['native']['pae_min_block_global']['median']:.2f}", f"{ce['boltz2']['gcex']['pae_min_block_global']['median']:.2f}"])
+    t_ce.append(["Cα pLDDT 중앙값", f"{ce['af3']['native']['plddt_CA']['median']:.2f}", f"{ce['af3']['gcex']['plddt_CA']['median']:.2f}",
+                 f"{ce['boltz2']['native']['plddt_CA']['median']:.1f}", f"{ce['boltz2']['gcex']['plddt_CA']['median']:.1f}"])
+    t_ce.append(["&lt;2.0 Å 접촉 모델 / 쌍", f"{ce['af3']['native']['n_models_min_lt2']}/5 · {ce['af3']['native']['sub2_pairs_total']}쌍",
+                 f"{ce['af3']['gcex']['n_models_min_lt2']}/5 · {ce['af3']['gcex']['sub2_pairs_total']}쌍",
+                 f"{ce['boltz2']['native']['n_models_min_lt2']}/5 · {ce['boltz2']['native']['sub2_pairs_total']}쌍",
+                 f"{ce['boltz2']['gcex']['n_models_min_lt2']}/5 · {ce['boltz2']['gcex']['sub2_pairs_total']}쌍"])
+    t_ce.append(["최소 중원자 거리 범위, Å", f"{ce['af3']['native']['min_dist_range'][0]:.2f}–{ce['af3']['native']['min_dist_range'][1]:.2f}",
+                 f"{ce['af3']['gcex']['min_dist_range'][0]:.2f}–{ce['af3']['gcex']['min_dist_range'][1]:.2f}",
+                 f"{ce['boltz2']['native']['min_dist_range'][0]:.2f}–{ce['boltz2']['native']['min_dist_range'][1]:.2f}",
+                 f"{ce['boltz2']['gcex']['min_dist_range'][0]:.2f}–{ce['boltz2']['gcex']['min_dist_range'][1]:.2f}"])
+    st.extend(table_split("S1-3", "AF3 vs Boltz-2 — 같은 정의로 재계산한 교차 비교 (AF3는 potentials 없음; Boltz-2는 use_potentials=True — &lt;2 Å 비교는 순수 정확도 비교 아님)",
+                          make_table(t_ce, [160, 78, 78, 78, 78], font_size=6.2, leading=8.3)))
+    st.append(Spacer(1, 4))
+    st.extend(h2("S1.6 이 관찰이 확립하지 않는 것 · 추가 대조 권고"))
+    st.append(P(
+        "이 관찰은 결합 친화도의 차이나 염기 특이적 인식을 확립하지 않는다. G/C 교환 구성이 더 유리하다거나, 결합이 더 강하다거나, 어떤 결합확률이나 자유에너지 상의 안정성이 있다는 뜻이 아니며, "
+        "점수 이질성에서 두 가지 물리적 결합 상태를 추론하지 않는다. 또한 #135 가설에 대한 반박도 아니다(친화도 측정 없음; 75-aa 단편; 서열당 1회 실행; apo 실행 없음; seed 반복 없음). "
+        "2026-12-29 독립 감사가 권고한 미실행 대조: 독립 random seed 반복(재현성 주장 시 최상 우선), Boltz-2 apo(이 엔진에서 DNA 연관 주장 시 필요), AT-only(낮은 우선순위).", "body"))
+    st.append(figure_block(4, "fig_boltz2_sensitivity.png",
+                           "Cross-engine sensitivity analysis — (A) AF3 vs Boltz-2 가닥평균 pair-ipTM과 중첩 임계값 · (B) 평균 PAE(A행 블록) · (C) PAE 최소 두 정의 · (D) &lt;2.0 Å 중원자 접촉(AF3 10/10·143쌍 vs Boltz-2 0/10·0쌍; use_potentials=True 조건)."))
+
     # ================= Ⅳ. 논의 =================
     st.extend(h1("Ⅳ", "논의와 정직한 해석"))
     st.append(P(
@@ -915,6 +1074,13 @@ def build_story():
         "DNA 없는 apo m0(0.45)에서 가장 높다 — 공식 산식 <code>0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash</code>상 예상되는 순위–계면 지표 불일치(알고리즘 결함 아님)다. "
         "(iii) 조성·구조만 같은 염기 교환 대조 없이 DNA 연관 예측 구조 변화만 보았다면 오도되었을 것이다 — G/C 교환 대조도 같은 크기의 예측 신뢰도 상승을 보인다. "
         "(iv) <code>useStructureTemplate: false</code>는 추론 시 템플릿 차단일 뿐 MSA·학습 기억은 유지된다.", "body"))
+    st.append(P(
+        "6. <b>교차엔진 민감도(v1.2.0, Boltz-2 Scientific 5 vs 5; 보충자료 S1).</b> 같은 세 서열에서 Boltz-2 Scientific 실행(query-only MSA, DNA 서열당 5 확산 표본, "
+        "<code>use_potentials=True</code>, <code>step_scale=1.638</code>, confidence 순위 모델, seed 미설정)은 G/C 교환 구성에 대해 더 높은 가닥평균 pair-ipTM 중앙값(0.803 vs 0.594)과 "
+        "더 낮은 평균 PAE 중앙값(7.38 vs 14.29 Å)을 보였고, &lt;2.0 Å 접촉은 0/10 모델(최소 2.40–2.44 Å)이었다. 그러나 점수 분포는 중첩하고(native 표본 2개가 G/C 교환 범위에 들어옴), "
+        "중첩 임계값별 개수는 임계값에 따라 달라지며(≥0.75 2/5 vs 5/5; ≥0.80 2/5 vs 3/5; 3자리 표기값 ≥0.82 2/5 vs 1/5 — 비반올림은 1/5 vs 1/5 동률), "
+        "같은 JSON 안에서 <code>pair_chains_iptm</code>과 <code>pair_chains_pae</code>의 인덱스 방향이 반대다(원시 배열과 v2.10.12 소스로 검증; §S1.2). "
+        "따라서 엔진 선택이 AF3(native·G/C 교환 분리 안 됨)와 다른 계면 신뢰도 결과를 낳는다 — 엔진 선택의 민감도 분석이며, 독립적인 구조 검증도 아니고 결합 친화도 차이나 염기 특이적 인식을 확립하지 않는다.", "body"))
 
     # ================= Ⅴ. 한계 =================
     st.extend(h1("Ⅴ", "한계와 자기반증"))
@@ -929,7 +1095,9 @@ def build_story():
         "8. <b>계통 비독립·유효 표본 수:</b> A·B 동일 사본 9/33(27.3%) 제거 후 24/24(5 family); n_eff 21.35/7.51/4.56/1.56–2.34; 길이·G 개수별 배열 교환 <b>p=0.25</b>로 공동유전 배제 실패.<br/>"
         "9. <b>Thr7 예외 규칙 미검증:</b> 적용 0건(*E. disa* 33단위, *B. piniaria* 115단위); 사후 보정 p 0.000025–0.002000.<br/>"
         "10. <b>선택 편향 크기 미확정:</b> 초기 16 ORF vs 보고서 14 P-앵커 ORF(비-P-앵커 3-unit 2개 제외), 초기 CT 목록과 최종 DNA 전체 일치 4/7; 원시 JSON 변조 없음.<br/>"
-        "11. 습식 실험 없음; 동료심사 전; <b>v1.1.0 로컬 개정판</b>(v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음). AF3 원시 좌표 재배포 없음.", "body"))
+        "11. 습식 실험 없음; 동료심사 전; <b>v1.2.0 로컬 개정판</b>(v1.1.0 독립 통계감사 + v1.2.0 Cross-engine sensitivity analysis; v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음). AF3 원시 좌표 재배포 없음.<br/>"
+        "12. <b>Boltz-2 교차엔진 민감도(v1.2.0) 한계:</b> DNA 서열당 1회 실행·명시적 random seed 없음(확산 표본 5개, m0–m4 신뢰도 순위 — 대응표본 아님; 추론적 p값 없음); query-only 단일서열 MSA(고유 서열 1개); "
+        "<code>use_potentials=True</code>·<code>step_scale=1.638</code>(기본 1.5); Boltz-2 apo 실행 없음; 독립 seed 반복 없음; AF3–Boltz-2 &lt;2.0 Å 충돌 차이는 potentials 설정이 교란변수; 엔진 간 절대 pLDDT 차이는 크고 AF3의 내부 MSA 깊이는 미확인(내보낸 a3m: paired 445행·unpaired 1013행).", "body"))
 
     # ================= Ⅵ. 재현 =================
     st.extend(h1("Ⅵ", "재현과 파일 목록"))
@@ -937,21 +1105,24 @@ def build_story():
         "<code>cd publish/conj135-helitron-15aa-audit</code><br/>"
         "<code>python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjecture-135</code><br/>"
         "<code>python3 scripts/02_make_fig1_code_matrix.py</code> · <code>03_make_fig2_apo_vs_dna.py</code> · <code>04_make_fig3_clash_ranking_pos4_slip.py</code><br/>"
-        f"<code>CONJ135_UPDATE_TS=\"2026-12-28 22:00 KST\" python3 scripts/05_write_manuscript_md.py</code> · <code>06_build_ko_pdf.py</code><br/>"
+        "<code>python3 scripts/analyze_boltz2_sensitivity.py</code> · <code>08_make_fig4_boltz2_sensitivity.py</code><br/>"
+        f"<code>CONJ135_UPDATE_TS=\"2026-12-29 10:00 KST\" python3 scripts/05_write_manuscript_md.py</code> · <code>06_build_ko_pdf.py</code><br/>"
         "<code>python3 scripts/07_verify_package.py --write-manifest</code>", "body"))
     t_files = [
         ["경로", "내용"],
         ["<code>results/verified_numbers.json</code>", "v1.0.0 동결 — 15모델 전체 값·범위·비교·Δ·clash·ranking 역전·접촉 미끄러짐·염기쌍·Phase 1 재검증"],
         ["<code>results/independent_audit_v1_1_0.json</code>", "v1.1.0 독립 통계감사 수치 (family 좌표·중복 24/24·n_eff·Thr7·우연 확률·대조·<i>B. piniaria</i>·16/14·4/7)"],
+        ["<code>results/boltz2_sensitivity_v1_2_0.json</code> · <code>.csv</code>", "v1.2.0 Cross-engine sensitivity analysis — Boltz-2 Scientific 5 vs 5 모델별·요약 값, 정의, 방향 인덱싱 검증, AF3 비교, 임계값 분포 (data/boltz2/에서 재계산)"],
         ["<code>results/af3_15model_table.csv</code>", "15모델 표"],
         ["<code>results/pos4_contact_slip_map.csv</code>", "50행 pos4 최근접 염기/접촉 표"],
         ["<code>results/per_residue_plddt_min_dist.csv</code>", "75잔기 pLDDT·최소 거리 프로파일"],
         ["<code>results/sha256_manifest.txt</code>", "패키지 전 파일(.git·manifest 제외) SHA-256"],
         ["<code>inputs/</code> · <code>inputs/not_executed/</code>", "실행 3종 JSON + 메타·FASTA · 미실행 3종 JSON + <code>EXECUTION_STATUS.json</code>"],
         ["<code>data/phase1/</code>", "Phase 1 스냅샷 8종 (families, hits, validation, prior audit, summary 등)"],
+        ["<code>data/boltz2/</code>", "v1.2.0 경량 원시 Boltz-2 출력: <code>sci5/</code>(5 vs 5: run_context·status·confidence JSON·PAE/pLDDT NPZ·gzipped PDB·query-only MSA CSV) · <code>exploratory_1samp/</code>(1-샘플 탐색 3회) · README"],
         ["<code>docs/phase1-audit-2026-12-28.md</code>", "Phase 1 감사 보고서 + v1.1.0 부록(16 vs 14 ORF · 4/7 해소)"],
-        ["<code>figures/</code>", "그림 3장 (300 dpi PNG + PDF)"],
-        ["<code>scripts/</code>", "재현·검증 스크립트 7종 + README"],
+        ["<code>figures/</code>", "그림 4장 (300 dpi PNG + PDF; 그림 1–3은 v1.0.0 동결, <code>fig_boltz2_sensitivity</code>는 v1.2.0 추가)"],
+        ["<code>scripts/</code>", "재현·검증 스크립트 9종 + README (<code>analyze_boltz2_sensitivity.py</code>·<code>08_make_fig4_boltz2_sensitivity.py</code>는 v1.2.0 추가)"],
     ]
     st.extend(table_split(13, "패키지 파일 목록", make_table(t_files, [170, 333], font_size=6.3, leading=8.4)))
 
@@ -967,6 +1138,7 @@ def build_story():
         "[7] Yu, B. et al. — Structural basis of DNA recognition by the FMBP-1 STPR domain, Nucleic Acids Res. (2016) (PDB 5D23, 5D2Q, 5D2S).",
         "[8] NCBI Datasets — Erebia disa GCA_964271725.1; Bupalus piniaria GCA_977969895.1.",
         "[9] Pfam — PF14214 Helitron_like_N (Pfam 36.0; Helitron_like_N.hmm).",
+        "[10] Passaro, S., Corso, G., Wohlwend, J. et al. — <i>Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction</i>, bioRxiv, 18 Jun 2025, DOI 10.1101/2025.06.14.659707; Boltz-community 2.10.12 (Novel-Therapeutics/boltz-community, tag v2.10.12, MIT licence).",
     ]
     for r in refs:
         st.append(Paragraph(esc(r).replace("&lt;i&gt;", "<i>").replace("&lt;/i&gt;", "</i>"), S["ref"]))
@@ -1003,6 +1175,8 @@ def build_story():
         ["B12", "Thr7 예외 규칙(Asn→G)", "적용 사례·사후 탐색 보정", "0건(*E. disa* 33단위·*B. piniaria* 115단위); 예외 삭제해도 33/33; 보정 p 0.000025–0.002000", "<b>미검증</b>"],
         ["B13", "<i>B. piniaria</i> 교차종 코드 보존", "회문·원형 이동·5 ORF 합산", "회문 7/10(양방향)=원형 이동 9/10; p=0.2619/0.3000; 5 ORF 합산 17/33 &lt; 역순 19/33 &lt; 무조건 G 26/33 (p=0.4107)", "<b>미입증</b>"],
         ["B14", "내부 재현성(16 vs 14 ORF · 4/7)", "원시 JSON 직접 확인", "16 − 비-P-앵커 3-unit 2 = 14; 4/7 전체 일치; 7/7 단위 절단 차이; 선택 편향 크기 미확정", "<b>해소·미확정</b>"],
+        ["B15", "Boltz-2 교차엔진 민감도 (v1.2.0)", "원시 confidence·PAE·PDB 재계산 (5 vs 5)", "가닥평균 pair-ipTM 0.594 vs 0.803; 평균 PAE 14.29 vs 7.38 Å; PAE 최소① 7.205 vs 3.155 Å · ② 7.09 vs 3.06 Å; 분포 중첩(native 2/5); <2.0 Å 0/10·0쌍 (use_potentials=True)", "<b>민감도 분석(탐색적)</b>"],
+        ["B16", "Boltz-2 결과의 결합 친화도·염기 특이 인식 해석", "조건·설계 검토", "query-only MSA; DNA 서열당 1회·seed 없음; m0–m4 신뢰도 순위; apo 없음; potentials=True — 차이 미확립", "<b>해석 불가·미결</b>"],
     ]
     st.extend(table_split("B1", "주장별 판정표 — 지지/미지지/미결을 분리",
                           make_table(t_verdict, [24, 104, 64, 194, 91], font_size=6.0, leading=8.1)))
@@ -1022,13 +1196,14 @@ def build_story():
         "• <b><code>ranking_score</code> 공식 산식</b> — 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash. apo 우선은 순위–계면 지표 불일치(알고리즘 결함 아님).<br/>"
         "• <b><code>useStructureTemplate: false</code></b> — 추론 시 템플릿 차단(MSA·학습 기억은 유지).<br/>"
         "• <b>n_eff</b> — 계통적 유효 표본 수 민감도(21.35/7.51/4.56/1.56–2.34).<br/>"
+        "• <b>Boltz-2 (v1.2.0)</b> — boltz-community 2.10.12; Scientific 프리셋(<code>diffusion_samples=5</code>, <code>recycling_steps=5</code>, <code>use_potentials=True</code>, <code>step_scale=1.638</code>); <code>--seed</code> 미설정(모델 m0–m4는 <code>confidence_score</code> 순위); query-only 단일서열 MSA. <b>가닥평균 pair-ipTM</b> = <code>pair_chains_iptm[0][1]</code>·<code>[0][2]</code> 평균(B행/C행×A열 — 단백질 A를 DNA 프레임에서 채점); <b>평균 PAE</b> = A행 블록(<code>pae[A→B]</code>·<code>pae[A→C]</code>, DNA를 단백질 A에 정렬해 채점); <b>PAE 최소①</b> = 가닥별 최솟값 평균, <b>②</b> = 두 A행 블록 전역 최솟값.<br/>"
         "• <b>미입증/미확인</b> — <i>B. piniaria</i> 교차종 재현성(회문 7/10, 17/33 vs 26/33), Thr7 예외 규칙, 직접 분자 인식 기전.", "body"))
 
     st.append(Spacer(1, 8))
     st.append(Rule(CONTENT_W, 0.8, RULE, 2, 4, "left"))
     st.append(P(
         f"<i>업데이트: {UPDATE_TS} · {VERSION} 로컬 개정판(미배포; v1.0.0 공개 DOI 10.5281/zenodo.25711857 기준, 새 DOI 없음) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561 · "
-        "AF3 지표는 <code>scripts/01_analyze_af3_15models.py</code>가 <code>results/verified_numbers.json</code>으로, v1.1.0 독립 감사 수치는 <code>results/independent_audit_v1_1_0.json</code>으로 기록.</i>", "note"))
+        "AF3 지표는 <code>scripts/01_analyze_af3_15models.py</code>가 <code>results/verified_numbers.json</code>으로, v1.1.0 독립 감사 수치는 <code>results/independent_audit_v1_1_0.json</code>으로, v1.2.0 Cross-engine sensitivity analysis 수치는 <code>scripts/analyze_boltz2_sensitivity.py</code>가 <code>results/boltz2_sensitivity_v1_2_0.json</code>·<code>.csv</code>로 기록.</i>", "note"))
     return st
 
 

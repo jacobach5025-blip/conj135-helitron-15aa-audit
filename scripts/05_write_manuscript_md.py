@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-# 업데이트: 2026-12-28 22:00 KST
+# 업데이트: 2026-12-29 10:00 KST
 """05_write_manuscript_md.py — writes the English manuscript MANUSCRIPT.md for the #135 audit.
 
 Every number is formatted from results/verified_numbers.json (recomputed by
 scripts/01_analyze_af3_15models.py). v1.1.0 adds the 2026-12-28 independent
 statistical audit (results/independent_audit_v1_1_0.json) and the peer-review
-Major Revision terminology/statistics corrections. Output: MANUSCRIPT.md.
+Major Revision terminology/statistics corrections. v1.2.0 adds the Boltz-2
+cross-engine sensitivity analysis (results/boltz2_sensitivity_v1_2_0.json,
+recomputed from data/boltz2/ by scripts/analyze_boltz2_sensitivity.py).
+Output: MANUSCRIPT.md.
 """
 import os
 import json
@@ -14,8 +17,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG = os.path.dirname(HERE)
 D = json.load(open(os.path.join(PKG, "results", "verified_numbers.json")))
 AUD = json.load(open(os.path.join(PKG, "results", "independent_audit_v1_1_0.json")))
-UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS", "2026-12-28 22:00 KST")
-VERSION = "1.1.0"
+B2 = json.load(open(os.path.join(PKG, "results", "boltz2_sensitivity_v1_2_0.json")))
+B2S = B2["summary"]
+B2CE = B2["cross_engine"]
+B2TH = B2["threshold_counts"]
+B2DV = B2["direction_verification"]
+B2MODELS = B2["models"]
+UPDATE_TS = os.environ.get("CONJ135_UPDATE_TS", "2026-12-29 10:00 KST")
+VERSION = "1.2.0"
 OUT = os.path.join(PKG, "MANUSCRIPT.md")
 
 RM = D["ranges_means"]
@@ -46,6 +55,13 @@ def f2(x):
     return "—" if x is None else f"{x:.2f}"
 
 
+def b2s(cond, key, field="median", fmt="{:.3f}"):
+    v = B2S[cond][key][field]
+    if isinstance(v, str):
+        return v
+    return fmt.format(v)
+
+
 L = []
 A = L.append
 
@@ -54,21 +70,23 @@ def cond_rows(cond):
     return [r for r in M if r["condition"] == cond]
 
 
-A(f"# Independent computational audit of Claude Conjecture #135 — Insect Helitron 15-aa repeat code (*Erebia disa*): a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5′ repeat dsDNA against an apo baseline")
+A(f"# Independent computational audit of Claude Conjecture #135 — Insect Helitron 15-aa repeat code (*Erebia disa*): a three-condition, 15-model AlphaFold 3 template-free test of native vs G/C-exchanged 5′ repeat dsDNA against an apo baseline, with a Boltz-2 cross-engine sensitivity analysis (v1.2.0)")
 A("")
 A(f"**Updated:** {UPDATE_TS} · **업데이트: {UPDATE_TS}** · **Version {VERSION} — local revision (not pushed; no new Release/tag/Zenodo record) of the v1.0.0 preprint** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)**")
 A("")
+A("**Version history — 업데이트 이력:** v1.0.0 (2026-12-28 18:20 KST; public preprint, Version DOI 10.5281/zenodo.25711857) → v1.1.0 (2026-12-28 22:00 KST; local revision — 2026-12-28 independent statistical audit) → **v1.2.0 (업데이트: " + UPDATE_TS + "; local revision — Cross-engine sensitivity analysis: Boltz-2 Scientific 5 vs 5)**. All versions are local-only after v1.0.0; no push, Release, tag, Zenodo record or DOI change.")
+A("")
 A("**Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)")
 A("")
-A("**DOI (v1.0.0 record):** [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); Zenodo record <https://zenodo.org/records/25711857>). This v1.1.0 is a local revision and has no new DOI.")
+A("**DOI (v1.0.0 record):** [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857) (v1.0.0 Version DOI; Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856); Zenodo record <https://zenodo.org/records/25711857>). This v1.2.0 is a local revision and has no new DOI.")
 A("")
-A("**Status:** v1.1.0 local revision of the public preprint — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), v1.0.0 Release (id 500604461); Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). This revision applies the 2026-12-28 independent statistical audit and a peer-review Major Revision terminology/statistics standard; it is not pushed and creates no new Release, tag, Zenodo record or DOI. The numeric AF3 build artifacts (`results/verified_numbers.json`, CSV files, figures) and `data/phase1/` snapshots are unchanged from v1.0.0; the v1.1.0 audit numbers are in `results/independent_audit_v1_1_0.json`.")
+A("**Status:** v1.2.0 local revision of the public preprint — GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit), v1.0.0 Release (id 500604461); Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). v1.1.0 applied the 2026-12-28 independent statistical audit and a peer-review Major Revision terminology/statistics standard; **v1.2.0 adds the supplementary section `Cross-engine sensitivity analysis` (Boltz-2 Scientific, 5 vs 5 models)** applying the 2026-12-29 independent audit (conditional GO; supplementary-material level only). Neither revision is pushed and neither creates a new Release, tag, Zenodo record or DOI. The numeric AF3 build artifacts (`results/verified_numbers.json`, CSV files, figures 1–3) and `data/phase1/` snapshots are unchanged from v1.0.0; the v1.1.0 audit numbers are in `results/independent_audit_v1_1_0.json`; the v1.2.0 Boltz-2 numbers are in `results/boltz2_sensitivity_v1_2_0.json` and `.csv` (recomputed from the lightweight raw outputs in `data/boltz2/`).")
 A("")
 A("**Companion methodology preprint:** Gilboda (@gilboda1), Ph.D. — *Independent Computational Auditing of AI-Generated Biological Conjectures: A 13-Preprint Protocol, Failure-Mode Taxonomy, and Corpus*, v1.0.0, 2026-12-28, DOI [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162).")
 A("")
-A("**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/verified_numbers.json` (v1.0.0 AF3 build, frozen) · `results/independent_audit_v1_1_0.json` (v1.1.0 audit) · **Figures:** `figures/fig1_code_matrix_33of33.{png,pdf}`, `figures/fig2_apo_vs_dna_15models.{png,pdf}`, `figures/fig3_clash_ranking_pos4_slip.{png,pdf}`")
+A("**Audit notice:** `NOTICE.md` · **Korean PDF:** `MANUSCRIPT_KO.pdf` · **Machine-readable numbers:** `results/verified_numbers.json` (v1.0.0 AF3 build, frozen) · `results/independent_audit_v1_1_0.json` (v1.1.0 audit) · `results/boltz2_sensitivity_v1_2_0.json` + `.csv` (v1.2.0 Boltz-2 cross-engine sensitivity analysis) · **Figures:** `figures/fig1_code_matrix_33of33.{png,pdf}`, `figures/fig2_apo_vs_dna_15models.{png,pdf}`, `figures/fig3_clash_ranking_pos4_slip.{png,pdf}`, `figures/fig_boltz2_sensitivity.{png,pdf}` (v1.2.0)")
 A("")
-A("> AlphaFold Server Output Terms of Use apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.")
+A("> AlphaFold Server Output Terms of Use apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed. Boltz-2 outputs in `data/boltz2/` are predictions of the Boltz-2 model (boltz-community 2.10.12, MIT-licensed code); the packaged files are reduced to confidence/PAE/pLDDT matrices and gzipped PDB coordinates (MSA files, logs and processed caches are not redistributed).")
 A("")
 A("---")
 A("")
@@ -84,7 +102,9 @@ A(f"**Phase 1.** In *E. disa* GCA_964271725.1 (584.06 Mb, no annotation), a 6-fr
 A("")
 A(f"**Phase 2 (3 conditions × 5 models = 15 template-free AF3 models; 1 seed per condition; single-seed pseudo-replicates, exploratory descriptive separation only).** (1) **DNA-associated change in predicted structure:** the protein Cα pLDDT rose from apo {R('apo', 'plddt_protein_CA')} to {R('native', 'plddt_protein_CA')} (native dsDNA, Δ {DV['plddt_protein_CA']['native']:+.2f}) and {R('gcex', 'plddt_protein_CA')} (G/C-exchanged dsDNA, Δ {DV['plddt_protein_CA']['gcex']:+.2f}); the within-protein PAE median fell from {R('apo', 'pae_median_AA', '{:.1f}')} Å to {R('native', 'pae_median_AA', '{:.1f}')} Å and {R('gcex', 'pae_median_AA', '{:.1f}')} Å (Δ {DV['pae_median_AA']['native']:+.2f} / {DV['pae_median_AA']['gcex']:+.2f} Å); pTM rose from {R('apo', 'ptm')} to {R('native', 'ptm')} / {R('gcex', 'ptm')}. In exploratory descriptive terms, all four confidence metrics show sample-level separation of both DNA conditions from apo (5-vs-5; exact permutation probability 1/252 only if the 5 models were exchangeable). (2) **No base-specific readout detected:** native and G/C-exchanged DNA are indistinguishable — chain-pair ipTM A–B/A–C {R('native', 'pair_iptm_A_B')} vs {R('gcex', 'pair_iptm_A_B')}; PAE A→B median {R('native', 'pae_median_A_to_B', '{:.1f}')} vs {R('gcex', 'pae_median_A_to_B', '{:.1f}')} Å; **0 of 31 compared metrics shows complete 5-vs-5 separation (exploratory descriptive)**, and the G/C-exchanged condition even has the slightly higher mean pLDDT (Cα {MN('gcex', 'plddt_protein_CA')} vs {MN('native', 'plddt_protein_CA')}; native higher in 2/25 cross pairs). In the pos4 contact-slip map, the canonical code register (residue 4 ↔ top 29, 19 ↔ 25, 34 ↔ 21, 49 ↔ 17, 64 ↔ 13) is reproduced by 0/10 DNA models; only {SLIP['totals']['n_canonical_contact']}/50 residue–model pairs contact the canonical third-base position (<4 Å), and only {SLIP['totals']['n_code_match_top_strand']}/50 match the code on the top-strand base. (3) **Global clash flag below threshold with local overlaps:** all 15/15 models report `has_clash = 0.0` (AF3 global clash criterion: >50% of a chain or >100 clashing atoms), yet all 10/10 DNA models have protein–DNA heavy-atom pairs <2.0 Å ({CL['total_sub2_pairs']} pairs; {CL['total_sub15_pairs']} <1.5 Å; minimum 0.38 Å; native 2–54 pairs, G/C-exchanged 2–10) — local overlaps below the global clash-flag threshold. (4) **`ranking_score` inversion (ranking–interface-metric mismatch):** the DNA-free apo model m0 scores 0.45, higher than every DNA complex (native max 0.40; G/C-exchanged max 0.37); under the official AF3 formula `0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash` this is an expected ranking–interface-metric mismatch, not an algorithm defect.")
 A("")
-A("**Scope statement.** We do not claim that the code is disproved, that the 33/33 correlation is causal, or that binding was tested. We report what the Phase-1 sequences and the 15 AF3 models actually show: the sequence-level rule is reproducible in *E. disa* (33/33; 24/24 after deduplication) but coinheritance is not excluded; AF3 shows a DNA-associated change in predicted structure of the 75-aa array irrespective of the third-base identity, and no base-specific readout or canonical register is detected in this 75-aa fragment and single-seed design.")
+A("**Cross-engine sensitivity analysis (v1.2.0, supplementary — Boltz-2 Scientific, 5 vs 5; exploratory descriptive, no inferential p-values).** The same three-sequence system (75-aa FamA_1 array + 40-bp native or G/C-exchanged dsDNA) was run on a second engine, Boltz-2 (boltz-community 2.10.12; Colab Tesla T4; Boltz-2 Scientific preset: `diffusion_samples=5`, `recycling_steps=5`, `use_potentials=True`, `step_scale=1.638` [default 1.5]; `--seed` not set; `--use_msa_server` returned a **query-only single-sequence MSA**; one run per DNA sequence). Models m0–m4 are ordered by `confidence_score` (confidence ranks, not paired replicates). With the `pair_chains_iptm` / `pair_chains_pae` index direction verified against the raw arrays and the v2.10.12 source, the **strand-averaged pair-ipTM** (mean of `pair_chains_iptm[0][1]` and `[0][2]`) had median **0.594** (native; 0.521–0.835) vs **0.803** (G/C-exchanged; 0.765–0.841), and **mean PAE** over the two A-row PAE blocks had median **14.29** vs **7.38 Å**. Two **PAE-minimum definitions are kept separate**: ① mean of the two strand-wise minima, median **7.205** vs **3.155 Å**; ② global minimum over the two A-row blocks, median **7.09** vs **3.06 Å**. Nested threshold counts on the 3-dp strand-averaged pair-ipTM: ≥0.75 **2/5 vs 5/5**; ≥0.80 **2/5 vs 3/5**; ≥0.82 **2/5 vs 1/5** (ordering reversed; with the unrounded native m0 value 0.81986 the ≥0.82 count is 1/5 vs 1/5 — a tie). The score distributions overlapped (two native samples reached the G/C-exchanged range). Protein–DNA heavy-atom contacts **<2.0 Å: 0/10 models, 0 pairs** (minimum **2.40–2.44 Å**) vs AF3 10/10 models, 143 pairs (min 0.38 Å) — **not a pure accuracy comparison, because Boltz-2 ran with `use_potentials=True` and AF3 did not**. On the same definitions the AF3 comparison values are: strand-averaged pair-ipTM median 0.070 vs 0.070; mean PAE 25.37 vs 25.94 Å; PAE min ① 13.40 vs 13.70 Å, ② 13.2 vs 13.6 Å; Cα pLDDT median 73.91 vs 74.89 (Boltz-2: 41.1 vs 44.4 — the pLDDT gap coincides with the query-only MSA, but AF3's internal MSA depth is not verified, so it is not attributed to MSA depth alone). *“In one query-only Boltz-2 run per DNA sequence, the G/C-exchanged construct showed a higher median strand-averaged pair-ipTM (0.803 vs 0.594) and lower median mean PAE (7.38 vs 14.29 Å) than the native construct. The score distributions overlapped, with two native samples achieving comparably high interface confidence. These observations do not establish differential binding affinity or base-specific recognition.”* This is an engine-choice sensitivity analysis, not an independent confirmation of structure; the two engines do not give the same interface-confidence outcome.")
+A("")
+A("**Scope statement.** We do not claim that the code is disproved, that the 33/33 correlation is causal, or that binding was tested. We report what the Phase-1 sequences, the 15 AF3 models and the v1.2.0 Boltz-2 sensitivity runs actually show: the sequence-level rule is reproducible in *E. disa* (33/33; 24/24 after deduplication) but coinheritance is not excluded; AF3 shows a DNA-associated change in predicted structure of the 75-aa array irrespective of the third-base identity, with no base-specific readout or canonical register detected in this 75-aa fragment and single-seed design; the Boltz-2 run (query-only MSA, 5 diffusion samples per DNA sequence, potentials enabled, confidence-ranked models) gives higher median interface-confidence scores for the G/C-exchanged construct than for native, with overlapping score distributions — these observations do not establish differential binding affinity or base-specific recognition.")
 A("")
 A("**Recommended conclusion (independent audit, kept verbatim in Korean; English rendering follows).** *E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.* — ’The complete sequence correspondence observed in E. disa greatly exceeded the random expectation from simple base composition alone. However, because of phylogenetic non-independence at the family level and limited cross-species reproducibility, a direct molecular recognition mechanism is not established.’")
 A("")
@@ -365,6 +385,60 @@ A("- Figure 2 — `figures/fig2_apo_vs_dna_15models.png`: apo vs native vs G/C-e
 A("- Figure 3 — `figures/fig3_clash_ranking_pos4_slip.png`: global `has_clash` flag vs local overlaps below the global threshold, `ranking_score` inversion, pos4 contact-slip map. (Figure files are unchanged from v1.0.0.)")
 A("")
 
+# ------------------------------------------------------------------ Supplementary S1 (v1.2.0, Boltz-2)
+A("## Supplementary Section S1. Cross-engine sensitivity analysis — Boltz-2 Scientific 5 vs 5 (v1.2.0; added 2026-12-29)")
+A("")
+A("### S1.1 What was run, and why this is a sensitivity analysis rather than validation")
+A("")
+A("After the AF3 audit (§2–§3), the same three-sequence system was run on a second structure-prediction engine, **Boltz-2** (boltz-community 2.10.12; boltz2nb 2.1.4; Colab Tesla T4, 15.6 GB), on 2026-12-29 07:58 KST (G/C-exchanged; UTC 2026-12-28T22:58:23Z) and 08:08 KST (native; UTC 2026-12-28T23:08:39Z). Chain A is the same 75-aa FamA_1 array, chain B the same 40-nt top strand and chain C the same 40-nt bottom strand as in the AF3 inputs (native repeat `CTGACTGACTCACTGACTCA`, third bases GGCGC; G/C-exchanged repeat `CTCACTCACTGACTCACTGA`, third bases CCGCG). The run is the **Boltz-2 Scientific preset**: `diffusion_samples=5`, `recycling_steps=5`, `sampling_steps=200`, `step_scale=1.638`, `max_msa_seqs=8192`, `subsample_msa=True` (`num_subsampled_msa=1024`), `msa_pairing_strategy=greedy`, `max_parallel_samples=5`, `write_full_pae=True`, `output_format=pdb`, `--use_msa_server`, `use_potentials=True`; `--seed` was not set (Boltz-2 default) and no template entries were given. This yields **5 models per DNA sequence (5 vs 5)**.")
+A("")
+A("**Conditions that must be stated with every number.** (i) `step_scale=1.638`, which differs from the Boltz-2 default of 1.5; (ii) `use_potentials=True` — inference-time potentials are active, so the `<2.0 Å` contact result below is **not a pure accuracy comparison** with AF3 (which had no potentials); (iii) `--use_msa_server` on a single-sequence input returned the query sequence only — the MSA CSV has two identical query rows, i.e. **1 unique sequence; query-only single-sequence MSA**; (iv) one run per DNA sequence with no explicit random seed, so the 5 diffusion samples per run are not biological replicates; (v) **models m0–m4 are ordered by `confidence_score` descending** (monotone non-increasing verified in both conditions): model index is a confidence rank, not a paired replicate across conditions — no paired-sample comparison and **no inferential p-values** are reported; (vi) there is no Boltz-2 apo run, so no apo comparison is made. Earlier exploratory 1-sample runs (`recycling_steps=3`, `diffusion_samples=1`, `use_potentials=False`; native, G/C-exchanged ×2) are archived under `data/boltz2/exploratory_1samp/` for provenance only and are excluded from the comparison.")
+A("")
+A("### S1.2 Index direction — verified against the raw arrays and the v2.10.12 source")
+A("")
+A("`pair_chains_iptm` and `pair_chains_pae` use opposite index conventions in the same JSON file. In Boltz-community 2.10.12 (`src/boltz/model/layers/confidence_utils.py`), `compute_ptms` builds the chain-pair mask as `(asym_id[:, None, :] == idx1) * (asym_id[:, :, None] == idx2)` — columns = chain idx1, rows = chain idx2 — and the PAE matrix has rows = aligned token, columns = scored token. Hence **`pair_chains_iptm[0][1]` is internally rows B × columns A: protein A scored in the frame of DNA chain B**. `compute_pae_summaries` uses `(asym_id.unsqueeze(-1) == idx1)` [rows] × `(asym_id.unsqueeze(-2) == idx2)` [columns], so **`pair_chains_pae[0][1]` is rows A × columns B: contact-weighted mean PAE of DNA B scored when aligned on protein A** (the conventional A→B PAE direction). The same `[0][1]` entry therefore refers to opposite alignment frames in the two matrices.")
+A("")
+A("**Empirical re-check from the raw `pae_*.npz` (all 10 models).** (a) An ordinal iPTM approximation computed from the PAE matrix with the same `tm_function` (N_res = 155 → d0 = 1.24·(155−15)^(1/3)−1.8 = 4.6387) is larger for rows B/C × columns A than for rows A × columns B/C in **10/10 models** — the same ordering as `pair_chains_iptm[0][1] > pair_chains_iptm[1][0]` and `[0][2] > [2][0]` in 10/10 models (computing from expected PAE rather than the full logit distribution underestimates the absolute iPTM and is used for direction only). (b) A contact-weighted mean PAE recomputed with structure-based contact proxies (residue–nucleotide heavy-atom distance <8 Å) matches the A-row block in **10/10 models** (mean |Δ| = " + f"{B2DV['empirical_pae_contact_proxy']['mean_abs_diff_if_direct']:.2f}" + " Å for the direct A-row assignment vs " + f"{B2DV['empirical_pae_contact_proxy']['mean_abs_diff_if_transposed']:.2f}" + " Å for the transposed assignment). All values below are therefore labelled by internal frame: **strand-averaged pair-ipTM** = mean of `pair_chains_iptm[0][1]` and `[0][2]` (protein A scored in the DNA B or C frame); **mean PAE** = mean of the two A-row blocks `pae[A→B]` and `pae[A→C]` (DNA scored when aligned on protein A); the PAE minima use the same A-row blocks.")
+A("")
+A("### S1.3 Per-model results and summary statistics (5 vs 5)")
+A("")
+A(f"Median over the 5 models per condition (ranges in parentheses; Table S1 lists all 10 models; m0–m4 = confidence rank): **strand-averaged pair-ipTM** {b2s('native', 'strand_avg_pair_iptm')} ({B2S['native']['strand_avg_pair_iptm']['min']:.3f}–{B2S['native']['strand_avg_pair_iptm']['max']:.3f}) native vs **{b2s('gcex', 'strand_avg_pair_iptm')}** ({B2S['gcex']['strand_avg_pair_iptm']['min']:.3f}–{B2S['gcex']['strand_avg_pair_iptm']['max']:.3f}) G/C-exchanged; **mean PAE (A-row blocks)** {b2s('native', 'mean_pae_A_rows', fmt='{:.2f}')} Å ({B2S['native']['mean_pae_A_rows']['min']:.2f}–{B2S['native']['mean_pae_A_rows']['max']:.2f}) vs **{b2s('gcex', 'mean_pae_A_rows', fmt='{:.2f}')} Å** ({B2S['gcex']['mean_pae_A_rows']['min']:.2f}–{B2S['gcex']['mean_pae_A_rows']['max']:.2f}).")
+A("")
+A(f"**PAE minima — two separate definitions.** ① strand-wise minima averaged, i.e. per model mean of `min pae[A→B]` and `min pae[A→C]`: median **{b2s('native', 'pae_min_strand_avg')} Å** vs **{b2s('gcex', 'pae_min_strand_avg')} Å**. ② block-global minimum, i.e. per model global minimum over the same two A-row blocks `pae[A→B] ∪ pae[A→C]`: median **{b2s('native', 'pae_min_block_global', fmt='{:.2f}')} Å** vs **{b2s('gcex', 'pae_min_block_global', fmt='{:.2f}')} Å**. (A four-block union that also includes `pae[B→A]` and `pae[C→A]` gives {b2s('native', 'pae_min_four_block_global', fmt='{:.2f}')} vs {b2s('gcex', 'pae_min_four_block_global', fmt='{:.2f}')} Å.)")
+A("")
+A(f"**Other per-model quantities (medians).** Mean protein Cα pLDDT {b2s('native', 'plddt_CA_mean', fmt='{:.1f}')} (native; {B2S['native']['plddt_CA_mean']['min']:.1f}–{B2S['native']['plddt_CA_mean']['max']:.1f}) vs {b2s('gcex', 'plddt_CA_mean', fmt='{:.1f}')} (G/C-exchanged; {B2S['gcex']['plddt_CA_mean']['min']:.1f}–{B2S['gcex']['plddt_CA_mean']['max']:.1f}); `confidence_score` {b2s('native', 'confidence_score')} vs {b2s('gcex', 'confidence_score')}; protein–DNA heavy-atom contacts **<2.0 Å: 0/10 models, 0 pairs** (minimum distance **{B2CE['boltz2_clash_pooled']['min_dist'][0]:.2f}–{B2CE['boltz2_clash_pooled']['min_dist'][1]:.2f} Å**; native {B2CE['boltz2']['native']['min_dist_range'][0]:.2f}–{B2CE['boltz2']['native']['min_dist_range'][1]:.2f}, G/C-exchanged {B2CE['boltz2']['gcex']['min_dist_range'][0]:.2f}–{B2CE['boltz2']['gcex']['min_dist_range'][1]:.2f}); 2.0–3.5 Å contacts median {B2S['native']['contacts_2_3p5']['median']:.0f} vs {B2S['gcex']['contacts_2_3p5']['median']:.0f} (range {B2S['native']['contacts_2_3p5']['min']:.0f}–{B2S['native']['contacts_2_3p5']['max']:.0f} vs {B2S['gcex']['contacts_2_3p5']['min']:.0f}–{B2S['gcex']['contacts_2_3p5']['max']:.0f}); <4.0 Å pairs median {B2S['native']['contacts_lt4']['median']:.0f} vs {B2S['gcex']['contacts_lt4']['median']:.0f}. The reverse-direction entries (`pair_chains_iptm[1][0]`/`[2][0]`; DNA scored in the protein-A frame) have medians {b2s('native', 'reverse_strand_avg_pair_iptm')} vs {b2s('gcex', 'reverse_strand_avg_pair_iptm')}; both conventions are recorded in the CSV/JSON.")
+A("")
+A("**Table S1.** Boltz-2 Scientific 5 vs 5 per-model values (m0–m4 = `confidence_score` rank; all numbers recomputed from `data/boltz2/`).")
+A("")
+A("| Cond | m | conf. | pTM | ipTM | strand-avg pair-ipTM | mean PAE (Å) | PAE min ① (Å) | PAE min ② (Å) | Cα pLDDT | <2 Å | 2–3.5 Å | <4 Å | min d (Å) | PAE A→B mean | PAE A→C mean |")
+A("| :-: | :-: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+for r in B2MODELS:
+    A(f"| {r['short']} | {r['model']} | {r['confidence_score']:.3f} | {r['ptm']:.3f} | {r['iptm']:.3f} | {r['strand_avg_pair_iptm']:.3f} | {r['mean_pae_A_rows']:.2f} | {r['pae_min_strand_avg']:.3f} | {r['pae_min_block_global']:.2f} | {r['plddt_CA_mean']:.1f} | {r['contacts_lt2']} | {r['contacts_2_3p5']} | {r['contacts_lt4']} | {r['min_prot_dna_dist']:.2f} | {r['mean_pae_A_to_B']:.2f} | {r['mean_pae_A_to_C']:.2f} |")
+A("")
+A("### S1.4 The score distributions overlap — nested thresholds and two high-confidence native samples")
+A("")
+A("Ordered by confidence rank (3 dp), native strand-averaged pair-ipTM values are 0.820, 0.835, 0.594, 0.588, 0.521 and G/C-exchanged values are 0.841, 0.810, 0.803, 0.784, 0.765. **Two native samples reach the G/C-exchanged range** (native m0 0.8199 and m1 0.8349 lie within the G/C-exchanged distribution and exceed 3 of its 5 samples). Nested threshold counts on the strand-averaged pair-ipTM (3-dp tabulated values): ≥0.75 **2/5 vs 5/5**; ≥0.80 **2/5 vs 3/5**; ≥0.82 **2/5 vs 1/5** (the ordering reverses; with the unrounded native m0 value 0.81986 the ≥0.82 count is 1/5 vs 1/5 — a tie; using the per-model maximum of the two strand values it is 2/5 vs 1/5). The separation of the medians therefore comes mainly from three low-scoring native samples (m2–m4), not from a gap between the upper ends of the two distributions. We report this only as **score heterogeneity within one run**; no physical state, binding probability or preference is inferred from it.")
+A("")
+A("**Recommended wording (kept verbatim).** *\"In one query-only Boltz-2 run per DNA sequence, the G/C-exchanged construct showed a higher median strand-averaged pair-ipTM (0.803 vs 0.594) and lower median mean PAE (7.38 vs 14.29 Å) than the native construct. The score distributions overlapped, with two native samples achieving comparably high interface confidence. These observations do not establish differential binding affinity or base-specific recognition.\"*")
+A("")
+A("### S1.5 Cross-engine comparison with the AF3 audit (same definitions)")
+A("")
+A(f"The same quantities recomputed from the unchanged raw AF3 `full_data` PAE matrices (v1.0.0 inputs): strand-averaged pair-ipTM median {B2CE['af3']['native']['strand_avg_pair_iptm']['median']:.3f} native vs {B2CE['af3']['gcex']['strand_avg_pair_iptm']['median']:.3f} G/C-exchanged (range {B2CE['af3']['native']['strand_avg_pair_iptm']['min']:.2f}–{B2CE['af3']['native']['strand_avg_pair_iptm']['max']:.2f}; 0/5 models at ≥0.75); mean PAE (A-row blocks) {B2CE['af3']['native']['mean_pae_A_rows']['median']:.2f} vs {B2CE['af3']['gcex']['mean_pae_A_rows']['median']:.2f} Å; PAE minimum ① {B2CE['af3']['native']['pae_min_strand_avg']['median']:.2f} vs {B2CE['af3']['gcex']['pae_min_strand_avg']['median']:.2f} Å and ② {B2CE['af3']['native']['pae_min_block_global']['median']:.1f} vs {B2CE['af3']['gcex']['pae_min_block_global']['median']:.1f} Å; median Cα pLDDT {B2CE['af3']['native']['plddt_CA']['median']:.2f} vs {B2CE['af3']['gcex']['plddt_CA']['median']:.2f}.")
+A("")
+A(f"**`<2.0 Å` heavy-atom contacts:** AF3 **10/10 models, {B2CE['af3_clash_pooled']['total_sub2_pairs']} pairs** ({B2CE['af3_clash_pooled']['total_sub15_pairs']} <1.5 Å; minimum {B2CE['af3_clash_pooled']['min_dist'][0]:.2f} Å; native {B2CE['af3']['native']['sub2_pairs_total']} pairs, G/C-exchanged {B2CE['af3']['gcex']['sub2_pairs_total']} pairs) vs Boltz-2 **0/10 models, 0 pairs** (minimum {B2CE['boltz2_clash_pooled']['min_dist'][0]:.2f}–{B2CE['boltz2_clash_pooled']['min_dist'][1]:.2f} Å). **This difference cannot be read as a pure accuracy comparison** because Boltz-2 ran with `use_potentials=True` and AF3 did not.")
+A("")
+A("The two engines differ in the direction and magnitude of the interface-confidence summaries: in AF3, native and G/C-exchanged are indistinguishable across 31 compared metrics (chain-pair ipTM 0.06–0.08), whereas in this single query-only Boltz-2 run per DNA sequence the G/C-exchanged construct has the higher median interface confidence (§S1.3–S1.4). The very low absolute pLDDT of the Boltz-2 models (Cα 39.5–45.0 vs AF3 72.4–75.3) coincides with the query-only single-sequence MSA; however, the actual internal MSA depth used by AlphaFold Server is not verified here (the exported AF3 a3m contains 445 paired / 1013 unpaired rows), so the pLDDT gap is not attributed to MSA depth alone — engine calibration may also contribute. Low local pLDDT and high inter-chain ipTM are different quantities and may coexist without logical inconsistency. Because the engines disagree in this respect, this section is an **engine-choice sensitivity analysis**; it is not an independent confirmation of structure, and it does not show that the two engines return identical structural conclusions.")
+A("")
+A("### S1.6 What these observations do not establish")
+A("")
+A("They do not establish differential binding affinity or base-specific recognition; they do not imply that the G/C-exchanged construct is preferred, that binding is tighter, a binding probability, or free-energy favorability; they do not imply two physical binding states from score heterogeneity; and they do not refute Conjecture #135 (no affinity measurement; 75-aa fragment; one run per sequence; no apo run; no seed replication). Recommended but not yet run: independent random-seed repeats (highest priority for any reproducibility claim), a Boltz-2 apo run (required for any DNA-associated claim in this engine), and an AT-only control (low priority).")
+A("")
+A("### S1.7 Figure and files")
+A("")
+A("- Figure 4 — `figures/fig_boltz2_sensitivity.{png,pdf}`: (A) strand-averaged pair-ipTM per model for AF3 and Boltz-2 with nested thresholds; (B) mean PAE (A-row blocks); (C) the two PAE-minimum definitions; (D) `<2.0 Å` heavy-atom contacts. (Frozen figures 1–3 are unchanged from v1.0.0.)")
+A("- Machine-readable numbers: `results/boltz2_sensitivity_v1_2_0.json` and `results/boltz2_sensitivity_v1_2_0.csv` (10 models), recomputed from `data/boltz2/` by `scripts/analyze_boltz2_sensitivity.py`; figure by `scripts/08_make_fig4_boltz2_sensitivity.py`.")
+A("")
+
 # ------------------------------------------------------------------ 4 Discussion
 A("## 4. Discussion and honest interpretation")
 A("")
@@ -373,6 +447,7 @@ A("2. **AF3 shows a DNA-associated change in predicted structure of the 75-aa ar
 A("3. **No base-specific readout is detected (exploratory descriptive).** If the code were read as proposed, the native dsDNA should be preferred over the G/C-exchanged dsDNA at the canonical register. Instead: no metric of 31 shows complete 5-vs-5 separation; the G/C-exchanged condition has a slightly higher mean pLDDT; the canonical register is reproduced by 0/10 models; only 2/50 pos4 residue instances contact the canonical third-base position, and the code letters match in 1/50 (native) and 1/50 (G/C-exchanged, via the opposite strand). The peptide sits in the groove with a register that slips and flips polarity among models — consistent with the STPR shape-readout caution (5D23/5D2Q/5D2S), not with base-specific readout in this 75-aa fragment. Interface prediction confidence (chain-pair ipTM 0.06–0.08) is low in both conditions.")
 A("4. **Why this is not a disproof.** The modelled fragment is only 75 aa (5 units); the full FamA_1 ORF is 1034 aa (FamA_2 1863 aa carries a PIF1 helicase domain and the identical array). AF3 was run with a single seed per condition (5 diffusion samples = pseudo-replicates, effective n = 1 per condition; condition and seed effects not separable), and only 3 of 6 designed conditions were executed — the reversed-array, unit-swap and H↔N mutant controls (seeds 135003–135005) were not run. AF3 does not report binding affinity and does not prove or disprove binding; the duplex is short (40 bp, 20-bp repeat array); no wet-lab data exist.")
 A("5. **Methodological findings.** (i) `has_clash = 0.0` uses a global clash criterion (>50% of a chain or >100 clashing atoms) and was returned in 15/15 models although 10/10 DNA models contain sub-2.0 Å protein–DNA heavy-atom overlaps (143 pairs; 53 <1.5 Å; minimum 0.38 Å) — local overlaps below the global clash-flag threshold, so the flag cannot be used as evidence of a clash-free model. (ii) `ranking_score = 0.8·ipTM + 0.2·pTM + 0.5·fraction_disordered − 100·has_clash` was highest for the apo m0 model (0.45), above both DNA complexes — an expected ranking–interface-metric mismatch, not an algorithm defect. (iii) Interpreting a DNA-associated change in predicted structure without a composition- and structure-matched base-exchange control would have been misleading: the G/C-exchanged control shows an equally large change in predicted confidence. (iv) `useStructureTemplate: false` blocks templates only at inference time; MSA and learned memory are retained.")
+A("6. **Cross-engine sensitivity (v1.2.0, Boltz-2 Scientific 5 vs 5; §S1).** On the same three sequences, the Boltz-2 Scientific run (query-only MSA, 5 diffusion samples per DNA sequence, `use_potentials=True`, `step_scale=1.638`, confidence-ranked models, no seed) gave higher median strand-averaged pair-ipTM (0.803 vs 0.594) and lower median mean PAE (7.38 vs 14.29 Å) for the G/C-exchanged construct than for native, and 0/10 models with <2.0 Å contacts (min 2.40–2.44 Å). The score distributions overlapped (two native samples reached the G/C-exchanged range), the nested threshold counts change with the threshold (≥0.75 2/5 vs 5/5; ≥0.80 2/5 vs 3/5; ≥0.82 2/5 vs 1/5 on 3-dp values, tie on the unrounded value), and the `pair_chains_iptm` / `pair_chains_pae` index directions are opposite in the same JSON (verified from raw arrays and v2.10.12 source; §S1.2). The engine therefore changes the interface-confidence outcome relative to AF3 (where native and G/C-exchanged are indistinguishable); this is a sensitivity analysis, not an independent confirmation of structure, and it does not establish differential binding affinity or base-specific recognition.")
 A("")
 
 # ------------------------------------------------------------------ 5 Limitations
@@ -388,7 +463,8 @@ A("7. Prior-audit search is scoped to the named public indexes (GitHub code sear
 A("8. **Phylogenetic non-independence and effective sample size:** 9 of 33 positions (27.3%) are identical A/B copies; after deduplication 24/24 across 5 families remain. n_eff is 21.35 / 7.51 / 4.56 / 1.56–2.34 under increasing correlation assumptions, and the number of independent evolutionary events cannot be fixed from current data. Excluding coinheritance fails (p = 0.25 under length- and G-count-matched full-array swaps; insufficient statistical power).")
 A("9. **Thr7 exception rule unverified:** Asn+Thr7→G is applied 0 times in 33 E. disa units and 115 B. piniaria units; removing it keeps 33/33, but the pre-specified exception itself is unverified (post-hoc adjusted p 0.000025–0.002000 under G/C-fixed search).")
 A("10. **Selection bias undetermined:** the early `array_loci_analysis.json` lists 16 candidate ORFs vs 14 P-anchored array-bearing ORFs in the report (2 non-P-anchored 3-unit candidates excluded), and 4/7 final repeat arrays match the early strict CT[GC]A list verbatim; boundary re-alignment explains this but the full selection history cannot be reconstructed (§2.6.5; `docs/phase1-audit-2026-12-28.md` addendum).")
-A("11. No wet-lab experiments; not peer reviewed; **v1.1.0 local revision** of the public preprint v1.0.0 (Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857); Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)); not pushed, no new Release/tag/Zenodo record/DOI. AF3 output coordinates are not redistributed.")
+A("11. No wet-lab experiments; not peer reviewed; **v1.2.0 local revision** of the public preprint v1.0.0 (Version DOI [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857); Concept DOI [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)); not pushed, no new Release/tag/Zenodo record/DOI. AF3 output coordinates are not redistributed.")
+A("12. **Boltz-2 cross-engine sensitivity (v1.2.0) limitations:** one run per DNA sequence with no explicit random seed (5 diffusion samples per run, models m0–m4 confidence-ranked — not paired replicates; no inferential p-values); query-only single-sequence MSA (1 unique sequence); `use_potentials=True` and `step_scale=1.638` (default 1.5); no Boltz-2 apo run; no independent seed repeats; the AF3 vs Boltz-2 `<2.0 Å` contact difference is confounded by the potentials setting; absolute pLDDT differs strongly between engines and the AF3 internal MSA depth is not verified (exported a3m: 445 paired / 1013 unpaired rows).")
 A("")
 
 # ------------------------------------------------------------------ 6 Reproducibility
@@ -400,8 +476,10 @@ A("python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjectu
 A("python3 scripts/02_make_fig1_code_matrix.py")
 A("python3 scripts/03_make_fig2_apo_vs_dna.py")
 A("python3 scripts/04_make_fig3_clash_ranking_pos4_slip.py")
-A("CONJ135_UPDATE_TS=\"2026-12-28 22:00 KST\" python3 scripts/05_write_manuscript_md.py")
-A("CONJ135_UPDATE_TS=\"2026-12-28 22:00 KST\" python3 scripts/06_build_ko_pdf.py")
+A("python3 scripts/analyze_boltz2_sensitivity.py")
+A("python3 scripts/08_make_fig4_boltz2_sensitivity.py")
+A("CONJ135_UPDATE_TS=\"2026-12-29 10:00 KST\" python3 scripts/05_write_manuscript_md.py")
+A("CONJ135_UPDATE_TS=\"2026-12-29 10:00 KST\" python3 scripts/06_build_ko_pdf.py")
 A("python3 scripts/07_verify_package.py --write-manifest")
 A("```")
 A("")
@@ -409,15 +487,17 @@ A("| Path | Content |")
 A("| --- | --- |")
 A("| `results/verified_numbers.json` | all per-model values, ranges, comparisons, delta-vs-apo, clash analysis, ranking inversion, contact-slip map, base pairing, Phase-1 recheck |")
 A("| `results/independent_audit_v1_1_0.json` | v1.1.0 independent statistical audit numbers (family coordinates, dedup 24/24, n_eff, Thr7 audit, chance models, controls, B. piniaria, reconciliation; raw `data/phase1/` unchanged) |")
+A("| `results/boltz2_sensitivity_v1_2_0.json` · `.csv` | v1.2.0 Cross-engine sensitivity analysis — Boltz-2 Scientific 5 vs 5 per-model and summary values, definitions, index-direction verification, AF3 comparison, threshold counts (recomputed from `data/boltz2/`) |")
 A("| `results/af3_15model_table.csv` | 15-model table |")
 A("| `results/pos4_contact_slip_map.csv` | 50-row pos4 nearest-base/contact table |")
 A("| `results/per_residue_plddt_min_dist.csv` | 75-residue pLDDT / min-distance profile |")
 A("| `results/sha256_manifest.txt` | SHA-256 manifest of every package file (except .git and the manifest) |")
 A("| `inputs/` | 3 executed AF3 JSONs + metadata + FASTA; `inputs/not_executed/` 3 unexecuted JSONs; `inputs/EXECUTION_STATUS.json` |")
 A("| `data/phase1/` | Phase-1 machine-readable snapshots (families, scan hits, validation, prior audit, template circularity, summary) |")
+A("| `data/boltz2/` | v1.2.0 lightweight Boltz-2 raw outputs: `sci5/` (5 vs 5: run_context, status, confidence JSON, PAE/Plddt NPZ, gzipped PDB, query-only MSA CSV) and `exploratory_1samp/` (three 1-sample exploratory runs) + README |")
 A("| `docs/phase1-audit-2026-12-28.md` | Phase-1 audit report + v1.1.0 addendum (16 vs 14 ORF; 4/7 CT-repeat reconciliation) |")
-A("| `figures/` | 3 figures, 300 dpi PNG + PDF |")
-A("| `scripts/` | 7 reproduction/verification scripts + README |")
+A("| `figures/` | 4 figures, 300 dpi PNG + PDF (figures 1–3 frozen from v1.0.0; `fig_boltz2_sensitivity` added in v1.2.0) |")
+A("| `scripts/` | 9 reproduction/verification scripts + README (`analyze_boltz2_sensitivity.py`, `08_make_fig4_boltz2_sensitivity.py` added in v1.2.0) |")
 A("")
 
 # ------------------------------------------------------------------ 7 References
@@ -432,6 +512,7 @@ A("6. Grabundzija, I. et al. — *A Helitron transposon reconstructed from bats 
 A("7. Yu, B. et al. — *Structural basis of DNA recognition by the FMBP-1 STPR domain*, Nucleic Acids Res. (2016) (PDB 5D23, 5D2Q, 5D2S).")
 A("8. NCBI Datasets — *Erebia disa* assembly GCA_964271725.1; *Bupalus piniaria* assembly GCA_977969895.1.")
 A("9. Pfam — PF14214 `Helitron_like_N` (Pfam 36.0, HMM `Helitron_like_N.hmm`).")
+A("10. Passaro, S., Corso, G., Wohlwend, J. et al. — *Boltz-2: Towards Accurate and Efficient Binding Affinity Prediction*, bioRxiv, 18 Jun 2025, DOI [10.1101/2025.06.14.659707](https://doi.org/10.1101/2025.06.14.659707); Boltz-community 2.10.12 (Novel-Therapeutics/boltz-community, tag v2.10.12, MIT licence).")
 A("")
 
 # ------------------------------------------------------------------ Appendix A
@@ -469,7 +550,7 @@ A("- Genome scanned: GCA_964271725.1 (*E. disa*, 584,058,884 bp, 46 sequences, 3
 A("- Phase-1 snapshots in `data/phase1/`: `summary.json`, `GCA_964271725.1_representative_families.json`, `GCA_964271725.1_array_loci_analysis.json`, `GCA_964271725.1_helitron_like_N_hits.json`, `GCA_977969895.1_array_families.json`, `GCA_977969895.1_helitron_like_N_hits.json`, `inputs_validation.json`, `prior_audit_summary.json`.")
 A("- All AF3 numbers in this manuscript are recomputed from local files by `scripts/01_analyze_af3_15models.py` (v1.0.0 build artifacts frozen; see `results/verified_numbers.json` and `results/sha256_manifest.txt`); the 2026-12-28 independent audit numbers are recorded in `results/independent_audit_v1_1_0.json` and were re-derived where structural (dedup 24/24, Thr7 0, reverse/shift controls 15/33, 11/33, 11/33, 16 vs 14, 4/7).")
 A("")
-A(f"*Updated: {UPDATE_TS} · 업데이트: {UPDATE_TS} · Version 1.1.0 · local revision of v1.0.0 published preprint (v1.0.0 Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; no new DOI) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*")
+A(f"*Updated: {UPDATE_TS} · 업데이트: {UPDATE_TS} · Version 1.2.0 · local revision of v1.0.0 published preprint (v1.0.0 Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; no new DOI) · v1.1.0 audit + v1.2.0 Cross-engine sensitivity analysis (Boltz-2 Scientific 5 vs 5) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561*")
 A("")
 
 open(OUT, "w", encoding="utf-8").write("\n".join(L) + "\n")

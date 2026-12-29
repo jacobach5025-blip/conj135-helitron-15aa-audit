@@ -1,16 +1,16 @@
-# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) (v1.1.0 로컬 개정판 — 독립 통계감사·용어 교정; v1.0.0 공개 프리프린트 Zenodo Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)
+# #135 *Erebia disa* Helitron 15-aa 반복 코드 — 독립 컴퓨테이션 프리프린트 패키지: native vs G/C 교환 5′ 반복 dsDNA + apo, AF3 3조건 15모델 (template-free) + v1.2.0 Cross-engine sensitivity analysis (Boltz-2 Scientific 5 vs 5) (v1.2.0 로컬 개정판 — 독립 통계감사·용어 교정·Boltz-2 교차엔진 민감도; v1.0.0 공개 프리프린트 Zenodo Version DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856)
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25711857-brightgreen.svg)](https://doi.org/10.5281/zenodo.25711857)
 [![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25711856-blue.svg)](https://doi.org/10.5281/zenodo.25711856)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0007--7658--6561-A6CE39.svg)](https://orcid.org/0009-0007-7658-6561)
 
-**업데이트: 2026-12-28 22:00 KST** · **Version 1.1.0 — 로컬 개정판(미배포; 새 Release/tag/Zenodo/DOI 없음)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 공개 records DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** (Version DOI) · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)** (v1.0.0 기준; v1.1.0은 로컬 개정판)
+**업데이트: 2026-12-29 10:00 KST** · **Version 1.2.0 — 로컬 개정판(미배포; 새 Release/tag/Zenodo/DOI 없음)** · **Resource type: Preprint (computational; not peer reviewed; no wet-lab data)** · **v1.0.0 공개 records DOI: [10.5281/zenodo.25711857](https://doi.org/10.5281/zenodo.25711857)** (Version DOI) · **Concept DOI: [10.5281/zenodo.25711856](https://doi.org/10.5281/zenodo.25711856)** (v1.0.0 기준; v1.1.0·v1.2.0은 로컬 개정판)
 **Author:** Gilboda (@gilboda1), Ph.D. · ORCID [0009-0007-7658-6561](https://orcid.org/0009-0007-7658-6561)
-**Status:** v1.1.0 로컬 개정판(2026-12-28 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 적용; **원격 미배포** — push/Release/tag/Zenodo/DOI 없음). v1.0.0 공개 기록: GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0) (id 500604461) · Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
-**Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음
-**English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (16쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json) (v1.0.0 AF3 빌드, 동결) · [`results/independent_audit_v1_1_0.json`](results/independent_audit_v1_1_0.json) (v1.1.0 독립 감사)
+**Status:** **v1.2.0** 로컬 개정판(v1.1.0 독립 통계감사 + 피어리뷰 Major Revision 용어·통계 표준 + **v1.2.0 보충자료 절 `Cross-engine sensitivity analysis` — Boltz-2 Scientific 5 vs 5**; **원격 미배포** — push/Release/tag/Zenodo/DOI 없음). **업데이트 이력**: v1.0.0 (2026-12-28 18:20 KST, 공개) → v1.1.0 (2026-12-28 22:00 KST, 로컬) → **v1.2.0 (업데이트: 2026-12-29 10:00 KST, 로컬)**. v1.0.0 공개 기록: GitHub [jacobach5025-blip/conj135-helitron-15aa-audit](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit) · Release [`v1.0.0`](https://github.com/jacobach5025-blip/conj135-helitron-15aa-audit/releases/tag/v1.0.0) (id 500604461) · Zenodo record [25711857](https://zenodo.org/records/25711857) (v1.0.0). **동반 방법론 프리프린트: [10.5281/zenodo.25705162](https://doi.org/10.5281/zenodo.25705162)**
+**Licence:** 문서·스크립트·그림·파생 데이터·입력 JSON CC BY 4.0 (`LICENSE`, `LICENSE-DATA`) · AF3 파생 지표는 AlphaFold Server Output Terms of Use (`terms_of_use.md`) — AF3 원시 출력(mmCIF·full-data·PAE 행렬·MSA)은 재배포하지 않음 · Boltz-2 출력(`data/boltz2/`)은 MIT 라이선스 코드(boltz-community 2.10.12)의 예측으로 경량 원시 파일만 수록
+**English manuscript:** [`MANUSCRIPT.md`](MANUSCRIPT.md) · **Korean PDF:** [`MANUSCRIPT_KO.pdf`](MANUSCRIPT_KO.pdf) (20쪽) · **Audit notice:** [`NOTICE.md`](NOTICE.md) · **기계판독 수치:** [`results/verified_numbers.json`](results/verified_numbers.json) (v1.0.0 AF3 빌드, 동결) · [`results/independent_audit_v1_1_0.json`](results/independent_audit_v1_1_0.json) (v1.1.0 독립 감사) · [`results/boltz2_sensitivity_v1_2_0.json`](results/boltz2_sensitivity_v1_2_0.json) + `.csv` (v1.2.0 Boltz-2 교차엔진 민감도)
 
-> **AlphaFold Server Output Terms of Use** apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed.
+> **AlphaFold Server Output Terms of Use** apply to all AF3-derived numbers and figures (<https://alphafoldserver.com/output-terms>). No AF3 output coordinates (mmCIF), full-data JSON, PAE matrices or MSAs are redistributed. Boltz-2 outputs in `data/boltz2/` are predictions of the Boltz-2 model (boltz-community 2.10.12, MIT-licensed code), stored as reduced confidence/PAE/pLDDT matrices and gzipped PDB coordinates only (no MSAs, logs or processed caches).
 
 ---
 
@@ -109,11 +109,36 @@
 - **재현성 잡음 해소:** 초기 `GCA_964271725.1_array_loci_analysis.json` 16 ORF vs 보고서 14 ORF = 비-P-앵커 3-unit 후보 2개(`OZ186311.1|+|2|2479737|2481458`, `OZ186327.1|+|1|2025496|2027419`) 제외(14 = 최종 7좌표 + 미확정 7배열). 초기 엄격 `CT[GC]A` 목록과 최종 DNA 전체 일치 **4/7**(FamA_1, FamA_2, FamB_1, FamB_2); FamC·FamG·FamF는 `TTCA`/`GTCA`로 부분만 포착. 최종 7좌표 단위 절단 모두 초기 offset 절단과 다름(+5/+7/−5 aa, FamC 4-unit 절단). 원시 JSON 변조 없음 — `docs/phase1-audit-2026-12-28.md` §10 부록.
 - **권고 결론(원문 유지):** “*E. disa에서 관찰된 완전한 서열 대응은 단순 염기 조성에 따른 무작위 기대를 크게 초과하였다. 그러나 패밀리 수준의 계통적 비독립성과 제한된 교차종 재현성으로 인해 직접적인 분자 인식 기전은 확정되지 않았다.*”
 
-### 2.7 그림 3장 (300 dpi PNG + PDF)
+### 2.7 그림 4장 (300 dpi PNG + PDF)
 
 - **그림 1** `figures/fig1_code_matrix_33of33.png` — Phase 1 33/33 코드 매트릭스(5 family·7좌표), 반복 배열과 세 번째 염기, 게놈 스캔 퍼널(330,957 ORF → 81 PF14214 → 14 배열 ORF → 7좌표 → 33/33), 검증 요약(선행 감사 0·템플릿 순환성 0·*B. piniaria* 부분).
 - **그림 2** `figures/fig2_apo_vs_dna_15models.png` — apo vs native vs G/C 교환 15모델: Cα pLDDT, 단백질 내 PAE 중앙값, pTM, chain-pair ipTM, PAE A→가닥, DNA pLDDT.
 - **그림 3** `figures/fig3_clash_ranking_pos4_slip.png` — 전역 `has_clash` 플래그 vs 임계치 이하 국소 중첩, `ranking_score` 역전, pos4 접촉 미끄러짐 지도 (그림 파일은 v1.0.0 동결).
+- **그림 4 (v1.2.0)** `figures/fig_boltz2_sensitivity.png` — Cross-engine sensitivity analysis: (A) AF3 vs Boltz-2 가닥평균 pair-ipTM과 중첩 임계값, (B) 평균 PAE(A행 블록), (C) PAE 최소 두 정의, (D) `<2.0 Å` 중원자 접촉(AF3 10/10·143쌍 vs Boltz-2 0/10·0쌍; `use_potentials=True` 조건).
+
+### 2.8 **Cross-engine sensitivity analysis (v1.2.0 보충자료) — Boltz-2 Scientific 5 vs 5 (탐색적 기술통계; 추론적 p값 없음)**
+
+AF3 감사(§2.1–2.5)와 같은 세 서열(75-aa FamA_1 배열 + 40-bp native 또는 G/C 교환 dsDNA)을 두 번째 엔진 **Boltz-2**(boltz-community 2.10.12; boltz2nb 2.1.4; Colab Tesla T4)로 돌린 결과다. **독립적인 구조 검증이 아니라 엔진 선택의 민감도 분석**이다. 모든 수치는 `data/boltz2/`의 경량 원시 출력에서 `scripts/analyze_boltz2_sensitivity.py`로 직접 재검산해 `results/boltz2_sensitivity_v1_2_0.json`·`.csv`에 기록했다.
+
+**실행·조건 (반드시 병기):** Boltz-2 Scientific 프리셋 — `diffusion_samples=5`, `recycling_steps=5`, `sampling_steps=200`, `step_scale=1.638`(Boltz-2 기본 1.5와 다름), `max_msa_seqs=8192`, `subsample_msa=True`(1024), `msa_pairing_strategy=greedy`, `write_full_pae=True`, `--use_msa_server`, **`use_potentials=True`**; `--seed` 미설정; 템플릿 없음. **DNA 서열당 1회 실행(5 vs 5 모델).** `--use_msa_server`가 단일서열 입력에서 **query 서열만 반환**(MSA CSV에 동일 query 행 2개 = 고유 서열 1개; **query-only 단일서열 MSA**). **모델 m0–m4는 `confidence_score` 내림차순 정렬**(두 조건 모두 단조 비증가 확인) — 모델 번호는 신뢰도 순위이며 조건 간 대응표본이 아니므로 대응표본 비교·**추론적 p값 없음**. **Boltz-2 apo 실행은 없다.** 초기 1-샘플 탐색 실행(`recycling_steps=3`, `diffusion_samples=1`, `use_potentials=False`; native 1 + G/C 교환 2회)은 `data/boltz2/exploratory_1samp/`에 기록만 하고 비교에서 제외.
+
+**방향 인덱싱 검증 (원시 배열 + Boltz-community v2.10.12 소스):** 같은 JSON 안에서 `pair_chains_iptm`과 `pair_chains_pae`의 인덱스 관습이 **서로 반대**다. `compute_ptms`의 마스크는 `(asym_id[:, None, :] == idx1)`[열] × `(asym_id[:, :, None] == idx2)`[행]이므로 **`pair_chains_iptm[0][1]` = B행 × A열 = DNA 사슬 B 프레임에서 채점한 단백질 A의 iPTM**; `compute_pae_summaries`는 `(asym_id.unsqueeze(-1) == idx1)`[행] × `(asym_id.unsqueeze(-2) == idx2)`[열]이므로 **`pair_chains_pae[0][1]` = A행 × B열 = 단백질 A에 정렬해 채점한 DNA B의 접촉가중 평균 PAE**(통상적 A→B 방향). 원시 `pae_*.npz` 재검산: `tm_function`과 같은 d0=4.6387로 계산한 순서형 iPTM 근사값이 B/C행×A열에서 더 큰 것이 **10/10 모델**에서 `pair_chains_iptm[0][1] > [1][0]`·`[0][2] > [2][0]`와 같은 순서이며, 구조 기반 접촉 프록시(<8 Å) 접촉가중 평균 PAE가 A행 블록과 **10/10 모델**에서 일치한다(직접 배정 평균 |Δ| 0.21 Å vs 전치 배정 1.03 Å).
+
+| 지표 (같은 정의로 재계산) | **AF3 native** | **AF3 G/C 교환** | **Boltz-2 native** | **Boltz-2 G/C 교환** |
+| --- | ---: | ---: | ---: | ---: |
+| 가닥평균 pair-ipTM 중앙값 | 0.070 | 0.070 | **0.594** | **0.803** |
+| 평균 PAE (A행 블록, Å) | 25.37 | 25.94 | **14.29** | **7.38** |
+| PAE 최소① 가닥별 최솟값 평균 (Å) | 13.40 | 13.70 | **7.205** | **3.155** |
+| PAE 최소② A행 블록 전역 최솟값 (Å) | 13.2 | 13.6 | **7.09** | **3.06** |
+| Cα pLDDT 중앙값 | 73.91 | 74.89 | 41.1 | 44.4 |
+| `<2.0 Å` 접촉 모델 / 쌍 | 5/5 · 121쌍 | 5/5 · 22쌍 | **0/5 · 0쌍** | **0/5 · 0쌍** |
+| 최소 중원자 거리 범위 (Å) | 0.38–1.35 | 1.33–1.51 | 2.41–2.44 | 2.40–2.44 |
+
+- **Boltz-2 요약(5모델 중앙값, 범위):** 가닥평균 pair-ipTM(`pair_chains_iptm[0][1]`·`[0][2]` 평균 — DNA B/C 프레임에서 채점한 단백질 A) native **0.594** (0.521–0.835) vs G/C 교환 **0.803** (0.765–0.841); 평균 PAE(A행 블록 `pae[A→B]`·`pae[A→C]` 평균) **14.29** (6.67–16.43) vs **7.38** (6.40–8.31) Å; PAE 최소 ① **7.205 vs 3.155 Å**, ② **7.09 vs 3.06 Å**(4블록 합집합은 7.09 vs 3.01 Å); Cα pLDDT **41.1** (39.5–44.7) vs **44.4** (43.5–45.0); `confidence_score` 0.617 vs 0.655; 2.0–3.5 Å 접촉 110 vs 107; <4.0 Å 쌍 243 vs 246. 반대 방향(`[1][0]`·`[2][0]`) 중앙값은 0.467 vs 0.671(CSV/JSON에 양쪽 기록).
+- **분포 중첩·중첩 임계값:** 정렬된 가닥평균 pair-ipTM(3자리 표기) native 0.820, 0.835, 0.594, 0.588, 0.521; G/C 교환 0.841, 0.810, 0.803, 0.784, 0.765. **native 표본 2개(m0 0.8199, m1 0.8349)가 G/C 교환 범위에 들어온다.** 중첩 임계값별 개수(3자리 표기값): **≥0.75 2/5 vs 5/5 · ≥0.80 2/5 vs 3/5 · ≥0.82 2/5 vs 1/5(순서 역전)**; 비반올림 0.81986으로 판정하면 ≥0.82는 1/5 vs 1/5(동률), 두 가닥 값의 모델별 최댓값을 쓰면 2/5 vs 1/5. 중앙값 차이는 주로 native의 낮은 점수 표본 3개(m2–m4)에서 나온다 — 한 실행의 **신뢰도 점수 이질성**으로만 기술한다.
+- **`<2.0 Å` 중원자 접촉:** Boltz-2 **0/10 모델·0쌍**, 최소 **2.40–2.44 Å** (vs AF3 10/10 모델·143쌍, 53쌍 <1.5 Å, 최소 0.38 Å). **`use_potentials=True` 추론 개입 조건이므로 두 엔진의 순수 정확도 비교로 해석 금지.**
+- **권고 영문 문장(원문 그대로):** *“In one query-only Boltz-2 run per DNA sequence, the G/C-exchanged construct showed a higher median strand-averaged pair-ipTM (0.803 vs 0.594) and lower median mean PAE (7.38 vs 14.29 Å) than the native construct. The score distributions overlapped, with two native samples achieving comparably high interface confidence. These observations do not establish differential binding affinity or base-specific recognition.”*
+- **해석 금지(주장하면 안 되는 것):** G/C 교환이 더 선호된다는 입증 · 결합이 더 강하다는 주장 · 결합확률 40% · 자유에너지 상의 안정성 · 두 엔진이 동일한 구조적 결론에 이른다는 주장 · #135 가설에 대한 반박 · 점수 이질성을 물리적 결합 상태로 확대 해석. **이 절은 독립적인 구조 검증이 아닌 엔진 선택의 민감도 분석이다.** 추가 대조 권고(미실행): 독립 random seed 반복(최상), Boltz-2 apo, AT-only(낮음).
 
 ---
 
@@ -128,7 +153,8 @@
 7. **`has_clash = 0.0`은 겹침 없음이 아님** — 전역 충돌 플래그(체인 50% 초과 또는 100개 초과 충돌 원자) 기준이며, DNA 10/10 모델 <2.0 Å (143쌍, 53쌍 <1.5 Å, 최소 0.38 Å)은 임계치 이하 국소 중첩.
 8. **Thr7 예외 규칙 미검증** — 적용 사례 0건(*E. disa* 33단위, *B. piniaria* 115단위); 예외 삭제해도 33/33 유지. 사후 탐색 보정 p 0.000025–0.002000.
 9. **선택 편향 크기 미확정** — 초기 `array_loci_analysis.json` 16 ORF vs 보고서 14 P-앵커 ORF(비-P-앵커 3-unit 2개 제외), 초기 CT 목록과 최종 DNA 전체 일치 4/7; 경계 재정렬·반복 정의 변경으로 설명되나 전체 선별 이력 복원 불가.
-10. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **v1.1.0 로컬 개정판(v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음)**.
+10. 습식 실험 없음; 동료심사 전; 우선권 아님; AF3 원시 출력 미재배포; **v1.2.0 로컬 개정판(v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음)**.
+11. **Boltz-2 교차엔진 민감도(v1.2.0) 한계** — DNA 서열당 1회 실행·명시적 random seed 없음(확산 표본 5개, m0–m4 신뢰도 순위 — 대응표본 아님; 추론적 p값 없음); query-only 단일서열 MSA(고유 서열 1개); `use_potentials=True`·`step_scale=1.638`(기본 1.5); Boltz-2 apo 없음; 독립 seed 반복 없음; AF3–Boltz-2 `<2.0 Å` 충돌 차이는 potentials 설정이 교란변수; 엔진 간 절대 pLDDT 차이는 크고 AF3 내부 MSA 깊이는 미확인(내보낸 a3m: paired 445행·unpaired 1013행).
 
 ---
 
@@ -136,18 +162,20 @@
 
 | 경로 | 내용 |
 | --- | --- |
-| `MANUSCRIPT.md` | 영문 원고 v1.1.0 (Abstract·1–7장·§2.6 독립 감사·부록 A–C) |
-| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF v1.1.0 (16쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-28 22:00 KST`) |
+| `MANUSCRIPT.md` | 영문 원고 v1.2.0 (Abstract·1–7장·§2.6 독립 감사·**§S1 Cross-engine sensitivity analysis**·부록 A–C) |
+| `MANUSCRIPT_KO.pdf` | 국문 완결 PDF v1.2.0 (20쪽; 표지·문서정보표·버전 이력·헤더/푸터에 `업데이트: 2026-12-29 10:00 KST`) |
 | `NOTICE.md`, `CITATION.cff`, `LICENSE`, `LICENSE-DATA`, `terms_of_use.md` | 감사 고지, 인용, 라이선스, AF3 약관 |
 | `results/verified_numbers.json` | 단일 파생 수치 파일 (v1.0.0 동결: 15모델 행·범위·평균·비교·Δ·clash·ranking 역전·pos4 미끄러짐·염기쌍·Phase 1 재검증) |
 | `results/independent_audit_v1_1_0.json` | v1.1.0 독립 통계감사 수치 (family 좌표·중복 24/24·n_eff·Thr7·우연 확률·대조·*B. piniaria*·16/14·4/7) |
+| `results/boltz2_sensitivity_v1_2_0.json` · `.csv` | v1.2.0 Cross-engine sensitivity analysis — Boltz-2 Scientific 5 vs 5 모델별·요약 값, 정의, 방향 인덱싱 검증, AF3 비교, 임계값 분포 |
 | `results/af3_15model_table.csv`, `results/pos4_contact_slip_map.csv`, `results/per_residue_plddt_min_dist.csv` | 재현 CSV 3종 |
 | `results/sha256_manifest.txt` | 패키지 전 파일 SHA-256 (`.git`·manifest 제외) |
-| `figures/fig1_code_matrix_33of33.{png,pdf}`, `fig2_apo_vs_dna_15models.{png,pdf}`, `fig3_clash_ranking_pos4_slip.{png,pdf}` | 300 dpi 그림 3장 |
+| `figures/fig1_code_matrix_33of33.{png,pdf}`, `fig2_apo_vs_dna_15models.{png,pdf}`, `fig3_clash_ranking_pos4_slip.{png,pdf}`, `fig_boltz2_sensitivity.{png,pdf}` | 300 dpi 그림 4장 (1–3은 v1.0.0 동결, 4는 v1.2.0 추가) |
 | `inputs/` | 실행 3종 JSON, `CONJ135_inputs_metadata.json`, `CONJ135_sequences.fasta`, `EXECUTION_STATUS.json`, `README_inputs.md`; `inputs/not_executed/` 미실행 3종 |
-| `docs/phase1-audit-2026-12-28.md` | Phase 1 감사 보고서 + v1.1.0 부록(16 vs 14 ORF · 4/7 CT 반복 불일치 해소) |
 | `data/phase1/` | Phase 1 기계판독 스냅샷 8종 (families, hits, validation, prior audit, summary 등) |
-| `scripts/` | 재현 스크립트 7종 + `README.md` |
+| `data/boltz2/` | v1.2.0 경량 원시 Boltz-2 출력 — `sci5/` (5 vs 5: `run_context.json`, `status.json`, `confidence_*.json`, `pae_*.npz`, `plddt_*.npz`, gzipped PDB, query-only MSA CSV) · `exploratory_1samp/` (1-샘플 탐색 3회) · `README.md` |
+| `docs/phase1-audit-2026-12-28.md` | Phase 1 감사 보고서 + v1.1.0 부록(16 vs 14 ORF · 4/7 CT 반복 불일치 해소) |
+| `scripts/` | 재현 스크립트 9종 + `README.md` (`analyze_boltz2_sensitivity.py`·`08_make_fig4_boltz2_sensitivity.py`는 v1.2.0 추가) |
 
 ---
 
@@ -159,19 +187,22 @@ python3 scripts/01_analyze_af3_15models.py --af3-root ../../research/conjecture-
 python3 scripts/02_make_fig1_code_matrix.py
 python3 scripts/03_make_fig2_apo_vs_dna.py
 python3 scripts/04_make_fig3_clash_ranking_pos4_slip.py
-CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/05_write_manuscript_md.py
-CONJ135_UPDATE_TS="2026-12-28 22:00 KST" python3 scripts/06_build_ko_pdf.py
+python3 scripts/analyze_boltz2_sensitivity.py
+python3 scripts/08_make_fig4_boltz2_sensitivity.py
+CONJ135_UPDATE_TS="2026-12-29 10:00 KST" python3 scripts/05_write_manuscript_md.py
+CONJ135_UPDATE_TS="2026-12-29 10:00 KST" python3 scripts/06_build_ko_pdf.py
 python3 scripts/07_verify_package.py --write-manifest
 ```
 
 - `01_analyze_af3_15models.py`는 `research/conjecture-135/af3_{native_native,native_GCexchanged,native_apo}` 원시 출력(`summary_confidences_*.json`, `full_data_*.json`, `model_*.cif`, `job_request.json`)을 직접 파싱·검증한다(템플릿 `_ma_template` 0, 체인 서열·토큰·원자 수 assert, 요약↔PAE 교차 확인, Phase 1 33/33 스냅샷 재유도).
-- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ135_UPDATE_TS` 환경변수(기본 `2026-12-28 22:00 KST`)로 일괄 지정한다.
+- `analyze_boltz2_sensitivity.py`는 패키지 안의 `data/boltz2/`만으로(외부 의존 없이) Boltz-2 5v5 전 수치를 재계산해 `results/boltz2_sensitivity_v1_2_0.json`·`.csv`를 쓰고, 같은 정의로 AF3 원시 `full_data` PAE 행렬 비교값도 재계산한다(방향 인덱싱·체인 서열·연속성 assert 포함).
+- 스크립트·수치·문서의 `업데이트` 시각은 `CONJ135_UPDATE_TS` 환경변수(기본 `2026-12-29 10:00 KST`)로 일괄 지정한다.
 
 ---
 
 ## 6. 검증·QA
 
-`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 3장(300 dpi PNG + PDF), `results/verified_numbers.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/10 <2.0 Å·143쌍·53쌍 <1.5 Å·ranking 역전·Phase 1 33/33·비교 31지표), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(단일 커밋, 작업 트리 clean).
+`scripts/07_verify_package.py`가 패키지 무결성을 검사한다: 필수 파일, 그림 4장(300 dpi PNG + PDF), `results/verified_numbers.json` 내부 일관성(15모델·3조건·`_ma_template` 0·`templates/` 0·체인 검증 15/15·clash 15/15 has_clash=0 vs 10/10 <2.0 Å·143쌍·53쌍 <1.5 Å·ranking 역전·Phase 1 33/33·비교 31지표), v1.1.0 감사 구조 재유도, v1.2.0 Boltz-2 수치 일관성(10모델·미디안·임계값·방향 검증 10/10·AF3 비교), `results/sha256_manifest.txt` 전 파일 일치, PDF 페이지·스탬프·여백·글리프·금지 문자열, 텍스트 파일의 금지 문자열·시크릿 패턴 0건, git 상태(단일 커밋, 작업 트리 clean).
 
 ---
 
@@ -184,4 +215,4 @@ python3 scripts/07_verify_package.py --write-manifest
 
 ---
 
-**업데이트: 2026-12-28 22:00 KST** · v1.1.0 로컬 개정판 (v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
+**업데이트: 2026-12-29 10:00 KST** · v1.2.0 로컬 개정판 (v1.1.0 독립 감사 + v1.2.0 Cross-engine sensitivity analysis; v1.0.0 공개 DOI 10.5281/zenodo.25711857; Concept DOI 10.5281/zenodo.25711856; 새 DOI 없음) · Gilboda (@gilboda1), Ph.D. · ORCID 0009-0007-7658-6561
